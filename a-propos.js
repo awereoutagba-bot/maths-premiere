@@ -2,7 +2,8 @@ window.APROPOS = `<div class="band head"><div class="in"><div><h1>Avant-propos</
 <article class="page co apro">
 <section class="auteur"><img src="img/auteur.jpg" alt="TAGBA Awèréou, en veste bleue, assis derrière un micro de conférence" width="560" height="700"><div>
 <h3>L’auteur</h3>
-<p class="nomA">TAGBA Awèréou</p><p class="statut">En master d’intelligence artificielle et big data<br>Excellencia Education</p>
+<p class="nomA">TAGBA Awèréou</p><p class="statut">Master en intelligence artificielle et big data<br>École polytechnique de Lomé (EPL), en partenariat avec l’UTBM, France</p>
+<p>Après ma licence en mathématiques, j’ai suivi le master en intelligence artificielle et big data de l’Université de technologie de Belfort-Montbéliard (UTBM), en France. Ce master est délocalisé au Togo, à l’École polytechnique de Lomé.</p>
 <p>Mon projet est simple : mettre les outils du numérique au service des élèves et des enseignants du Togo, avec un cours de maths complet, clair et gratuit.</p>
 <p>Je suis heureux d’aider les élèves et les enseignants du Togo.</p></div></section>
 <h3>Remerciements</h3>
