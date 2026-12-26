@@ -1,0 +1,219 @@
+@devoir-1 | Devoir n° 1 | 1 | 2 heures | Second degré et polynômes ; systèmes ; barycentres et lignes de niveau.
+## Exercice 1 : équations et inéquations
+1. Résoudre dans $\R$ : a) $2x^2-3x-5=0$ [1]
+b) $x^4-5x^2+4=0$ [1,5]
+c) $\sqrt{2x+3}=x$ [1,5]
+d) $\f{x^2-4}{x^2-2x-3}\leq0$ [2]
+2. Trouver deux nombres dont la somme est 7 et le produit 12. [1]
+---
+1. a) $\Delta=49$ : $S=\left\{-1;\f52\right\}$. b) $X=x^2$ : $X=1$ ou $X=4$, $S=\{-2;-1;1;2\}$. c) $x\geq0$ et $x^2-2x-3=0$ : $S=\{3\}$.
+d) 
+%signe
+x & -\infty & -2 & -1 & 2 & 3 & +\infty
+x^2-4 & + & 0 & - & | & - & 0 & + & | & +
+x^2-2x-3 & + & | & + & 0 & - & | & - & 0 & +
+\text{quotient} & + & 0 & - & || & + & 0 & - & || & +
+
+$S=\fo{-2}{-1}\cup\fo23$. 2. $X^2-7X+12=0$ : 3 et 4.
+## Exercice 2 : systèmes
+1. Résoudre par la méthode de Cramer $\sys{2x-3y&=1\\4x+y&=9}$. [1,5]
+2. Résoudre par la méthode de Gauss $\sys{x+2y-z&=2\\2x-y+z&=3\\3x+y+2z&=11}$. [2,5]
+3. Pour un spectacle à Kpalimé, 12 personnes paient 4 500 F en tout. Un adulte paie 500 F et un enfant 200 F. Combien y a-t-il d'adultes et d'enfants ? [2]
+---
+1. $\Delta=14$, $\Delta_x=28$, $\Delta_y=14$ : $(2;1)$.
+2. $L_2-2L_1$ : $-5y+3z=-1$. $L_3-3L_1$ : $-5y+5z=5$. En retranchant : $2z=6$. $S=\{(1;2;3)\}$.
+3. $a+e=12$ et $500a+200e=4\,500$ : $300a=2\,100$. 7 adultes et 5 enfants.
+## Exercice 3 : barycentre
+Dans un repère orthonormé, $A(0;0)$, $B(6;0)$ et $C(0;6)$. $G$ est le barycentre de $(A;1)$, $(B;2)$ et $(C;3)$. $I$ est le barycentre de $(B;2)$ et $(C;3)$.
+1. Exprimer $\v{BI}$ en fonction de $\v{BC}$. [1]
+2. Montrer que $G$ est sur $[AI]$ et exprimer $\v{AG}$ en fonction de $\v{AI}$. [1,5]
+3. Calculer les coordonnées de $I$ et de $G$. [1,5]
+4. Trouver l'ensemble des points $M$ tels que $\norm{\v{MA}+2\v{MB}+3\v{MC}}=12$. [1,5]
+5. Trouver l'ensemble des points $M$ tels que $MA^2+MB^2=50$. [1,5]
+---
+1. $\v{BI}=\f35\v{BC}$. 2. $G$ est le barycentre de $(A;1)$ et $(I;5)$ : $\v{AG}=\f56\v{AI}$. 3. $I\left(\f{12}5;\f{18}5\right)$ et $G(2;3)$. 4. $6MG=12$ : cercle de centre $G$ et de rayon 2. 5. $J(3;0)$ milieu de $[AB]$ : $2MJ^2+18=50$, $MJ=4$ : cercle de centre $J$ et de rayon 4.
+@trimestre-1 | Composition du premier trimestre | 1 | 3 heures | Chapitres 1 à 6 : polynômes, systèmes, barycentres, fonctions, trigonométrie, homothéties.
+## Exercice 1 : trigonométrie
+1. Résoudre dans $\fo0{2\pi}$ l'équation $\cos2x=\f12$. [1,5]
+2. Résoudre dans $\R$ l'équation $\cos x+\sqrt3\sin x=1$. [1,5]
+3. Montrer que, si $\sin x\cos x\neq0$, $\f{\sin3x}{\sin x}-\f{\cos3x}{\cos x}=2$. [1]
+---
+1. $2x=\pm\f\pi3+2k\pi$ : $S=\left\{\f\pi6;\f{5\pi}6;\f{7\pi}6;\f{11\pi}6\right\}$. 2. $2\cos\left(x-\f\pi3\right)=1$ : $x-\f\pi3=\pm\f\pi3+2k\pi$, donc $x=2k\pi$ ou $x=\f{2\pi}3+2k\pi$, $k\in\Z$. 3. $\f{\sin3x\cos x-\cos3x\sin x}{\sin x\cos x}=\f{\sin2x}{\sin x\cos x}=2$.
+## Exercice 2 : fonction et bijection
+$f(x)=\f{2x+1}{x-1}$.
+1. Donner l'ensemble de définition $D_f$. [0,5]
+2. Trouver $a$ et $b$ tels que $f(x)=a+\f b{x-1}$. [1]
+3. Montrer que le point $\Omega(1;2)$ est centre de symétrie de la courbe. [1,5]
+4. Montrer que $f$ est une bijection de $D_f$ vers $\R\setminus\{2\}$ et donner $f^{-1}(y)$. [1,5]
+5. Calculer $(f\circ f)(2)$. [0,5]
+---
+1. $\R\setminus\{1\}$. 2. $f(x)=2+\f3{x-1}$. 3. $f(2-x)+f(x)=2+\f3{1-x}+2+\f3{x-1}=4=2\times2$. 4. Pour $y\neq2$ : $y(x-1)=2x+1\iff x=\f{y+1}{y-2}$, et ce nombre est différent de 1. Une seule solution : $f^{-1}(y)=\f{y+1}{y-2}$. 5. $f(2)=5$ et $f(5)=\f{11}4$.
+## Exercice 3 : une équation avec un paramètre
+$(E_m):x^2-2mx+m+2=0$, où $m$ est un réel.
+1. Résoudre $(E_3)$. [1]
+2. Pour quelles valeurs de $m$ l'équation a-t-elle deux solutions distinctes ? [1,5]
+3. On suppose $m>2$. Montrer, sans les calculer, que les deux solutions sont positives. [1,5]
+---
+1. $x^2-6x+5=0$ : $S=\{1;5\}$. 2. $\Delta=4(m^2-m-2)=4(m+1)(m-2)>0$ : $m<-1$ ou $m>2$. 3. Le produit $m+2$ est strictement positif : elles ont le même signe. La somme $2m$ est strictement positive : elles sont strictement positives.
+## Exercice 4 : homothétie et plan de jardin
+Dans un repère orthonormé, $h$ est l'homothétie de centre $\Omega(2;1)$ et de rapport $-\f12$. $A$ est le point $(4;3)$.
+1. Écrire l'expression analytique de $h$. [1]
+2. Calculer les coordonnées de $A'=h(A)$. [0,5]
+3. Donner une équation de l'image de la droite $(D):x+y-7=0$. [1,5]
+4. Quelle est l'image du cercle de centre $A$ et de rayon 4 ? [1]
+5. Montrer que $\Omega$ est le barycentre de $(A;1)$ et $(A';2)$. [1,5]
+6. Un jardin de Sokodé est dessiné à l'échelle $\f1{200}$ par un rectangle de 5 cm sur 4 cm. Calculer son aire réelle. [1,5]
+---
+1. $x'=-\f12x+3$ et $y'=-\f12y+\f32$. 2. $A'(1;0)$. 3. $A\in(D)$ : l'image passe par $A'$ et elle est parallèle à $(D)$ : $x+y-1=0$. 4. Le cercle de centre $A'$ et de rayon 2. 5. $\v{\Omega A'}=-\f12\v{\Omega A}$, donc $\v{\Omega A}+2\v{\Omega A'}=\v0$. 6. 10 m sur 8 m : 80 m².
+@devoir-2 | Devoir n° 2 | 2 | 2 heures | Isométries ; limites et continuité ; dérivation.
+## Exercice 1 : isométries
+$ABCD$ est un carré direct de centre $O$.
+1. Quelle est l'image de $B$ par la rotation de centre $A$ et d'angle $\f\pi2$ ? [1]
+2. Quelle est la nature de $S_{(BC)}\circ S_{(AD)}$ ? [1,5]
+3. Quelle est la nature de $S_{(AC)}\circ S_{(BD)}$ ? [1]
+Le plan est maintenant muni d'un repère orthonormé direct d'origine $\Omega$.
+4. Écrire l'expression analytique de la symétrie d'axe $y=2$. [1]
+5. $r$ est la rotation de centre $\Omega$ et d'angle $\f\pi2$. a) Donner l'image du point $(3;-1)$. [0,5]
+b) Donner une équation de l'image de la droite $x+2y-3=0$. [1]
+---
+1. $D$. 2. Axes parallèles : translation de vecteur $2\v{AB}$. 3. Axes perpendiculaires en $O$ : symétrie de centre $O$. 4. $x'=x$ et $y'=4-y$. 5. a) $x'=-y$, $y'=x$ : $(1;3)$. b) $x=y'$ et $y=-x'$ : $y'-2x'-3=0$, soit $2x-y+3=0$.
+## Exercice 2 : limites et continuité
+1. Calculer : a) $\lm{+\infty}\f{3x^2-x}{1-2x^2}$ [1]
+b) $\lm3\f{\sqrt{x+1}-2}{x-3}$ [1,5]
+c) $\lm{+\infty}\left(\sqrt{x^2+4x}-x\right)$ [1,5]
+2. $f(x)=\f{x^2-4}{x-2}$ si $x\neq2$, et $f(2)=a$. a) Calculer $\lm2f(x)$. [1]
+b) Pour quelle valeur de $a$ la fonction est-elle continue en 2 ? [1]
+---
+1. a) $-\f32$. b) $\f{x-3}{(x-3)(\sqrt{x+1}+2)}\to\f14$. c) $\f{4x}{\sqrt{x^2+4x}+x}=\f4{\sqrt{1+\f4x}+1}\to2$. 2. a) $f(x)=x+2$ pour $x\neq2$ : la limite est 4. b) $a=4$.
+## Exercice 3 : dérivation
+1. Calculer la dérivée de : a) $x^3-4x+1$ ; b) $\f{x+1}{x-2}$ ; c) $\sqrt{2x+1}$ sur $\oo{-\f12}{+\infty}$. [2,5]
+2. $f(x)=x^3-3x^2+4$. a) Calculer $f'(x)$ et la factoriser. [1]
+b) Dresser le tableau de variation de $f$ sur $\R$. [1,5]
+c) Donner l'équation de la tangente au point d'abscisse 1. [1]
+d) Vérifier que $f(x)=(x+1)(x-2)^2$ et résoudre $f(x)=0$. [1]
+e) Combien de solutions a l'équation $f(x)=2$ ? [1]
+---
+1. a) $3x^2-4$ ; b) $\f{-3}{(x-2)^2}$ ; c) $\f1{\sqrt{2x+1}}$.
+2. a) $f'(x)=3x(x-2)$. b) 
+%var
+x & -\infty & 0 & 2 & +\infty
+f'(x) & + & 0 & - & 0 & +
+v:f(x) & -\infty:b & / & 4:h & \ & 0:b & / & +\infty:h
+
+c) $f(1)=2$ et $f'(1)=-3$ : $y=-3x+5$. d) $(x+1)(x^2-4x+4)=x^3-3x^2+4$ : $S=\{-1;2\}$. e) Trois : 2 est entre 0 et 4, et $f$ est continue et strictement monotone sur chacun des trois intervalles.
+@trimestre-2 | Composition du deuxième trimestre | 2 | 3 heures | Chapitres 7 à 10 : isométries, limites, dérivation, étude de fonctions.
+## Exercice 1 : limites et dérivées
+1. Calculer $\lm1\f{x^3-1}{x-1}$. [1]
+2. Calculer les limites à gauche et à droite en 1 de $\f{2x^2+1}{x-1}$. [1]
+3. Calculer la dérivée de $(3x-1)^2$ et de $\cos\left(2x+\f\pi3\right)$. [2]
+---
+1. $x^2+x+1\to3$. 2. $-\infty$ à gauche, $+\infty$ à droite. 3. $6(3x-1)$ et $-2\sin\left(2x+\f\pi3\right)$.
+## Exercice 2 : deux triangles équilatéraux
+$ABC$ est un triangle direct. On construit à l'extérieur deux triangles équilatéraux $ABD$ et $ACE$.
+1. Faire une figure. [0,75]
+2. $r$ est la rotation de centre $A$ et d'angle $\f\pi3$. Quelles sont les images de $D$ et de $C$ ? [1,25]
+3. En déduire que $DC=BE$. [1]
+4. Donner une mesure de l'angle $\ang{DC}{BE}$. [1]
+---
+1. 
+%fig napol
+2. $AD=AB$ et $\ang{AD}{AB}=\f\pi3$ : $r(D)=B$. De même $r(C)=E$. 3. Une rotation conserve les distances : $DC=BE$. 4. C'est l'angle de la rotation : $\f\pi3$.
+## Exercice 3 : étude d'une fonction
+$f(x)=\f{x^2+3}{x-1}$ et $(\mathcal C)$ est sa courbe.
+1. Trouver $a$, $b$ et $c$ tels que $f(x)=ax+b+\f c{x-1}$. [1]
+2. Donner l'ensemble de définition et les limites aux bornes. [1,5]
+3. Montrer que $f'(x)=\f{(x+1)(x-3)}{(x-1)^2}$. [1,5]
+4. Dresser le tableau de variation. [1,5]
+5. Donner les deux asymptotes de $(\mathcal C)$. [1]
+6. Montrer que $\Omega(1;2)$ est centre de symétrie de $(\mathcal C)$. [1]
+7. Tracer $(\mathcal C)$. [0,5]
+---
+1. $f(x)=x+1+\f4{x-1}$. 2. $\R\setminus\{1\}$ ; $-\infty$ en $-\infty$, $+\infty$ en $+\infty$ ; en 1 : $-\infty$ à gauche, $+\infty$ à droite. 3. $f'(x)=1-\f4{(x-1)^2}=\f{x^2-2x-3}{(x-1)^2}$.
+4. 
+%var
+x & -\infty & -1 & 1 & 3 & +\infty
+f'(x) & + & 0 & - & || & - & 0 & +
+v:f(x) & -\infty:b & / & -2:h & \ & -\infty:b||+\infty:h & \ & 6:b & / & +\infty:h
+
+5. $x=1$ et $y=x+1$. 6. $f(2-x)+f(x)=(3-x)+\f4{1-x}+(x+1)+\f4{x-1}=4$.
+7. 
+%fig rat3
+## Exercice 4 : la citerne
+Un maçon d'Atakpamé construit une citerne sans couvercle, à base carrée de côté $x$ mètres. Son volume est 32 m³.
+1. Montrer que la surface à construire (fond et quatre murs) est $S(x)=x^2+\f{128}x$. [1,5]
+2. Calculer $S'(x)$ pour $x>0$ et étudier son signe. [1]
+3. Quelles dimensions donnent la plus petite surface ? [1]
+4. Le mètre carré coûte 5 000 F (prix inventé). Quel est le coût minimal ? [0,5]
+---
+1. La hauteur est $\f{32}{x^2}$. $S(x)=x^2+4x\times\f{32}{x^2}$. 2. $S'(x)=2x-\f{128}{x^2}=\f{2(x^3-64)}{x^2}$ : négative avant 4, positive après. 3. $x=4$ m, hauteur 2 m, $S(4)=48$ m². 4. 240 000 F.
+@devoir-3 | Devoir n° 3 | 3 | 2 heures | Suites numériques ; orthogonalité dans l’espace ; séries statistiques doubles.
+## Exercice 1 : suites
+$U_0=2$ et $U_{n+1}=\f12U_n+3$. On pose $V_n=U_n-6$.
+1. Calculer $U_1$ et $U_2$. [1]
+2. Montrer que $(V_n)$ est géométrique. Donner sa raison et $V_0$. [1,5]
+3. Exprimer $V_n$ puis $U_n$ en fonction de $n$. [1]
+4. Montrer que $(U_n)$ est croissante. [1]
+5. Donner la limite de $(U_n)$. [0,5]
+6. $(w_n)$ est une suite arithmétique avec $w_3=11$ et $w_8=31$. Trouver sa raison et $w_0$, puis calculer $w_0+w_1+\dots+w_{10}$. [2]
+---
+1. 4 et 5. 2. $V_{n+1}=\f12U_n-3=\f12V_n$ ; $q=\f12$, $V_0=-4$. 3. $V_n=-4\left(\f12\right)^n$ et $U_n=6-4\left(\f12\right)^n$. 4. $U_{n+1}-U_n=4\left(\f12\right)^n-4\left(\f12\right)^{n+1}=2\left(\f12\right)^n>0$. 5. $6$. 6. $5r=20$ : $r=4$, $w_0=-1$, $w_{10}=39$. Somme : $11\times\f{-1+39}2=209$.
+## Exercice 2 : une pyramide
+$SABCD$ est une pyramide. Sa base $ABCD$ est un carré de centre $O$ et de côté 6 cm. $(SO)$ est orthogonale au plan $(ABC)$ et $SO=4$ cm. $I$ est le milieu de $[AB]$.
+%fig pyrO
+1. Montrer que $(BD)$ est orthogonale au plan $(SAC)$. [2]
+2. Calculer $SA$. [1,5]
+3. Montrer que $(AB)$ est orthogonale au plan $(SOI)$. [1,5]
+4. Calculer $SI$. [1]
+---
+1. $(BD)\perp(AC)$ (diagonales d'un carré) et $(BD)\perp(SO)$, car $(SO)$ est orthogonale au plan $(ABC)$. $(AC)$ et $(SO)$ sont sécantes dans $(SAC)$. 2. $OA=3\sqrt2$ : $SA=\sqrt{18+16}=\sqrt{34}\approx5,8$ cm. 3. $(OI)\perp(AB)$ et $(SO)\perp(AB)$ ; $(OI)$ et $(SO)$ sont sécantes. 4. $OI=3$ : $SI=\sqrt{9+16}=5$ cm.
+## Exercice 3 : la boutique
+Une boutique de Lomé note le nombre $x$ de semaines depuis son ouverture et son nombre $y$ de clients par jour.
+|= $x$ && 1 && 2 && 3 && 4 && 5
+|- $y$ && 10 && 14 && 17 && 21 && 23
+1. Représenter le nuage de points et placer le point moyen $G$. [2]
+2. Calculer la covariance, puis les variances de $x$ et de $y$. [2]
+3. Calculer le coefficient de corrélation. Commenter. [1]
+4. Donner la droite de régression de $y$ en $x$. [1]
+5. Estimer le nombre de clients par jour à la 7ᵉ semaine. [1]
+---
+1. $G(3;17)$.
+%fig nuage
+2. $\f{288}5-3\times17=6,6$ ; $V(x)=2$ ; $V(y)=311-289=22$. 3. $r=\f{6,6}{\sqrt{44}}\approx0,995$ : les points sont presque alignés. 4. $a=3,3$ et $b=17-9,9=7,1$ : $y=3,3x+7,1$. 5. $30,2$ : environ 30 clients.
+@trimestre-3 | Composition du troisième trimestre | 3 | 3 heures | Chapitres 11 à 15 : suites, espace, statistiques, cercles, probabilités.
+## Exercice 1 : compter et tirer au sort
+Un sac contient 5 boules rouges, 4 vertes et 3 jaunes. On tire trois boules en même temps.
+1. Calculer la probabilité d'avoir trois boules de la même couleur. [1,5]
+2. Calculer la probabilité d'avoir trois couleurs différentes. [1]
+3. Calculer la probabilité d'avoir au moins une boule rouge. [1,5]
+4. Combien de codes de 4 chiffres tous différents peut-on former ? [1]
+---
+1. $C_{12}^3=220$ ; $\f{10+4+1}{220}=\f3{44}$. 2. $\f{5\times4\times3}{220}=\f3{11}$. 3. $1-\f{C_7^3}{220}=1-\f{35}{220}=\f{37}{44}$. 4. $A_{10}^4=5\,040$.
+## Exercice 2 : cercle et droites
+$(\mathcal C)$ a pour équation $x^2+y^2-6x+2y-15=0$.
+1. Donner son centre $\Omega$ et son rayon. [1]
+2. Vérifier que $A(6;3)$ est sur $(\mathcal C)$. [0,5]
+3. Donner une équation de la tangente en $A$. [1,5]
+4. Trouver les points communs à $(\mathcal C)$ et à la droite $y=x+1$. [2]
+---
+1. $(x-3)^2+(y+1)^2=25$ : $\Omega(3;-1)$, $r=5$. 2. $9+16=25$. 3. Vecteur normal $\v{\Omega A}(3;4)$ : $3x+4y-30=0$. 4. $(x-3)^2+(x+2)^2=25\iff x^2-x-6=0$ : $(3;4)$ et $(-2;-1)$.
+## Exercice 3 : deux placements
+Kossi place 200 000 F. La banque $A$ propose 6 % par an à intérêts composés. La banque $B$ propose 8 % par an à intérêts simples (taux inventés).
+1. Exprimer la somme $a_n$ après $n$ années dans la banque $A$. [1]
+2. Exprimer la somme $b_n$ après $n$ années dans la banque $B$. [1]
+3. Quelle banque est la meilleure au bout de 5 ans ? [2]
+---
+1. $a_n=200\,000\times1,06^n$. 2. $b_n=200\,000+16\,000n$. 3. $a_5\approx267\,645$ F et $b_5=280\,000$ F : la banque $B$ au bout de 5 ans.
+## Exercice 4 : dans un cube
+$ABCDEFGH$ est un cube d'arête $a$.
+%fig cube
+1. Montrer que $(AC)$ est orthogonale au plan $(BDF)$. [1,5]
+2. En déduire que $(AC)$ et $(DF)$ sont orthogonales. [1]
+3. Calculer $DF$ en fonction de $a$. [1]
+---
+1. $(AC)\perp(BD)$ et $(AC)\perp(BF)$, car $(BF)$ est orthogonale au plan $(ABC)$. $(BD)$ et $(BF)$ sont sécantes en $B$. 2. $(DF)$ est contenue dans $(BDF)$. 3. $DB=a\sqrt2$ et $BF=a$ : $DF=a\sqrt3$.
+## Exercice 5 : prévoir une récolte
+Pour des parcelles, on note $x$ la dose d'engrais et $y$ la récolte. On a trouvé $\ov x=4$, $\ov y=10$, $V(x)=3$ et $\Cov(x,y)=6$.
+1. Donner la droite de régression de $y$ en $x$. [1,5]
+2. Quelle récolte peut-on prévoir pour $x=6$ ? [1]
+---
+1. $a=2$ et $b=10-8=2$ : $y=2x+2$. 2. 14.

@@ -1,47 +1,43 @@
 {
-// ---------- Le programme ----------
-const CH = [
-  ['Équations, inéquations et polynômes', 'Calculs algébriques'],
-  ['Systèmes linéaires', 'Calculs algébriques'],
-  ['Barycentres et lignes de niveau', 'Géométrie du plan'],
-  ['Fonctions et applications', 'Analyse'],
-  ['Angles orientés et trigonométrie', 'Trigonométrie'],
-  ['Homothéties', 'Applications du plan'],
-  ['Isométries', 'Applications du plan'],
-  ['Limites et continuité', 'Analyse'],
-  ['Dérivation', 'Analyse'],
-  ['Étude de fonctions', 'Analyse'],
-  ['Suites numériques', 'Analyse'],
-  ['Orthogonalité dans l’espace', 'Géométrie de l’espace'],
-  ['Séries statistiques doubles', 'Organisation de données'],
-  ['Droites et cercles', 'Géométrie du plan'],
-  ['Dénombrement et probabilités', 'Organisation de données'],
-];
-const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-// Un examen par chapitre, et trois bilans aux semaines d'intégration du programme
-const EX = [];
-CH.forEach((c, i) => {
-  const n = i + 1;
-  EX.push({ id: 'examen-' + n, nom: c[0], court: String(n), ch: [n], nb: 10 });
-  if (n === 6) EX.push({ id: 'bilan-1', nom: 'Bilan des chapitres 1 à 6', court: 'B1', ch: range(1, 6), nb: 20, grand: 1 });
-  if (n === 10) EX.push({ id: 'bilan-2', nom: 'Bilan des chapitres 7 à 10', court: 'B2', ch: range(7, 10), nb: 20, grand: 1 });
-  if (n === 15) EX.push({ id: 'examen-final', nom: 'Examen final, tout le programme', court: 'F', ch: range(1, 15), nb: 30, grand: 1 });
-});
+// ---------- Classes, élève et mémoire (dans ce navigateur seulement) ----------
+const PROG = window.PROG, VIDEOS = window.VIDEOS || {}, EPREUVES = window.EPREUVES || {};
 const SEUIL = 14; // note sur 20 pour valider
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const lireMem = (c, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem(c) || '{}') }; } catch { return d; } };
+const ecrire = (c, v) => { try { localStorage.setItem(c, JSON.stringify(v)); } catch {} };
+// E : les élèves de cet appareil ; le premier (id '') garde l'ancienne progression de Première
+const E = lireMem('excellencia-eleves', { liste: [], actif: -1 });
+const eleve = () => E.liste[E.actif];
+const garderE = () => ecrire('excellencia-eleves', E);
 
-// ---------- Mémoire de l'élève, dans ce navigateur seulement ----------
-const CLE = 'excellencia-maths-premiere';
-let S = { ex: {}, lu: {}, der: 0, cours: null, ouvert: {} };
-try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch {}
-const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch {} };
+let C = '', P = null, CH = [], EX = [], S = null; // classe ouverte, ses chapitres, ses examens, sa progression
+const VIDE = () => ({ ex: {}, der: 0, cours: null, ouvert: {}, hist: [], vus: {} });
+const cle = (c = C) => 'excellencia-maths-' + c + (eleve()?.id ? '-' + eleve().id : '');
+const garder = () => ecrire(cle(), S);
+function etapes(c) {
+  const p = PROG[c], L = [], total = p.ch.length; let deb = 1, b = 0;
+  p.ch.forEach((x, i) => {
+    const n = i + 1;
+    L.push({ id: 'examen-' + n, nom: x[0], court: String(n), ch: [n], nb: 10 });
+    if (p.bilans.includes(n)) { b++; L.push({ id: 'bilan-' + b, nom: `Bilan des chapitres ${deb} à ${n}`, court: 'B' + b, ch: range(deb, n), nb: 20, grand: 1 }); deb = n + 1; }
+    if (n === total) L.push({ id: 'examen-final', nom: 'Examen final, tout le programme', court: 'F', ch: range(1, total), nb: 30, grand: 1 });
+  });
+  return L;
+}
+function ouvrir(c) { C = c; P = PROG[c]; CH = P.ch; EX = etapes(c); S = lireMem(cle(), VIDE()); if (eleve() && eleve().classe !== c) { eleve().classe = c; garderE(); } }
+const lien = h => `#${C}/${h}`;
 const valide = e => (S.ex[e.id]?.note ?? -1) >= SEUIL;
 const rang = e => EX.indexOf(e);
 const permis = e => rang(e) === 0 || valide(EX[rang(e) - 1]) || valide(e) || S.ouvert[e.id];
 const prochain = () => EX.find(e => !valide(e));
 const fr = n => String(Math.round(n * 10) / 10).replace('.', ',');
+const echap = t => { const d = document.createElement('div'); d.textContent = t; return d.innerHTML.replace(/"/g, '&quot;'); };
+const jour = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const minutes = s => s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, '0')}`;
+const taille = o => o > 1e6 ? fr(o / 1048576) + ' Mo' : Math.round(o / 1024) + ' Ko';
 
 // ---------- Chargement des chapitres et des questions ----------
-window.COURS = {}; window.QUESTIONS = {};
+window.COURS = {}; window.QUESTIONS = {}; window.VIDEO = {};
 const charges = {};
 const charger = f => charges[f] ??= new Promise((ok, non) => {
   const s = document.createElement('script');
@@ -50,8 +46,9 @@ const charger = f => charges[f] ??= new Promise((ok, non) => {
   document.head.append(s);
 });
 const deux = n => String(n).padStart(2, '0');
-const cours = n => charger(`cours/chapitre-${deux(n)}.js`).then(() => window.COURS[n]);
-const questions = n => charger(`questions/chapitre-${deux(n)}.js`).then(() => window.QUESTIONS[n]);
+const cours = (n, c = C) => charger(`cours/${c}/chapitre-${deux(n)}.js`).then(() => window.COURS[c + '-' + n]);
+const questions = (n, c = C) => charger(`questions/${c}/chapitre-${deux(n)}.js`).then(() => window.QUESTIONS[c + '-' + n]);
+const Q = x => window.QUESTIONS[C + '-' + x.n][x.i];
 
 const $ = (s, r = document) => r.querySelector(s);
 const M = $('#contenu');
@@ -71,23 +68,98 @@ addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = inner
 const titre = t => { document.title = t; };
 const panne = () => { M.innerHTML = '<div class="page"><h1>La page n’a pas pu se charger</h1><p>Vérifiez la connexion, puis réessayez.</p><button class="btn" id="encore">Réessayer</button></div>'; $('#encore').onclick = route; };
 
-// ---------- Accueil ----------
-const etat = e => { const r = S.ex[e.id]; if (!r) return ''; return valide(e) ? `<span class="ok">Validé, ${fr(r.note)}/20</span>` : `<span class="ko">${fr(r.note)}/20, à refaire</span>`; };
-const ligne = e => e.grand
-  ? `<li class="bil"><span class="num" aria-hidden="true">${e.court}</span><div><b>${e.nom}</b><small>${e.nb} questions ${etat(e)}</small></div><div class="go"><a href="#${e.id}">Examen</a></div></li>`
-  : `<li><span class="num">${e.court}</span><div><b><a href="#chapitre-${e.court}">${e.nom}</a></b><small>${CH[e.court - 1][1]} ${etat(e)}</small></div><div class="go"><a href="#chapitre-${e.court}">Cours</a><a href="#${e.id}">Examen</a></div></li>`;
+// ---------- Téléchargements ----------
+// Dans l'aperçu Claude, le navigateur passe par une fonction du visualiseur ; ailleurs, un lien ordinaire suffit
+const relais = window.claude?.use ? window.claude.use('downloads').catch(() => null) : null;
+async function enregistrer(nom, donnees, bouton) {
+  const dire = t => { if (!bouton) return; bouton.dataset.t ??= bouton.innerHTML; bouton.textContent = t; setTimeout(() => { bouton.innerHTML = bouton.dataset.t; }, 4000); };
+  try {
+    const d = relais && await Promise.race([relais, new Promise(r => setTimeout(r, 4000, null))]);
+    if (d) {
+      dire('Préparation…');
+      if (typeof donnees === 'string') {
+        const r = await fetch(donnees).catch(() => null);
+        if (!r?.ok) { open(donnees, '_blank'); return dire('Fichier ouvert'); }
+        donnees = await r.blob();
+      }
+      await d.save({ filename: nom, data: donnees });
+    } else {
+      const a = document.createElement('a'), u = typeof donnees === 'string' ? donnees : URL.createObjectURL(donnees);
+      a.href = u; a.download = nom; document.body.append(a); a.click(); a.remove();
+      if (u !== donnees) setTimeout(() => URL.revokeObjectURL(u), 60000);
+    }
+    dire('Fichier envoyé');
+  } catch (x) { console.error(x); dire('Téléchargement annulé'); }
+}
+addEventListener('click', ev => {
+  const b = ev.target.closest?.('[data-fichier]');
+  if (b) { ev.preventDefault(); enregistrer(b.dataset.nom, b.dataset.fichier, b); }
+});
+const bouton = (fichier, nom, texte, cl = 'btn line') => `<a class="${cl}" href="${fichier}" data-fichier="${fichier}" data-nom="${nom}" download="${nom}">${texte}</a>`;
 
-function accueil() {
-  titre('Maths Première C et D');
-  const fini = EX.filter(valide).length, p = prochain();
-  const suite = S.der ? `<a class="btn gold" href="#chapitre-${S.der}">Reprendre le chapitre ${S.der}</a>` : '<a class="btn gold" href="#chapitre-1">Commencer le chapitre 1</a>';
+// ---------- Accueil : le nom, puis la classe ----------
+const resume = c => {
+  const s = lireMem(cle(c), VIDE()), e = etapes(c), k = e.filter(x => (s.ex[x.id]?.note ?? -1) >= SEUIL).length;
+  return k ? `${k} examen${k > 1 ? 's' : ''} validé${k > 1 ? 's' : ''} sur ${e.length}` : `${PROG[c].ch.length} chapitres`;
+};
+function accueil(nouveau) {
+  C = ''; titre('Maths au lycée, Togo');
+  const moi = nouveau ? null : eleve();
+  M.innerHTML = `<section class="hero porte"><div class="in"><div class="say">
+    <h1>Les maths du lycée, de la Seconde à la Terminale</h1>
+    <p>Un cours expliqué, une vidéo, des exercices corrigés et un examen pour chaque chapitre. Vous avancez à votre rythme et vous voyez vos notes monter.</p>
+    <img class="grand" src="img/drapeau-togo.svg" alt="" width="220" height="136"></div>
+    <form id="porte" autocomplete="off"><h2>${moi ? `Bonjour ${echap(moi.nom)}` : 'Qui êtes-vous ?'}</h2>
+      ${moi ? '' : '<label for="nom">Votre nom ou votre prénom</label><input id="nom" type="text" maxlength="40" autocomplete="name">'}
+      <p class="mot" role="status"></p>
+      <fieldset><legend>${moi ? 'Dans quelle classe travaillez-vous ?' : 'Votre classe'}</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}" class="${moi?.classe === c ? 'ici' : ''}"><b>${PROG[c].nom}</b><small>${moi ? resume(c) : PROG[c].ch.length + ' chapitres'}</small></button>`).join('')}</fieldset>
+      ${E.liste.length ? `<div class="autres">${E.liste.map((x, i) => i === E.actif && moi ? '' : `<button type="button" class="txt" data-i="${i}">Je suis ${echap(x.nom)}</button>`).join('')}${moi ? '<button type="button" class="txt" id="neuf">Je suis un autre élève</button>' : ''}</div>` : ''}
+    </form></div></section>
+    <section class="band"><div class="in avant"><div><h2>Avant-propos</h2>
+      <p>Ce site gratuit a été créé par <strong>TAGBA Awèréou</strong> pour les élèves et les enseignants du Togo, à partir des cours de <strong>M. MAGNAN Téyi</strong>, son enseignant de mathématiques au lycée Aouda.</p>
+      <p>Lisez l’avant-propos avant de commencer : il explique le projet et comment y participer.</p>
+      <div class="row"><a class="btn" href="#a-propos">Lire l’avant-propos</a></div></div>
+      <div><h2>Soutenir le projet</h2>
+      <p>Nous voulons lancer une application. Enseignants, parents, amis : envoyez des ressources, aidez-nous financièrement ou partagez le site.</p>
+      <p><a href="tel:+22898051621">+228 98 05 16 21</a><br><a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a></p>
+      <div class="row"><a class="btn line" href="#soutenir">Faire une action</a></div></div></div></section>`;
+  const F = $('#porte');
+  F.onsubmit = ev => {
+    ev.preventDefault();
+    const c = ev.submitter?.value;
+    if (!moi) {
+      const nom = $('#nom').value.trim().replace(/\s+/g, ' ');
+      if (!nom) { $('.mot').textContent = 'Écrivez d’abord votre nom.'; $('#nom').focus(); return; }
+      if (!c) { $('.mot').textContent = 'Choisissez maintenant votre classe.'; return; }
+      E.liste.push({ id: E.liste.length ? Date.now().toString(36) : '', nom, classe: c }); E.actif = E.liste.length - 1; garderE();
+    }
+    if (c) location.hash = '#' + c;
+  };
+  F.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { E.actif = +b.dataset.i; garderE(); accueil(); menu('accueil'); $('#porte h2').scrollIntoView({ block: 'nearest' }); }; });
+  if (moi) $('#neuf').onclick = () => { accueil(true); $('#nom').focus(); };
+}
+
+// ---------- Accueil d'une classe ----------
+const etat = e => { const r = S.ex[e.id]; if (!r) return ''; return valide(e) ? `<span class="ok">Validé, ${fr(r.note)}/20</span>` : `<span class="ko">${fr(r.note)}/20, à refaire</span>`; };
+const aVideo = n => VIDEOS[C + '-' + n];
+const ligne = e => e.grand
+  ? `<li class="bil"><span class="num" aria-hidden="true">${e.court}</span><div><b>${e.nom}</b><small>${e.nb} questions ${etat(e)}</small></div><div class="go"><a href="${lien(e.id)}">Examen</a></div></li>`
+  : `<li><span class="num">${e.court}</span><div><b><a href="${lien('chapitre-' + e.court)}">${e.nom}</a></b><small>${CH[e.court - 1][1]} ${etat(e)}</small></div><div class="go"><a href="${lien('chapitre-' + e.court)}">Cours</a>${aVideo(e.court) ? `<a href="${lien('video-' + e.court)}">Vidéo</a>` : ''}<a href="${lien(e.id)}">Examen</a></div></li>`;
+
+function classe() {
+  titre(`${P.nom} | Maths`);
+  const fini = EX.filter(valide).length, p = prochain(), nv = CH.filter((_, i) => aVideo(i + 1)).length, ne = (EPREUVES[C] || []).length;
   M.innerHTML = `<section class="hero"><div class="in"><div class="say">
-    <h1>Le cours de maths de Première, chapitre après chapitre</h1>
-    <p>Quinze chapitres expliqués, des exercices corrigés pas à pas, et un examen à la fin de chacun. Chaque examen validé fait monter votre courbe, jusqu’à l’examen final.</p>
-    <div class="row">${suite}${p ? `<a class="btn line" href="#${p.id}">Prochain examen</a>` : ''}</div>
-    <p><strong>${fini}</strong> examen${fini > 1 ? 's' : ''} validé${fini > 1 ? 's' : ''} sur ${EX.length}</p></div>
+    <h1>${P.nom}</h1>
+    <p>${eleve() ? `Bonjour ${echap(eleve().nom)}. ` : ''}${fini ? `Vous avez validé ${fini} examen${fini > 1 ? 's' : ''} sur ${EX.length}. Chaque point doré est une étape gagnée.` : 'Lisez le premier chapitre, regardez sa vidéo, puis passez l’examen. Chaque examen validé fait avancer votre courbe.'}</p>
+    <div class="row"><a class="btn gold" href="${lien('chapitre-' + (S.der || 1))}">${S.der ? 'Reprendre' : 'Commencer'} le chapitre ${S.der || 1}</a>${p ? `<a class="btn line" href="${lien(p.id)}">Prochain examen</a>` : ''}</div></div>
     <svg id="courbe" role="img" aria-label="Courbe de progression : ${fini} étapes validées sur ${EX.length}"></svg></div></section>
-    <section class="band" id="les-chapitres"><div class="in"><h2>Les 15 chapitres</h2><ol class="list">${EX.map(ligne).join('')}</ol></div></section>`;
+    <section class="band"><div class="in"><ul class="parts">
+      <li><a href="${lien('cours')}">Lire le cours</a><p>${CH.length} chapitres, avec exercices corrigés et cas pratiques au Togo.</p></li>
+      ${nv ? `<li><a href="${lien('videos')}">Regarder les vidéos</a><p>${nv} cours expliqués à voix haute, avec des extraits à garder.</p></li>` : ''}
+      <li><a href="${lien('examens')}">Passer les examens</a><p>${EX.length} étapes dans l’ordre, notées sur 20, et votre évolution.</p></li>
+      ${ne ? `<li><a href="${lien('epreuves')}">Télécharger les épreuves</a><p>Devoirs et compositions des trois trimestres, avec corrigés.</p></li>` : ''}</ul>
+      <h2 id="les-chapitres">Les ${CH.length} chapitres</h2><ol class="list">${EX.map(ligne).join('')}</ol></div></section>`;
   vue.observe($('#courbe'));
 }
 
@@ -114,22 +186,22 @@ function courbe() {
   });
   s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.innerHTML = o;
 }
-const vue = new ResizeObserver(courbe);
+const vue = new ResizeObserver(() => { courbe(); evolution(); });
 
 // ---------- Chapitre ----------
 async function chapitre(n) {
   const [nom, theme] = CH[n - 1], e = EX.find(x => x.id === 'examen-' + n);
-  titre(`${nom} | Maths Première`);
+  titre(`${nom} | ${P.nom}`);
   M.innerHTML = '<p class="wait">Chargement du chapitre…</p>';
   const c = await cours(n);
-  if (location.hash !== '#chapitre-' + n) return;
+  if (location.hash !== lien('chapitre-' + n)) return;
   S.der = n; garder();
   M.innerHTML = `<div class="band head"><div class="in"><div><p>Chapitre ${n}, ${theme.toLowerCase()}</p><h1>${nom}</h1></div>
-    <div class="row"><button class="btn line" id="mode" aria-pressed="false">Exercices seulement</button><a class="btn gold" href="#${e.id}">Passer l’examen</a></div></div></div>
+    <div class="row"><button class="btn line" id="mode" aria-pressed="false">Exercices seulement</button>${aVideo(n) ? `<a class="btn line" href="${lien('video-' + n)}">Voir la vidéo</a>` : ''}<a class="btn gold" href="${lien(e.id)}">Passer l’examen</a></div></div></div>
     <div class="cols"><details class="toc" open><summary>Dans ce chapitre</summary></details><div>
     <article class="co">${c.html}</article>
     <div class="end"><h2>Chapitre terminé ?</h2><p>L’examen du chapitre comporte 10 questions. Il faut 14/20 pour le valider. ${etat(e)}</p>
-    <div class="row"><a class="btn" href="#${e.id}">Passer l’examen du chapitre ${n}</a>${n < 15 ? `<a class="btn line" href="#chapitre-${n + 1}">Chapitre ${n + 1}</a>` : ''}${n > 1 ? `<a class="btn line" href="#chapitre-${n - 1}">Chapitre ${n - 1}</a>` : ''}</div></div></div></div>`;
+    <div class="row"><a class="btn" href="${lien(e.id)}">Passer l’examen du chapitre ${n}</a>${n < CH.length ? `<a class="btn line" href="${lien('chapitre-' + (n + 1))}">Chapitre ${n + 1}</a>` : ''}${n > 1 ? `<a class="btn line" href="${lien('chapitre-' + (n - 1))}">Chapitre ${n - 1}</a>` : ''}</div></div></div></div>`;
   ajuster();
   const toc = $('.toc'), zone = $('.cols');
   if (innerWidth <= 940) toc.open = false;
@@ -153,24 +225,99 @@ async function chapitre(n) {
 }
 const texte = h => h.textContent.trim();
 
-// ---------- Parcours des examens ----------
+// ---------- Vidéos ----------
+function videos() {
+  titre(`Vidéos | ${P.nom}`);
+  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Le cours en vidéo</h1><p style="margin-top:10px">Regardez la vidéo avant ou après la lecture du chapitre. Chaque vidéo et ses extraits se téléchargent, pour les revoir sans connexion.</p></div></div></div>
+    <div class="band"><ul class="vids in">${CH.map((c, i) => { const v = aVideo(i + 1); return v ? `<li><a href="${lien('video-' + (i + 1))}"><img src="videos/${C}/${deux(i + 1)}.jpg" alt="" loading="lazy" width="640" height="360"><b>${i + 1}. ${c[0]}</b></a><small>${minutes(v.d)}${S.vus?.[i + 1] ? ', <span class="ok">vue</span>' : ''}</small></li>` : ''; }).join('')}</ul></div>`;
+}
+async function video(n) {
+  const v = aVideo(n), nom = CH[n - 1][0], k = `${C}-${n}`, base = `videos/${C}/${deux(n)}`;
+  titre(`${nom}, vidéo | ${P.nom}`);
+  M.innerHTML = '<p class="wait">Chargement de la vidéo…</p>';
+  await charger(base + '.js');
+  if (location.hash !== lien('video-' + n)) return;
+  const t = window.VIDEO[k], court = `maths-${C}-${deux(n)}`;
+  M.innerHTML = `<div class="band head"><div class="in"><div><p>Vidéo du chapitre ${n}, ${minutes(v.d)}</p><h1>${nom}</h1></div><div class="row"><a class="btn line" href="${lien('chapitre-' + n)}">Lire le cours</a><a class="btn gold" href="${lien('examen-' + n)}">Passer l’examen</a></div></div></div>
+    <div class="page ecran"><video id="film" controls playsinline preload="metadata" poster="${base}.jpg" src="${base}.mp4"></video>
+    <h2>Garder la vidéo</h2><div class="row">${bouton(base + '.mp4', court + '.mp4', `Vidéo complète, ${taille(v.o)}`, 'btn')}${v.x.map((x, i) => bouton(`${base}-${i + 1}.mp4`, `${court}-extrait-${i + 1}.mp4`, `Extrait : ${x[0]}, ${taille(x[1])}`)).join('')}</div>
+    <h2>Le texte de la vidéo</h2><p>Touchez une phrase pour aller à ce moment de la vidéo.</p>
+    <ol class="texte">${t.map(x => x.h ? `<li class="h">${x.h}</li>` : `<li><button data-t="${x.t}">${x.d}</button></li>`).join('')}</ol>
+    <div class="row end">${n < CH.length && aVideo(n + 1) ? `<a class="btn line" href="${lien('video-' + (n + 1))}">Vidéo suivante</a>` : ''}<a class="btn line" href="${lien('videos')}">Toutes les vidéos</a></div></div>`;
+  const f = $('#film'), B = [...M.querySelectorAll('.texte button')];
+  B.forEach(b => { b.onclick = () => { f.currentTime = +b.dataset.t + .05; f.play(); f.scrollIntoView({ block: 'nearest' }); }; });
+  try { const piste = f.addTextTrack('subtitles', 'Français', 'fr'), L = t.filter(x => x.d); L.forEach((x, i) => piste.addCue(new VTTCue(x.t, L[i + 1]?.t ?? v.d, x.d))); piste.mode = 'hidden'; } catch {}
+  f.ontimeupdate = () => { let i = B.findIndex(b => +b.dataset.t > f.currentTime); if (i < 0) i = B.length; B.forEach((b, j) => b.classList.toggle('ici', j === i - 1)); if (f.currentTime > v.d * .8 && !S.vus?.[n]) { (S.vus ??= {})[n] = 1; garder(); } };
+}
+
+// ---------- Épreuves ----------
+function epreuves() {
+  titre(`Épreuves | ${P.nom}`);
+  const L = EPREUVES[C] || [];
+  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Devoirs et compositions</h1><p style="margin-top:10px">Des épreuves complètes, dans l’ordre du programme. Faites le sujet en temps limité, sur feuille, avant d’ouvrir le corrigé.</p></div></div></div>
+    <div class="page">${[1, 2, 3].map(t => `<h2 class="tri">${t === 1 ? 'Premier' : t === 2 ? 'Deuxième' : 'Troisième'} trimestre</h2>${L.filter(e => e.t === t).map(e => `<section class="epr"><div><h3>${e.nom}</h3><p>${e.duree}, sur 20 points. ${e.sur}</p></div><div class="row">${bouton(`epreuves/${C}/${e.id}-sujet.pdf`, `maths-${C}-${e.id}-sujet.pdf`, 'Sujet (PDF)', 'btn')}${bouton(`epreuves/${C}/${e.id}-corrige.pdf`, `maths-${C}-${e.id}-corrige.pdf`, 'Corrigé (PDF)')}</div></section>`).join('')}`).join('')}</div>`;
+}
+
+// ---------- Parcours des examens et évolution ----------
+const essais = e => (S.hist || []).filter(h => h.id === e.id);
+function evolution() {
+  const s = $('#evol'); if (!s) return;
+  const L = EX.filter(e => S.ex[e.id]), w = s.clientWidth, h = 260, g = 34, b = 30, pas = Math.min(70, (w - g - 8) / Math.max(L.length, 1)), Y = n => 14 + (h - b - 14) * (1 - n / 20);
+  let o = '';
+  for (const n of [0, 5, 10, 15, 20]) o += `<path class="g" d="M${g} ${Y(n)}H${w}"/><text x="${g - 8}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`;
+  L.forEach((e, i) => {
+    const x = g + pas * (i + .5), t = essais(e), best = S.ex[e.id].note, prem = t.length ? t[0].note : best, l = Math.min(26, pas * .6);
+    o += `<rect class="${best >= SEUIL ? 'b' : 'r'}" x="${x - l / 2}" y="${Y(best)}" width="${l}" height="${Math.max(2, Y(0) - Y(best))}" rx="3"><title>${e.nom} : ${fr(best)}/20</title></rect>`;
+    if (prem < best) o += `<path class="p" d="M${x - l / 2 - 3} ${Y(prem)}h${l + 6}"/>`;
+    if (pas > 17 || i % 3 === 0) o += `<text x="${x}" y="${h - 10}" text-anchor="middle">${e.court}</text>`;
+  });
+  o += `<path class="s" d="M${g} ${Y(SEUIL)}H${w}"/>`;
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.innerHTML = o;
+}
 function examens() {
-  titre('Examens | Maths Première');
-  const p = prochain();
-  M.innerHTML = `<div class="band head"><div class="in"><div><h1>Vos examens</h1><p style="margin-top:10px">Avec 14/20 ou plus, l’examen est validé et le suivant s’ouvre. Vous pouvez recommencer autant de fois qu’il faut : les questions changent.</p></div>
-    ${p ? `<a class="btn gold" href="#${p.id}">${p.grand ? p.nom : 'Examen du chapitre ' + p.court}</a>` : '<strong>Tout le programme est validé. Bravo !</strong>'}</div></div>
-    <div class="page"><ol class="path" style="margin-top:0">${EX.map(e => {
-      const c = valide(e) ? 'done' : e === p ? 'now' : permis(e) ? '' : 'lock';
-      return `<li class="${c} ${e.grand ? 'big' : ''}"><span class="dot"><span>${e.court}</span></span><div><b>${e.nom}</b><small>${e.nb} questions. ${etat(e) || (c === 'lock' ? 'À ouvrir en validant l’examen précédent' : 'Pas encore passé')}</small></div><div class="go"><a href="#${e.id}">${valide(e) ? 'Refaire' : c === 'lock' ? 'Voir' : 'Passer'}</a></div></li>`;
+  titre(`Examens | ${P.nom}`);
+  const p = prochain(), faits = EX.filter(e => S.ex[e.id]), moy = faits.length ? faits.reduce((a, e) => a + S.ex[e.id].note, 0) / faits.length : 0, ok = EX.filter(valide).length;
+  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Vos examens</h1><p style="margin-top:10px">Avec 14/20 ou plus, l’examen est validé et le suivant s’ouvre. Vous pouvez recommencer autant de fois qu’il faut : les questions changent.</p></div>
+    ${p ? `<a class="btn gold" href="${lien(p.id)}">${p.grand ? p.nom : 'Examen du chapitre ' + p.court}</a>` : '<strong>Tout le programme est validé. Bravo !</strong>'}</div></div>
+    <div class="page"><h2>Votre évolution</h2>
+    ${faits.length ? `<p><b>${ok}</b> examen${ok > 1 ? 's' : ''} validé${ok > 1 ? 's' : ''} sur ${EX.length}, moyenne de vos meilleures notes : <b>${fr(moy)}/20</b>.</p><svg id="evol" role="img" aria-label="Meilleure note de chaque examen passé : ${faits.map(e => e.court + ' : ' + fr(S.ex[e.id].note)).join(', ')}"></svg><p class="cle"><i class="b"></i>meilleure note <i class="p"></i>premier essai, s’il était plus bas <i class="s"></i>14/20 pour valider</p>
+    <div class="row"><button class="btn" id="bulletin">Télécharger mon relevé de notes</button></div>` : '<p>Passez un premier examen : vos notes s’afficheront ici, et vous verrez votre progression chapitre après chapitre.</p>'}
+    <h2 style="margin-top:44px">Le parcours</h2><ol class="path">${EX.map(e => {
+      const c = valide(e) ? 'done' : e === p ? 'now' : permis(e) ? '' : 'lock', t = essais(e);
+      return `<li class="${c} ${e.grand ? 'big' : ''}"><span class="dot"><span>${e.court}</span></span><div><b>${e.nom}</b><small>${e.nb} questions. ${etat(e) || (c === 'lock' ? 'À ouvrir en validant l’examen précédent' : 'Pas encore passé')}${t.length > 1 ? `. Vos essais : ${t.slice(-5).map(h => fr(h.note)).join(', ')}` : ''}</small></div><div class="go"><a href="${lien(e.id)}">${valide(e) ? 'Refaire' : c === 'lock' ? 'Voir' : 'Passer'}</a></div></li>`;
     }).join('')}</ol>
-    <p style="margin-top:34px">Les notes sont gardées dans ce navigateur, sur cet appareil. Pour qu’un autre élève utilise l’appareil, il faut effacer la progression.</p>
-    <div id="effacer"><button class="txt">Effacer la progression</button></div></div>`;
+    <p style="margin-top:34px">Les notes sont gardées dans ce navigateur, sur cet appareil. Un autre élève peut utiliser le même appareil avec son propre nom, depuis <a href="#accueil">l’accueil</a>.</p>
+    <div id="effacer"><button class="txt">Effacer ma progression en ${P.nom}</button></div></div>`;
+  if ($('#evol')) { vue.observe($('#evol')); $('#bulletin').onclick = ev => bulletin(ev.currentTarget); }
   $('#effacer button').onclick = () => {
-    $('#effacer').innerHTML = '<div class="warn"><p>Toutes les notes de cet appareil seront perdues.</p><div class="row"><button class="btn" id="oui">Effacer les notes</button><button class="btn line" id="non">Les garder</button></div></div>';
-    $('#non').onclick = examens;
-    $('#oui').onclick = () => { S = { ex: {}, lu: {}, der: 0, cours: null, ouvert: {} }; garder(); examens(); scrollTo(0, 0); };
+    $('#effacer').innerHTML = '<div class="warn"><p>Toutes vos notes de cette classe seront perdues.</p><div class="row"><button class="btn" id="oui">Effacer les notes</button><button class="btn line" id="non">Les garder</button></div></div>';
+    $('#non').onclick = () => examens();
+    $('#oui').onclick = () => { S = VIDE(); garder(); examens(); scrollTo(0, 0); };
     $('#non').focus();
   };
+}
+// Le relevé de notes est une image, facile à garder ou à envoyer sur un téléphone
+async function bulletin(b) {
+  await document.fonts.ready;
+  const L = EX.filter(e => S.ex[e.id]), W = 1080, H = 470 + L.length * 58, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), T = (t, a, y, f, col, al = 'left') => { x.font = f; x.fillStyle = col; x.textAlign = al; x.fillText(t, a, y); };
+  const im = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
+  const [logo, drap] = await Promise.all([im('img/logo.png'), im('img/drapeau-togo.svg')]), mt = 'px Montserrat, sans-serif', ss = 'px "Source Sans 3", sans-serif';
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#17126b'; x.fillRect(0, 0, W, 210);
+  if (logo) { x.fillStyle = '#fff'; x.fillRect(50, 0, 140, 160); x.drawImage(logo, 60, 14, 120, 120 * logo.height / logo.width); }
+  if (drap) x.drawImage(drap, W - 180, 50, 130, 80);
+  T('Relevé de notes', 230, 90, '800 50' + mt, '#fff'); T(`Mathématiques, ${P.nom}`, 230, 140, '400 30' + ss, '#d9d7ff');
+  T(eleve()?.nom || 'Élève', 50, 285, '800 42' + mt, '#15122f'); T(jour(Date.now()), W - 50, 285, '400 28' + ss, '#57546f', 'right');
+  const moy = L.reduce((a, e) => a + S.ex[e.id].note, 0) / L.length;
+  T(`${EX.filter(valide).length} examens validés sur ${EX.length}. Moyenne des meilleures notes : ${fr(moy)}/20`, 50, 335, '400 28' + ss, '#15122f');
+  L.forEach((e, i) => {
+    const y = 410 + i * 58, ok = valide(e); let nom = e.grand ? e.nom : `${e.court}. ${e.nom}`; x.font = '400 27' + ss; while (x.measureText(nom).width > 540) nom = nom.slice(0, -2) + '…';
+    x.fillStyle = '#dcdbe8'; x.fillRect(50, y + 18, W - 100, 1.5); T(nom, 50, y, '400 27' + ss, '#15122f');
+    x.fillStyle = '#ecebf5'; x.fillRect(610, y - 18, 290, 16); x.fillStyle = ok ? '#f2b233' : '#c8141e'; x.fillRect(610, y - 18, 290 * S.ex[e.id].note / 20, 16);
+    T(fr(S.ex[e.id].note) + '/20', W - 50, y, '700 28' + mt, ok ? '#10693c' : '#c8141e', 'right');
+  });
+  T('Notes obtenues en entraînement sur le site. Ce relevé n’est pas un document officiel.', 50, H - 26, '400 22' + ss, '#57546f');
+  c.toBlob(d => enregistrer(`releve-maths-${C}.png`, d, b), 'image/png');
 }
 
 // ---------- Un examen ----------
@@ -185,7 +332,7 @@ async function tirer(e) {
   const pris = [];
   for (let t = 0; pris.length < e.nb; t++) for (const l of melange(lots)) if (pris.length < e.nb && l[t]) pris.push(l[t]);
   const liste = e.ch.length > 1 ? pris.sort((a, b) => a[0] - b[0]) : pris;
-  return { id: e.id, q: liste.map(([n, i]) => ({ n, i, o: window.QUESTIONS[n][i].o ? melange([0, 1, 2, 3]) : null, r: null })), pb: melange(e.ch)[0], al: Math.random() };
+  return { id: e.id, q: liste.map(([n, i]) => ({ n, i, o: window.QUESTIONS[C + '-' + n][i].o ? melange([0, 1, 2, 3]) : null, r: null })), pb: melange(e.ch)[0], al: Math.random() };
 }
 const lire = t => {
   t = String(t ?? '').trim().replace(/[−–]/g, '-').replace(/\s/g, '').replace(/,/g, '.');
@@ -194,7 +341,7 @@ const lire = t => {
   return m[2] ? m[1] / m[2] : +m[1];
 };
 const juste = x => {
-  const q = window.QUESTIONS[x.n][x.i];
+  const q = Q(x);
   return q.o ? x.r === 0 : Math.abs(lire(x.r) - q.n) <= q.t;
 };
 const repondu = x => x.r !== null && x.r !== '';
@@ -202,17 +349,17 @@ const repondu = x => x.r !== null && x.r !== '';
 async function probleme(d) {
   const t = document.createElement('template');
   t.innerHTML = (await cours(d.pb)).html;
-  const L = [...t.content.querySelectorAll('.exo.sit,.exo.rech')];
+  const L = [...t.content.querySelectorAll('.exo.sit,.exo.rech,.exo.togo')];
   return L[Math.floor(d.al * L.length)];
 }
 
 async function examen(e, force) {
-  titre(`${e.grand ? e.nom : 'Examen ' + e.court} | Maths Première`);
+  titre(`${e.grand ? e.nom : 'Examen ' + e.court} | ${P.nom}`);
   const nom = e.grand ? e.nom : `Examen du chapitre ${e.court}`;
   if (!permis(e)) {
     const av = EX[rang(e) - 1];
     M.innerHTML = `<div class="page"><h1>${nom}</h1><p>Cet examen s’ouvre quand le précédent est validé : ${av.grand ? av.nom : `chapitre ${av.court}, ${av.nom}`}.</p>
-      <div class="row"><a class="btn" href="#${av.id}">Passer l’examen précédent</a><button class="txt" id="forcer">J’ai déjà étudié ces chapitres en classe : ouvrir quand même</button></div></div>`;
+      <div class="row"><a class="btn" href="${lien(av.id)}">Passer l’examen précédent</a><button class="txt" id="forcer">J’ai déjà étudié ces chapitres en classe : ouvrir quand même</button></div></div>`;
     $('#forcer').onclick = () => { S.ouvert[e.id] = 1; garder(); route(); };
     return;
   }
@@ -220,12 +367,12 @@ async function examen(e, force) {
   let d = !force && S.cours?.id === e.id ? S.cours : null;
   if (d) await Promise.all([...new Set(d.q.map(x => x.n))].map(questions)); else d = await tirer(e);
   const pb = await probleme(d);
-  if (location.hash !== '#' + e.id) return;
+  if (location.hash !== lien(e.id)) return;
   S.cours = d; garder();
   M.innerHTML = `<div class="band head"><div class="in"><div><p>${e.grand ? 'Semaine d’intégration' : e.nom}</p><h1>${nom}</h1></div></div></div>
     <form class="page" novalidate><p>${e.nb} questions notées sur 20, sans limite de temps. Prenez une feuille de brouillon. La correction complète s’affiche à la fin.</p>
     ${d.q.map((x, k) => {
-      const q = window.QUESTIONS[x.n][x.i];
+      const q = Q(x);
       return `<fieldset class="q" id="q${k}"><legend><b>${k + 1}</b>${q.q}</legend>${q.o
         ? x.o.map(o => `<label><input type="radio" name="r${k}" value="${o}" ${x.r === o ? 'checked' : ''}><span>${q.o[o]}</span></label>`).join('')
         : `<input type="text" id="r${k}" name="r${k}" inputmode="text" autocomplete="off" aria-label="Réponse à la question ${k + 1}" placeholder="Un nombre"><small>Exemples : 12 ; −3 ; 0,5 ; 2/3</small>`}</fieldset>`;
@@ -233,7 +380,7 @@ async function examen(e, force) {
     <section class="co"><h3>Problème à rédiger sur feuille</h3><p>Il n’est pas noté par le site. Rédigez-le entièrement ; vous comparerez avec la correction à la fin.</p><div id="pb"></div></section>
     <div class="bar"><span id="cpt"></span><span id="mot" role="status"></span><button class="btn">Terminer et corriger</button></div></form>`;
   const F = $('form'), copie = pb.cloneNode(true); copie.querySelector('details')?.remove(); copie.removeAttribute('id'); $('#pb').append(copie); ajuster();
-  d.q.forEach((x, k) => { if (!window.QUESTIONS[x.n][x.i].o) F.elements['r' + k].value = x.r ?? ''; });
+  d.q.forEach((x, k) => { if (!Q(x).o) F.elements['r' + k].value = x.r ?? ''; });
   const cpt = () => { $('#cpt').textContent = `${d.q.filter(repondu).length} réponse${d.q.filter(repondu).length > 1 ? 's' : ''} sur ${d.q.length}`; };
   cpt();
   F.oninput = ev => { const k = +ev.target.name.slice(1), x = d.q[k]; x.r = x.o ? +ev.target.value : ev.target.value; garder(); cpt(); $('#mot').textContent = ''; sur = false; };
@@ -252,43 +399,85 @@ function resultat(e, d, pb) {
   const avant = valide(e), bon = d.q.filter(juste).length, note = Math.floor(bon / d.q.length * 200) / 10;
   const r = S.ex[e.id] || { note: 0, n: 0 };
   S.ex[e.id] = { note: Math.max(r.note, note), n: r.n + 1, vu: d.q.map(x => [x.n, x.i]) };
+  (S.hist ??= []).push({ id: e.id, note, d: Date.now() }); S.hist = S.hist.slice(-400);
   S.cours = null; garder();
   const ok = note >= SEUIL, suiv = EX[rang(e) + 1];
   const revoir = [...new Set(d.q.filter(x => !juste(x)).map(x => x.n))];
   M.innerHTML = `<div class="page"><h1>${ok ? (suiv ? 'Examen validé' : 'Programme terminé, bravo !') : 'Pas encore validé'}</h1>
     <p class="note ${ok ? 'ok' : 'ko'}">${fr(note)}/20</p>
     <p>${bon} bonne${bon > 1 ? 's' : ''} réponse${bon > 1 ? 's' : ''} sur ${d.q.length}. ${ok ? (suiv && !avant ? `L’examen suivant est ouvert : ${suiv.nom}.` : '') : `Il faut ${SEUIL}/20 pour valider.${avant ? ' Votre ancienne validation est conservée.' : ' Relisez la correction, revoyez le cours, puis recommencez : les questions changeront.'}`}</p>
-    <div class="row">${ok && suiv ? `<a class="btn" href="#${suiv.id}">${suiv.grand ? suiv.nom : 'Examen du chapitre ' + suiv.court}</a>` : ''}<button class="btn ${ok ? 'line' : ''}" id="refaire">Refaire l’examen</button><a class="btn line" href="#examens">Tous les examens</a></div>
-    ${revoir.length ? `<p>À revoir : ${revoir.map(n => `<a href="#chapitre-${n}">${CH[n - 1][0]}</a>`).join(', ')}.</p>` : ''}
-    <h2 style="margin-top:44px">Correction</h2>
+    <div class="row">${ok && suiv ? `<a class="btn" href="${lien(suiv.id)}">${suiv.grand ? suiv.nom : 'Examen du chapitre ' + suiv.court}</a>` : ''}<button class="btn ${ok ? 'line' : ''}" id="refaire">Refaire l’examen</button><button class="btn line" id="copie">Télécharger ma copie corrigée</button><a class="btn line" href="${lien('examens')}">Tous les examens</a></div>
+    ${revoir.length ? `<p>À revoir : ${revoir.map(n => `<a href="${lien('chapitre-' + n)}">${CH[n - 1][0]}</a>`).join(', ')}.</p>` : ''}
+    <div id="acopier"><h2 style="margin-top:44px">Correction</h2>
     ${d.q.map((x, k) => {
-      const q = window.QUESTIONS[x.n][x.i], j = juste(x);
+      const q = Q(x), j = juste(x);
       const div = document.createElement('div'); div.textContent = x.r ?? '';
       const mien = !repondu(x) ? 'aucune' : q.o ? q.o[x.r] : div.innerHTML;
       return `<div class="res"><p><b>${k + 1}.</b> ${q.q}</p><p class="${j ? 'ok' : 'ko'}">${j ? 'Juste' : 'Faux'}</p>${j ? '' : `<p>Votre réponse : ${mien}</p>`}<p>Bonne réponse : <strong>${q.o ? q.o[0] : q.s}</strong></p><p>${q.e}</p></div>`;
     }).join('')}
-    <section class="co"><h3>Correction du problème à rédiger</h3><div id="pb"></div></section></div>`;
+    <section class="co"><h3>Correction du problème à rédiger</h3><div id="pb"></div></section></div></div>`;
   const c = pb.cloneNode(true); c.removeAttribute('id'); c.querySelector('details').open = true; $('#pb').append(c); ajuster();
+  $('#copie').onclick = ev => copie(e, note, ev.currentTarget);
   $('#refaire').onclick = () => { if (S.ouvert[e.id] || permis(e)) examen(e, true).then(() => scrollTo(0, 0)).catch(panne); };
   scrollTo(0, 0); M.focus({ preventScroll: true });
 }
 
+// La copie corrigée : une page autonome, lisible sans connexion
+async function copie(e, note, b) {
+  await charger('katex/copie.js');
+  const z = $('#acopier').cloneNode(true); z.querySelectorAll('details').forEach(d => { d.open = true; });
+  const nom = e.grand ? e.nom : `Examen du chapitre ${e.court} : ${e.nom}`;
+  const h = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${nom}</title><style>${window.STYLE_COPIE}
+  body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;color:#15122f;background:#fff}h1{font-size:26px;margin:0}.n{font-size:44px;font-weight:800;color:${note >= SEUIL ? '#10693c' : '#c8141e'};margin:.2em 0}
+  .res{border-top:1px solid #dcdbe8;padding:10px 0}.ok{color:#10693c;font-weight:700}.ko{color:#c8141e;font-weight:700}summary{display:none}.scroll,.dm{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #dcdbe8;padding:5px 9px}
+  svg.fig{width:100%;height:auto}svg.fig path,svg.fig circle{fill:none;stroke:#15122f;stroke-width:1.6}svg.fig .g{stroke:#dcdbe8;stroke-width:1}svg.fig .c1{stroke:#2b2aa8}svg.fig .c2{stroke:#c8141e}svg.fig .c3{stroke:#a46c00}svg.fig .d{stroke-dasharray:5 5}svg.fig circle.pt{fill:#15122f}svg.fig text{font-size:14px}</style>
+  <p>Mathématiques, ${P.nom}. ${echap(eleve()?.nom || '')}, le ${jour(Date.now())}</p><h1>${nom}</h1><p class="n">${fr(note)}/20</p>${z.innerHTML}</html>`;
+  enregistrer(`copie-maths-${C}-${e.id}.html`, new Blob([h], { type: 'text/html' }), b);
+}
+
+// ---------- Avant-propos ----------
+async function apropos() { 
+  titre('Avant-propos | Maths'); await charger('a-propos.js'); M.innerHTML = window.APROPOS;
+  $('#partager').onclick = async ev => {
+    const b = ev.currentTarget, url = location.href.split('#')[0], dire = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Partager le site'; }, 4000); };
+    try {
+      if (navigator.share) await navigator.share({ title: 'Maths au lycée, Togo', text: 'Cours, vidéos et examens de maths gratuits, de la Seconde à la Terminale.', url });
+      else { await navigator.clipboard.writeText(url); dire('Lien copié'); }
+    } catch (x) { if (x.name !== 'AbortError') dire('Copiez l’adresse de la page'); }
+  };
+}
+
 // ---------- Navigation ----------
+function menu(h) {
+  const c = C || eleve()?.classe;
+  $('#classe').textContent = C ? P.nom : 'Lycée, Togo';
+  const L = C ? [['cours', 'Cours'], CH.some((_, i) => aVideo(i + 1)) && ['videos', 'Vidéos'], ['examens', 'Examens'], EPREUVES[C] && ['epreuves', 'Épreuves']].filter(Boolean).map(([k, t]) => [lien(k), t]) : [...(c ? [['#' + c, PROG[c].nom]] : []), ['#a-propos', 'Avant-propos']];
+  const ici = { chapitre: 'cours', cours: 'cours', '': 'cours', video: 'videos', videos: 'videos', epreuves: 'epreuves', examens: 'examens', examen: 'examens', bilan: 'examens', 'a-propos': 'a-propos' }[h === 'soutenir' ? 'a-propos' : h.split('-')[0] === 'a' ? h : h.split('-')[0]];
+  $('#nav').innerHTML = L.map(([u, t]) => `<a href="${u}" ${u.endsWith('/' + ici) || u === '#' + ici ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+}
 let premier = true;
 async function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'accueil', m = h.match(/^chapitre-(\d+)$/), e = EX.find(x => x.id === h);
-  if (h === 'contenu') return M.focus();
-  document.querySelectorAll('.top nav a').forEach(a => {
-    const ici = a.hash === '#examens' ? h === 'examens' || !!e : !!m || h === 'chapitres';
-    ici ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  });
+  const brut = decodeURIComponent(location.hash.slice(1));
+  if (brut === 'contenu') return M.focus();
+  // Anciennes adresses du site de Première
+  if (/^(chapitres|examens|chapitre-\d+|examen-\w+|bilan-\d)$/.test(brut)) return location.replace('#premiere/' + (brut === 'chapitres' ? 'cours' : brut));
+  const [c, h = ''] = brut.split('/');
   vue.disconnect();
+  if (PROG[c]) ouvrir(c); else C = '';
+  menu(C ? h : c || 'accueil');
   try {
-    if (m && CH[m[1] - 1]) await chapitre(+m[1]);
-    else if (e) await examen(e);
-    else if (h === 'examens') examens();
-    else { accueil(); if (h === 'chapitres') { $('#les-chapitres').scrollIntoView({ behavior: 'instant' }); premier = false; return; } }
+    if (!C) c === 'a-propos' || c === 'soutenir' ? await apropos() : accueil();
+    else {
+      const m = h.match(/^(chapitre|video)-(\d+)$/), e = EX.find(x => x.id === h);
+      if (m && CH[m[2] - 1] && (m[1] === 'chapitre' || aVideo(m[2]))) await (m[1] === 'chapitre' ? chapitre : video)(+m[2]);
+      else if (e) await examen(e);
+      else if (h === 'examens') examens();
+      else if (h === 'videos') videos();
+      else if (h === 'epreuves') epreuves();
+      else { classe(); if (h === 'cours') { $('#les-chapitres').scrollIntoView({ behavior: 'instant' }); premier = false; return; } }
+    }
   } catch (x) { console.error(x); panne(); }
+  if (c === 'soutenir' && $('#soutenir')) { $('#soutenir').scrollIntoView({ behavior: 'instant' }); premier = false; return; }
   scrollTo({ top: 0, behavior: 'instant' });
   if (!premier) M.focus({ preventScroll: true });
   premier = false;

@@ -1,0 +1,211 @@
+@devoir-1 | Devoir n° 1 | 1 | 3 heures | Limites, continuité, dérivation, suites ; étude de fonctions.
+## Exercice 1 : limites et bijection
+1. Calculer : a) $\limp\left(\sqrt{x^2+2x}-x\right)$ [1]
+b) $\lm0\f{\sin3x}x$ [1]
+2. $f(x)=x^3+x-3$. a) Montrer que $f$ est une bijection de $\R$ vers $\R$. [1]
+b) En déduire que l'équation $f(x)=0$ a une seule solution $\alpha$. [0,5]
+c) Montrer que $1,2<\alpha<1,3$. [1]
+d) Calculer $(f^{-1})'(-1)$. [1,5]
+---
+1. a) $\f{2x}{\sqrt{x^2+2x}+x}\to1$. b) $3\times\f{\sin3x}{3x}\to3$.
+2. a) $f'(x)=3x^2+1>0$ : $f$ est continue et strictement croissante, de $-\infty$ à $+\infty$. b) 0 a un seul antécédent. c) $f(1,2)=-0,072<0$ et $f(1,3)=0,497>0$. d) $f(1)=-1$ et $f'(1)=4$ : $\f14$.
+## Exercice 2 : une suite récurrente
+$U_0=0$ et $U_{n+1}=\sqrt{2+U_n}$.
+1. Montrer par récurrence que $0\leq U_n\leq2$ pour tout $n$. [1,5]
+2. Montrer que $(U_n)$ est croissante. [1,5]
+3. En déduire que $(U_n)$ converge et trouver sa limite. [2]
+---
+1. Vrai pour $U_0=0$. Si $0\leq U_n\leq2$, alors $2\leq2+U_n\leq4$ et $\sqrt2\leq U_{n+1}\leq2$. 2. $U_{n+1}^2-U_n^2=2+U_n-U_n^2=(2-U_n)(1+U_n)\geq0$, et les termes sont positifs. 3. Croissante et majorée par 2 : elle converge vers $l$. La fonction $x\mapsto\sqrt{2+x}$ est continue : $l=\sqrt{2+l}$, $l\geq0$, donc $l^2-l-2=0$ et $l=2$.
+## Exercice 3 : étude d'une fonction
+$f(x)=\f{x^2-2x+4}{x-2}$ et $(\mathcal C)$ est sa courbe.
+1. Montrer que $f(x)=x+\f4{x-2}$. [1]
+2. Donner les limites aux bornes de $D_f$ et les asymptotes de $(\mathcal C)$. [2]
+3. Calculer $f'(x)$ et étudier son signe. [1,5]
+4. Dresser le tableau de variation. [1,5]
+5. Montrer que $\Omega(2;2)$ est centre de symétrie de $(\mathcal C)$. [1]
+6. Tracer $(\mathcal C)$. [1]
+7. Discuter, selon le réel $m$, le nombre de solutions de $f(x)=m$. [1]
+---
+1. $\f{x(x-2)+4}{x-2}$. 2. $D_f=\R\setminus\{2\}$. $-\infty$ en $-\infty$, $+\infty$ en $+\infty$ ; en 2 : $-\infty$ à gauche, $+\infty$ à droite. Asymptotes $x=2$ et $y=x$. 3. $f'(x)=1-\f4{(x-2)^2}=\f{x(x-4)}{(x-2)^2}$ : du signe de $x(x-4)$.
+4. 
+%var
+x & -\infty & 0 & 2 & 4 & +\infty
+f'(x) & + & 0 & - & || & - & 0 & +
+v:f(x) & -\infty:b & / & -2:h & \ & -\infty:b||+\infty:h & \ & 6:b & / & +\infty:h
+
+5. $f(4-x)+f(x)=4-x+\f4{2-x}+x+\f4{x-2}=4$. 
+6. 
+%fig rat4
+7. Aucune solution si $-2<m<6$ ; une si $m=-2$ ou $m=6$ ; deux si $m<-2$ ou $m>6$.
+@trimestre-1 | Composition du premier trimestre | 1 | 4 heures | Chapitres 1 à 3 : limites, suites, étude de fonctions, nombres complexes.
+## Exercice 1 : complexes et géométrie
+1. Résoudre dans $\C$ l'équation $z^2-4z+8=0$. [1]
+2. Écrire les solutions sous forme exponentielle. [1]
+3. $A$, $B$ et $C$ ont pour affixes $2+2\i$, $2-2\i$ et $4$. a) Calculer $\f{z_A-z_C}{z_B-z_C}$ et en déduire la nature du triangle $ABC$. [1,5]
+b) Montrer que $OACB$ est un carré. [1]
+4. Trouver l'ensemble des points $M(z)$ tels que : a) $|z-4|=|z|$ ; b) $|z-2-2\i|=2$. [1,5]
+---
+1. $\Delta=-16$ : $2+2\i$ et $2-2\i$. 2. $2\sqrt2\,\e^{\i\pi/4}$ et $2\sqrt2\,\e^{-\i\pi/4}$. 3. a) $\f{-2+2\i}{-2-2\i}=-\i$ : rectangle isocèle en $C$. b) $z_A+z_B=4=z_O+z_C$ : $OACB$ est un parallélogramme. Il a un angle droit en $C$ et $CA=CB$ : c'est un carré. 4. a) La médiatrice de $[OC]$ : la droite $x=2$. b) Le cercle de centre $A$ et de rayon 2.
+## Exercice 2 : forme exponentielle
+1. Donner le module et un argument de $1+\i\sqrt3$. [1]
+2. Calculer $(1+\i\sqrt3)^6$. [1]
+3. Trouver les racines cubiques de $8\i$. [1]
+4. Linéariser $\cos^3x$. [1]
+---
+1. 2 et $\f\pi3$. 2. $2^6\,\e^{2\i\pi}=64$. 3. $8\i=8\e^{\i\pi/2}$ : $2\e^{\i\pi/6}$, $2\e^{5\i\pi/6}$ et $2\e^{3\i\pi/2}=-2\i$. 4. $\f18(\e^{\i x}+\e^{-\i x})^3=\f14\cos3x+\f34\cos x$.
+## Problème
+**Partie A.** $g(x)=x^3-3x-4$.
+1. Étudier les variations de $g$ sur $\R$. [1,5]
+2. Montrer que $g(x)=0$ a une seule solution $\alpha$ et que $2,1<\alpha<2,2$. [1,5]
+3. Donner le signe de $g(x)$. [0,5]
+**Partie B.** $f(x)=\f{x^3+2}{x^2-1}$ et $(\mathcal C)$ est sa courbe.
+4. Donner $D_f$, les limites aux bornes et les asymptotes verticales. [1,5]
+5. Montrer que $f'(x)=\f{x\,g(x)}{(x^2-1)^2}$. [1]
+6. Dresser le tableau de variation de $f$. [1,5]
+7. Montrer que $f(x)=x+\f{x+2}{x^2-1}$. En déduire une asymptote et sa position par rapport à $(\mathcal C)$. [1]
+8. Montrer que $f(\alpha)=\f32\alpha$ et encadrer $f(\alpha)$. [1]
+9. Tracer $(\mathcal C)$. [0,5]
+---
+1. $g'(x)=3(x-1)(x+1)$. $g$ croît jusqu'à $g(-1)=-2$, décroît jusqu'à $g(1)=-6$, puis croît vers $+\infty$. 2. $g<0$ sur $\of{-\infty}1$. Sur $\fo1{+\infty}$, $g$ est continue et strictement croissante de $-6$ à $+\infty$ : une seule solution. $g(2,1)\approx-1,04$ et $g(2,2)\approx0,05$. 3. $g(x)<0$ si $x<\alpha$, $g(x)>0$ si $x>\alpha$.
+4. $\R\setminus\{-1;1\}$. $-\infty$ en $-\infty$, $+\infty$ en $+\infty$. En $-1$ : $+\infty$ à gauche, $-\infty$ à droite. En 1 : $-\infty$ à gauche, $+\infty$ à droite. Asymptotes $x=-1$ et $x=1$. 5. $f'(x)=\f{3x^2(x^2-1)-2x(x^3+2)}{(x^2-1)^2}=\f{x(x^3-3x-4)}{(x^2-1)^2}$.
+6. $f$ croît sur $\oo{-\infty}{-1}$ et sur $\of{-1}0$, décroît sur $\fo01$ et sur $\of1\alpha$, croît sur $\fo\alpha{+\infty}$. $f(0)=-2$ : maximum local ; $f(\alpha)$ : minimum local.
+7. $x(x^2-1)+x+2=x^3+2$. $\f{x+2}{x^2-1}\to0$ : asymptote $y=x$. $(\mathcal C)$ est au-dessus sur $\oo{-2}{-1}$ et $\oo1{+\infty}$, au-dessous sur $\oo{-\infty}{-2}$ et $\oo{-1}1$.
+8. $g(\alpha)=0$ donne $\alpha^3-\alpha=2\alpha+4$, donc $\alpha(\alpha^2-1)=2(\alpha+2)$. $f(\alpha)=\alpha+\f{\alpha+2}{\alpha^2-1}=\alpha+\f\alpha2=\f32\alpha$. $3,15<f(\alpha)<3,3$.
+9. 
+%fig rat5
+@devoir-2 | Devoir n° 2 | 2 | 3 heures | Logarithmes, exponentielles et puissances ; similitudes directes.
+## Exercice 1 : équations et limites
+1. Résoudre dans $\R$ : a) $\ln(x-1)+\ln(x+1)=\ln3$ [1,25]
+b) $\e^{2x}-3\e^x+2=0$ [1,25]
+c) $\ln(2x-1)\leq0$ [1,25]
+2. Calculer $\limp(\e^x-x^2)$ et $\lm0\f{\e^{2x}-1}x$. [1,25]
+---
+1. a) $x>1$ et $x^2=4$ : $S=\{2\}$. b) $X=1$ ou $X=2$ : $S=\{0;\ln2\}$. c) $0<2x-1\leq1$ : $S=\of{\f12}1$. 2. $x^2\left(\f{\e^x}{x^2}-1\right)\to+\infty$ ; $2\times\f{\e^{2x}-1}{2x}\to2$.
+## Exercice 2 : similitude directe
+$S$ est la transformation d'écriture complexe $z'=(1+\i)z-2\i$.
+1. Donner la nature et les éléments caractéristiques de $S$. On note $\Omega$ son centre. [1,5]
+2. $A$ a pour affixe $3+\i$. Calculer l'affixe de $A'=S(A)$. [1]
+3. Donner la nature du triangle $\Omega AA'$. [1,5]
+4. Donner la nature et les éléments de $S\circ S$. [1]
+5. Quelle est l'image du cercle de centre $A$ et de rayon 3 ? [1]
+---
+1. $\omega=\f{-2\i}{-\i}=2$, $|1+\i|=\sqrt2$, $\arg(1+\i)=\f\pi4$ : similitude directe de centre $\Omega(2)$, de rapport $\sqrt2$ et d'angle $\f\pi4$. 2. $(1+\i)(3+\i)-2\i=2+2\i$. 3. $z_A-\omega=1+\i$, $z_{A'}-z_A=-1+\i=\i(1+\i)$ : $AA'=\Omega A$ et l'angle en $A$ est droit. Rectangle isocèle en $A$. 4. Similitude de centre $\Omega$, de rapport 2 et d'angle $\f\pi2$. 5. Le cercle de centre $A'$ et de rayon $3\sqrt2$.
+## Problème
+$f(x)=1+\f{\ln x}x$ sur $\oo0{+\infty}$ et $(\mathcal C)$ est sa courbe.
+1. Calculer les limites en 0 et en $+\infty$. En déduire les asymptotes. [2]
+2. Montrer que $f'(x)=\f{1-\ln x}{x^2}$. [1]
+3. Dresser le tableau de variation. [1,5]
+4. Montrer que $f(x)=0$ a une seule solution $\alpha$ et que $0,5<\alpha<0,6$. [1,5]
+5. Étudier la position de $(\mathcal C)$ par rapport à la droite $y=1$. [1]
+6. Donner la tangente au point d'abscisse 1. [1]
+7. Tracer la tangente et la courbe. [1]
+---
+1. $-\infty$ en 0 : asymptote $x=0$. $1$ en $+\infty$ : asymptote $y=1$. 2. $\f{\f1x\times x-\ln x}{x^2}$. 3. $f$ croît sur $\of0\e$, de $-\infty$ à $f(\e)=1+\f1\e\approx1,37$, puis décroît vers 1. 4. Sur $\of0\e$, $f$ est continue et strictement croissante : une solution. Sur $\fo\e{+\infty}$, $f(x)>1$ : aucune. $f(0,5)\approx-0,39$ et $f(0,6)\approx0,15$. 5. $f(x)-1=\f{\ln x}x$ : au-dessous si $x<1$, au-dessus si $x>1$. 6. $f(1)=1$, $f'(1)=1$ : $y=x$.
+7. 
+%fig lnx
+@trimestre-2 | Composition du deuxième trimestre | 2 | 4 heures | Chapitres 4 à 6 : logarithmes, exponentielles, similitudes, probabilités.
+## Exercice 1 : tirage de boules
+Une urne contient 4 boules rouges et 6 noires. On tire trois boules en même temps. $X$ est le nombre de boules rouges tirées.
+1. Donner la loi de probabilité de $X$. [2]
+2. Calculer l'espérance et la variance de $X$. [1,25]
+3. On répète cinq fois l'expérience, en remettant les boules à chaque fois. $S$ est l'événement « tirer au moins deux rouges ». a) Calculer la probabilité que $S$ se réalise exactement deux fois. [1]
+b) Calculer la probabilité que $S$ se réalise au moins une fois. [0,75]
+---
+1. $C_{10}^3=120$ : $P(X=0)=\f16$, $P(X=1)=\f12$, $P(X=2)=\f3{10}$, $P(X=3)=\f1{30}$. 2. $E(X)=1,2$ et $V(X)=2-1,44=0,56$. 3. $p=\f3{10}+\f1{30}=\f13$. a) $C_5^2\left(\f13\right)^2\left(\f23\right)^3=\f{80}{243}$. b) $1-\left(\f23\right)^5=\f{211}{243}$.
+## Exercice 2 : une suite de points
+$S$ est la similitude directe de centre $\Omega(1+\i)$, de rapport 2 et d'angle $\f\pi2$.
+1. Montrer que son écriture complexe est $z'=2\i z+3-\i$. [1,5]
+2. $B$ a pour affixe 1. Calculer les affixes de $O'=S(O)$ et de $B'=S(B)$, puis vérifier que $O'B'=2\,OB$. [1,5]
+3. $M_0=O$ et $M_{n+1}=S(M_n)$. On pose $d_n=\Omega M_n$. a) Exprimer $d_n$ en fonction de $n$. [1]
+b) À partir de quel entier $n$ a-t-on $d_n>1\,000$ ? [1]
+---
+1. $z'=2\i(z-1-\i)+1+\i=2\i z-2\i+2+1+\i$. 2. $z_{O'}=3-\i$, $z_{B'}=3+\i$ : $O'B'=2$ et $OB=1$. 3. a) $d_n=\sqrt2\times2^n$. b) $n\ln2>\ln\f{1\,000}{\sqrt2}$, $n>9,47$ : à partir de $n=10$.
+## Problème
+**Partie A.** $g(x)=1-x\e^{-x}$.
+1. Étudier les variations de $g$ sur $\R$. [1,5]
+2. En déduire que $g(x)>0$ pour tout $x$. [0,5]
+**Partie B.** $f(x)=x+(x+1)\e^{-x}$ et $(\mathcal C)$ est sa courbe.
+3. Calculer les limites de $f$ en $-\infty$ et en $+\infty$. [1,5]
+4. Étudier la branche infinie en $-\infty$. [0,5]
+5. Montrer que $f'(x)=g(x)$ et dresser le tableau de variation. [2]
+6. Montrer que la droite $(D):y=x$ est asymptote et étudier sa position par rapport à $(\mathcal C)$. [1,5]
+7. Montrer que $f(x)=0$ a une seule solution $\alpha$ et que $-0,7<\alpha<-0,6$. [1,5]
+8. En quel point la tangente est-elle parallèle à $(D)$ ? Donner son équation. [0,5]
+9. Tracer $(D)$ et $(\mathcal C)$. [0,5]
+---
+1. $g'(x)=(x-1)\e^{-x}$ : $g$ décroît jusqu'à 1, puis croît. 2. Le minimum est $g(1)=1-\f1\e>0$.
+3. En $-\infty$ : $-\infty$. En $+\infty$ : $(x+1)\e^{-x}\to0$, donc $+\infty$. 4. $\f{f(x)}x=1+\left(1+\f1x\right)\e^{-x}\to+\infty$ : branche parabolique de direction $(OJ)$. 5. $f'(x)=1+\e^{-x}-(x+1)\e^{-x}=1-x\e^{-x}$. $f$ est strictement croissante de $-\infty$ à $+\infty$. 6. $f(x)-x=(x+1)\e^{-x}\to0$ en $+\infty$. $(\mathcal C)$ est au-dessous de $(D)$ si $x<-1$, au-dessus si $x>-1$ ; elles se coupent au point $(-1;-1)$. 7. $f$ est continue et strictement croissante de $-\infty$ à $+\infty$ : une seule solution. $f(-0,7)\approx-0,10$ et $f(-0,6)\approx0,13$. 8. $g(x)=1\iff x=0$ : au point $(0;1)$, $y=x+1$.
+9. 
+%fig expx
+@devoir-3 | Devoir n° 3 | 3 | 3 heures | Primitives et calcul intégral ; équations différentielles.
+## Exercice 1 : intégrales
+1. Calculer : a) $\int_0^1(3x^2+2x)\dx$ [1]
+b) $\int_0^1\f x{x^2+1}\dx$ [1]
+c) $\int_1^{\e}x\ln x\dx$, par parties [1,5]
+d) $\int_0^{\pi/2}\sin x\cos^2x\dx$ [1]
+2. Trouver la primitive de $(2x+1)\e^{x^2+x}$ qui s'annule en 0. [1]
+3. Calculer la valeur moyenne de $\e^x$ sur $\ff02$. [0,5]
+4. Montrer que $\f12\leq\int_0^1\f1{1+x^2}\dx\leq1$. [1]
+---
+1. a) $2$. b) $\f{\ln2}2$. c) $\left[\f{x^2}2\ln x\right]_1^{\e}-\int_1^{\e}\f x2\dx=\f{\e^2+1}4$. d) $\left[-\f13\cos^3x\right]_0^{\pi/2}=\f13$. 2. $\e^{x^2+x}-1$. 3. $\f{\e^2-1}2$. 4. Pour $0\leq x\leq1$ : $1\leq1+x^2\leq2$, donc $\f12\leq\f1{1+x^2}\leq1$, puis on intègre sur $\ff01$.
+## Exercice 2 : équations différentielles
+1. Trouver la solution de $y'+2y=0$ telle que $y(0)=3$. [1]
+2. Trouver la solution de $y''-5y'+6y=0$ telle que $y(0)=1$ et $y'(0)=4$. [2]
+3. $(E):y'+2y=4x$. a) Trouver une solution de la forme $ax+b$. [1]
+b) Résoudre $(E)$. [1]
+c) Trouver la solution qui s'annule en 0. [1]
+---
+1. $3\e^{-2x}$. 2. $A\e^{2x}+B\e^{3x}$ avec $A+B=1$ et $2A+3B=4$ : $-\e^{2x}+2\e^{3x}$. 3. a) $a+2ax+2b=4x$ : $2x-1$. b) $y=2x-1+C\e^{-2x}$. c) $C=1$ : $y=2x-1+\e^{-2x}$.
+## Exercice 3 : calcul d'une aire
+$f(x)=(2-x)\e^x$ et $(\mathcal C)$ est sa courbe, avec 2 cm pour unité sur chaque axe.
+1. Calculer les limites en $-\infty$ et en $+\infty$. [1]
+2. Calculer $f'(x)$ et dresser le tableau de variation. [2]
+3. Tracer $(\mathcal C)$. [1]
+4. Calculer $\int_0^2(2-x)\e^x\dx$ par parties. [2]
+5. En déduire, en cm², l'aire du domaine limité par $(\mathcal C)$, l'axe des abscisses et les droites $x=0$ et $x=2$. [1]
+---
+1. 0 et $-\infty$. 2. $f'(x)=(1-x)\e^x$ : $f$ croît jusqu'à $f(1)=\e$, puis décroît. 3. 
+%fig aire2
+4. $\big[(2-x)\e^x\big]_0^2+\int_0^2\e^x\dx=-2+\e^2-1=\e^2-3$. 5. $f\geq0$ sur $\ff02$ et 1 u.a. vaut 4 cm² : $4(\e^2-3)\approx17,6$ cm².
+@trimestre-3 | Composition du troisième trimestre | 3 | 4 heures | Chapitres 7 à 10 : intégrales, équations différentielles, espace, graphes.
+## Exercice 1 : dans l'espace
+Dans un repère orthonormé, $A(1;0;2)$, $B(3;1;0)$, $C(0;2;1)$ et $D(4;4;8)$.
+1. Montrer que $A$, $B$ et $C$ ne sont pas alignés. [0,5]
+2. Montrer que $\v n(3;4;5)$ est normal au plan $(ABC)$ et donner une équation de ce plan. [1,5]
+3. Calculer la distance de $D$ au plan $(ABC)$. [1]
+4. Représenter la droite $(\Delta)$ qui passe par $D$ et qui est orthogonale au plan. [0,75]
+5. Trouver les coordonnées du projeté orthogonal $H$ de $D$ sur le plan. [1,25]
+---
+1. $\v{AB}(2;1;-2)$ et $\v{AC}(-1;2;-1)$ ne sont pas colinéaires. 2. $\v n\cdot\v{AB}=6+4-10=0$ et $\v n\cdot\v{AC}=-3+8-5=0$. $3x+4y+5z-13=0$. 3. $\f{|12+16+40-13|}{\sqrt{50}}=\f{55}{5\sqrt2}=\f{11\sqrt2}2\approx7,8$. 4. $\sys{x&=4+3t\\y&=4+4t\\z&=8+5t}$. 5. $55+50t=0$ : $t=-1,1$ et $H(0,7\,;-0,4\,;2,5)$.
+## Exercice 2 : un réseau d'eau
+Cinq bornes-fontaines $A$, $B$, $C$, $D$, $E$ d'un quartier sont reliées par des conduites.
+%fig bornes
+1. Donner le degré de chaque sommet et le nombre de conduites. [1]
+2. Un technicien peut-il suivre toutes les conduites, une seule fois chacune ? Si oui, donner un parcours. [1,5]
+3. Donner un encadrement du nombre chromatique, puis sa valeur. [1,5]
+---
+1. $A:2$ ; $B:3$ ; $C:4$ ; $D:3$ ; $E:2$. Somme 14 : 7 conduites. 2. Le graphe est connexe et a exactement deux sommets de degré impair, $B$ et $D$ : oui, de $B$ à $D$. Par exemple $B-A-C-B-D-C-E-D$. 3. $A$, $B$, $C$ forment un triangle et le plus grand degré est 4 : $3\leq\gamma\leq5$. Trois couleurs suffisent : $A$ et $D$ ; $B$ et $E$ ; $C$. Donc $\gamma=3$.
+## Exercice 3 : un médicament
+La quantité $y(t)$ d'un médicament dans le sang, en milligrammes, $t$ heures après une injection de 50 mg, vérifie $y'=-0,2y$ (modèle simplifié).
+1. Exprimer $y(t)$. [1]
+2. Après combien de temps la quantité est-elle divisée par deux ? [1]
+3. Après combien de temps reste-t-il moins de 5 mg ? [1]
+---
+1. $y(t)=50\,\e^{-0,2t}$. 2. $t=5\ln2\approx3,5$ h. 3. $t>5\ln10\approx11,5$ h.
+## Problème
+$f(x)=x(1-\ln x)$ si $x>0$ et $f(0)=0$. $(\mathcal C)$ est sa courbe, avec 2 cm pour unité sur chaque axe.
+1. Montrer que $f$ est continue en 0. [0,75]
+2. Étudier la dérivabilité de $f$ en 0 et interpréter. [0,75]
+3. Calculer la limite en $+\infty$. [0,5]
+4. Montrer que $f'(x)=-\ln x$ pour $x>0$. [1]
+5. Dresser le tableau de variation. [1]
+6. Résoudre $f(x)=0$. [0,5]
+7. Tracer $(\mathcal C)$. [1]
+8. Calculer $\int_1^{\e}f(x)\dx$. [1,5]
+9. En déduire, en cm², l'aire limitée par $(\mathcal C)$, l'axe des abscisses et les droites $x=1$ et $x=\e$. [0,5]
+10. Calculer la valeur moyenne de $f$ sur $\ff1\e$. [0,5]
+---
+1. $f(x)=x-x\ln x\to0=f(0)$. 2. $\f{f(x)}x=1-\ln x\to+\infty$ : $f$ n'est pas dérivable en 0, demi-tangente verticale vers le haut. 3. $-\infty$. 4. $f'(x)=1-\ln x-x\times\f1x$. 5. $f$ croît de 0 à $f(1)=1$ sur $\ff01$, puis décroît vers $-\infty$. 6. $S=\{0;\e\}$.
+7. 
+%fig xlnx
+8. $\int_1^{\e}x\dx=\f{\e^2-1}2$ et, par parties, $\int_1^{\e}x\ln x\dx=\f{\e^2+1}4$ : $\f{\e^2-3}4\approx1,10$. 9. $f\geq0$ sur $\ff1\e$ : $4\times\f{\e^2-3}4=\e^2-3\approx4,39$ cm². 10. $\f{\e^2-3}{4(\e-1)}\approx0,64$.

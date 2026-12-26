@@ -1,0 +1,32 @@
+window.APROPOS = `<div class="band head"><div class="in"><div><h1>Avant-propos</h1><p style="margin-top:10px">Qui a fait ce site, pour qui, et comment vous pouvez y participer.</p></div></div></div>
+<article class="page co apro">
+<h3>L’auteur</h3>
+<p><strong>TAGBA Awèréou</strong> est en master d’intelligence artificielle et big data. Son projet est simple : mettre les outils du numérique au service des élèves et des enseignants du Togo, avec un cours de maths complet, clair et gratuit.</p>
+<p>« Je suis heureux d’aider les élèves et les enseignants du Togo. »</p>
+<h3>Remerciements</h3>
+<p>Un grand merci à <strong>M. MAGNAN Téyi</strong>, mon enseignant de mathématiques au lycée Aouda. Ses cours de Seconde, de Première et de Terminale sont la base de ce site, et il a accepté qu’ils servent à d’autres élèves.</p>
+<p>Je remercie aussi tous les enseignants qui m’ont formé et soutenu, Excellencia Education, et toutes les personnes qui visitent ce site.</p>
+<h3 id="soutenir">Soutenir le projet</h3>
+<p>Ce site est gratuit, et nous voulons maintenant lancer une application. Nous avons besoin de vous. <strong>Enseignant, parent, élève ou ami : avant de partir, faites une action.</strong></p>
+<ul class="agir"><li><b>Envoyer des ressources</b><span>Cours, exercices, sujets d’examen ou idées : tout ce qui peut aider les élèves.</span><a class="btn" href="mailto:awereoutagba@gmail.com?subject=Ressources%20pour%20le%20site%20de%20maths">Envoyer par e-mail</a></li>
+<li><b>Aider financièrement</b><span>Écrivez-nous ou appelez-nous : nous vous dirons comment envoyer votre soutien.</span><a class="btn" href="tel:+22898051621">Appeler le 98 05 16 21</a></li>
+<li><b>Faire connaître le site</b><span>Envoyez-le à un élève, à une classe ou à un enseignant.</span><button class="btn" id="partager">Partager le site</button></li></ul>
+<p>Pour nous écrire : <a href="sms:+22898051621">+228 98 05 16 21</a> ou <a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a>.</p>
+<p>« Merci à toutes les personnes qui passent sur ce site. Que la réussite et le succès soient avec vous. Que Dieu nous guide et nous donne ce que nous voulons. »</p>
+<h3>Ce que propose le site</h3>
+<ul><li>Les cours de mathématiques de Seconde CD, de Première D et de Terminale D, chapitre par chapitre, avec des exercices corrigés pas à pas.</li>
+<li>Pour chaque chapitre, son utilité et un cas pratique au Togo.</li>
+<li>Une vidéo par chapitre, à regarder ou à télécharger.</li>
+<li>Des examens notés sur 20, dans l’ordre du programme, avec le suivi des progrès.</li>
+<li>Des devoirs et des compositions pour chaque trimestre, avec leurs corrigés.</li></ul>
+<h3>Comment le site a été fait</h3>
+<p>Les leçons suivent les cours écrits par un enseignant de lycée pour ces trois classes, selon l’approche par compétences. Les textes, les figures, les exercices supplémentaires et les épreuves ont été préparés avec l’aide d’une intelligence artificielle, Claude. La voix des vidéos est une voix de synthèse.</p>
+<p>Les prix, distances et effectifs des cas pratiques sont des exemples inventés pour l’exercice : ce ne sont pas des statistiques officielles. Si vous trouvez une erreur, écrivez à <a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a>.</p>
+<h3>Sources et bibliographie</h3>
+<ul><li>MAGNAN Téyi, <em>Cours APC de mathématiques, Seconde S</em>, 18 leçons.</li>
+<li>MAGNAN Téyi, <em>Cours APC de mathématiques, Première D</em>, 15 leçons.</li>
+<li>MAGNAN Téyi, <em>Cours APC de mathématiques, Terminale D</em>, 10 leçons.</li>
+<li>Collection inter-africaine de mathématiques (CIAM), manuels de lycée, cités comme références dans ces cours.</li>
+<li>Collection CARGO, manuels de mathématiques de lycée, cités comme références dans ces cours.</li>
+<li>Outils : KaTeX pour les formules, Kokoro pour la voix, polices Montserrat et Source Sans 3.</li></ul>
+</article>`;

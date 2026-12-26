@@ -1,0 +1,223 @@
+@devoir-1 | Devoir n° 1 | 1 | 2 heures | Calculs dans ℝ ; droites et plans de l’espace.
+## Exercice 1 : calculer et encadrer
+1. Écrire le plus simplement possible : a) $A=(2\sqrt3-1)^2$ [1]
+b) $B=\sqrt{75}-2\sqrt{27}+\sqrt{12}$ [1]
+c) $C=\f{\sqrt5+1}{\sqrt5-1}$, sans racine au dénominateur. [1]
+2. On sait que $2\leq x\leq3$ et $-1\leq y\leq2$. Encadrer $x+y$, puis $x-y$. [2]
+3. a) Factoriser $D(x)=9x^2-(x-2)^2$. [1]
+b) Résoudre dans $\R$ l'équation $D(x)=0$. [1]
+---
+1. a) $A=12-4\sqrt3+1=13-4\sqrt3$. b) $B=5\sqrt3-6\sqrt3+2\sqrt3=\sqrt3$. c) $C=\f{(\sqrt5+1)^2}{4}=\f{6+2\sqrt5}4=\f{3+\sqrt5}2$.
+2. $1\leq x+y\leq5$. On encadre $-y$ : $-2\leq-y\leq1$, donc $0\leq x-y\leq4$.
+3. a) $D(x)=(3x-x+2)(3x+x-2)=(2x+2)(4x-2)=4(x+1)(2x-1)$. b) $S=\left\{-1;\f12\right\}$.
+## Exercice 2 : valeur absolue
+Résoudre dans $\R$ :
+1. $|x-2|=5$ [1,5]
+2. $|x+1|\leq3$ [1,5]
+3. $|2x-3|>1$ [1,5]
+4. Écrire l'appartenance $x\in\oo4{10}$ avec une valeur absolue. [1,5]
+---
+1. $x-2=5$ ou $x-2=-5$ : $S=\{-3;7\}$. 2. $-3\leq x+1\leq3$ : $S=\ff{-4}2$. 3. $2x-3>1$ ou $2x-3<-1$ : $S=\oo{-\infty}1\cup\oo2{+\infty}$. 4. Centre 7, rayon 3 : $|x-7|<3$.
+## Exercice 3 : dans un cube
+$ABCDEFGH$ est un cube. $I$ est le milieu de $[AB]$.
+%fig cubeI
+1. Donner, sans justifier, la position relative des droites : a) $(AB)$ et $(HG)$ ; b) $(AE)$ et $(BC)$ ; c) $(AC)$ et $(BD)$. [3]
+2. a) Quelle est la position de la droite $(EG)$ par rapport au plan $(ABC)$ ? [1]
+b) Quelle est l'intersection des plans $(ABF)$ et $(BCG)$ ? [1]
+3. Montrer que la droite $(EI)$ coupe la droite $(BF)$ en un point $K$, puis que $B$ est le milieu de $[FK]$. [2]
+---
+1. a) Parallèles. b) Non coplanaires. c) Sécantes, au centre du carré $ABCD$.
+2. a) $(EG)$ est parallèle à $(AC)$, et $E$ n'est pas dans $(ABC)$ : elle est strictement parallèle au plan. b) La droite $(BF)$.
+3. $(EI)$ et $(BF)$ sont dans le plan $(ABF)$ et ne sont pas parallèles : elles se coupent en $K$. Dans le triangle $KFE$, $I\in[KE]$, $B\in[KF]$ et $(IB)\para(EF)$ : d'après Thalès, $\f{KB}{KF}=\f{IB}{EF}=\f12$. Donc $B$ est le milieu de $[FK]$.
+@trimestre-1 | Composition du premier trimestre | 1 | 3 heures | Chapitres 1 à 5 : calculs, espace, fonctions, angles inscrits.
+## Exercice 1 : un terrain à Tsévié
+On mesure un terrain rectangulaire. Sa longueur $L$ et sa largeur $l$, en mètres, vérifient $24,5\leq L\leq24,6$ et $12,1\leq l\leq12,2$.
+1. Encadrer le périmètre du terrain. [1]
+2. Encadrer son aire. [1]
+3. Résoudre dans $\R$ : a) $|3x-1|=|x+5|$ [1]
+b) $|x-4|<2$ [1]
+---
+1. $2(24,5+12,1)\leq P\leq2(24,6+12,2)$ : $73,2\leq P\leq73,6$. 2. $24,5\times12,1\leq A\leq24,6\times12,2$ : $296,45\leq A\leq300,12$.
+3. a) $3x-1=x+5$ ou $3x-1=-x-5$ : $S=\{-1;3\}$. b) $S=\oo26$.
+## Exercice 2 : fonctions
+1. Trouver l'ensemble de définition de $f(x)=\f{\sqrt{4-x}}{x+1}$. [1]
+2. $g(x)=\f{x^2-9}{x-3}$ et $h(x)=x+3$. Les fonctions $g$ et $h$ sont-elles égales ? Sur quel ensemble coïncident-elles ? [1,5]
+3. Une fonction $k$ a ce tableau de variation :
+%var
+x & -3 & 0 & 4
+v:k(x) & -1:b & / & 3:h & \ & 1:b
+
+a) Donner le maximum et le minimum de $k$ sur $\ff{-3}4$. [1]
+b) Comparer $k(1)$ et $k(2)$. [0,5]
+c) Encadrer $k(x)$ pour $x\in\ff04$. [1]
+---
+1. $4-x\geq0$ et $x\neq-1$ : $D_f=\oo{-\infty}{-1}\cup\of{-1}4$. 2. $D_g=\R\setminus\{3\}$ et $D_h=\R$ : elles ne sont pas égales. Pour $x\neq3$, $g(x)=\f{(x-3)(x+3)}{x-3}=x+3$ : elles coïncident sur $\R\setminus\{3\}$.
+3. a) Maximum 3, atteint en 0 ; minimum $-1$, atteint en $-3$. b) $k$ décroît sur $\ff04$ : $k(1)\geq k(2)$. c) $1\leq k(x)\leq3$.
+## Exercice 3 : triangle et cercle
+$ABC$ est un triangle tel que $BC=10$ cm, $\widehat A=60°$ et $\widehat B=45°$. $O$ est le centre de son cercle circonscrit.
+1. Calculer la valeur exacte de $AC$, puis une valeur approchée à 0,1 cm près. [1,5]
+2. Calculer le rayon du cercle circonscrit. [1]
+3. Calculer l'aire du triangle, à 1 cm² près. [1]
+4. Donner la mesure des angles $\widehat{BOC}$ et $\widehat{AOB}$. [1,5]
+---
+1. $\f{AC}{\sin45°}=\f{10}{\sin60°}$ : $AC=\f{10\sqrt6}3\approx8,2$ cm. 2. $2R=\f{10}{\sin60°}$ : $R=\f{10\sqrt3}3\approx5,8$ cm.
+3. $\widehat C=75°$ : $\f12\times AC\times BC\times\sin75°\approx39$ cm². 4. L'angle au centre est le double de l'angle inscrit : $\widehat{BOC}=120°$ et $\widehat{AOB}=150°$.
+## Exercice 4 : la tente du marché
+$SABCD$ est une pyramide dont la base $ABCD$ est un parallélogramme. $I$, $J$ et $K$ sont les milieux de $[SA]$, $[SB]$ et $[SC]$.
+%fig pyr
+1. Montrer que $(IJ)$ est parallèle à $(AB)$, puis au plan $(ABC)$. [2]
+2. Montrer que $(IJ)$ est parallèle à $(CD)$. [1]
+3. Montrer que les plans $(IJK)$ et $(ABC)$ sont parallèles. [1,5]
+4. Au marché de Vogan, une tente a cette forme. Sa base est un carré de 4 m de côté et sa hauteur est de 3 m. a) On tend une toile horizontale à mi-hauteur. Quelles sont sa forme et ses dimensions ? [0,75]
+b) Calculer le volume de la tente. [0,75]
+---
+1. Droite des milieux dans le triangle $SAB$ : $(IJ)\para(AB)$. $(AB)$ est dans $(ABC)$, donc $(IJ)$ est parallèle à $(ABC)$.
+2. $(AB)\para(CD)$ car $ABCD$ est un parallélogramme. Donc $(IJ)\para(CD)$.
+3. De même, $(JK)\para(BC)$, donc $(JK)$ est parallèle à $(ABC)$. Le plan $(IJK)$ contient deux droites sécantes, $(IJ)$ et $(JK)$, parallèles à $(ABC)$ : les plans sont parallèles.
+4. a) Un carré de 2 m de côté. b) $\f13\times16\times3=16$ m³.
+@devoir-2 | Devoir n° 2 | 2 | 2 heures | Vecteurs ; fonctions usuelles ; angles orientés.
+## Exercice 1 : vecteurs et coordonnées
+Dans un repère, $A(1;2)$, $B(4;3)$ et $C(2;6)$.
+1. Calculer les coordonnées de $\v{AB}$ et $\v{AC}$. [1]
+2. Les points $A$, $B$, $C$ sont-ils alignés ? Justifier. [1]
+3. Trouver les coordonnées de $D$ pour que $ABDC$ soit un parallélogramme. [1,5]
+4. Trouver les coordonnées du centre de gravité $G$ du triangle $ABC$. [1,5]
+5. $E$ est le point tel que $\v{AE}=2\v{AB}-\v{AC}$. Calculer ses coordonnées. [1,5]
+6. Montrer que $B$, $C$ et $E$ sont alignés. [1,5]
+---
+1. $\v{AB}(3;1)$ et $\v{AC}(1;4)$. 2. $\det(\v{AB},\v{AC})=3\times4-1\times1=11\neq0$ : non. 3. $\v{BD}=\v{AC}$ : $D(5;7)$. 4. $G\left(\f73;\f{11}3\right)$. 5. $\v{AE}(5;-2)$ : $E(6;0)$. 6. $\v{CB}(2;-3)$ et $\v{CE}(4;-6)$ : $\v{CE}=2\v{CB}$, ils sont alignés.
+## Exercice 2 : fonctions usuelles
+1. $f(x)=x^2-4x+1$. a) Montrer que $f(x)=(x-2)^2-3$. [1]
+b) Donner le sommet de la parabole et les variations de $f$. [1,5]
+2. $g(x)=1+\f2{x-1}$. a) Donner son ensemble de définition. [0,5]
+b) Donner ses variations. [1]
+c) De quelles droites la courbe s'approche-t-elle ? [1]
+3. $E$ est la fonction partie entière. Calculer $E(3,7)$ et $E(-1,2)$. [1]
+4. Un trajet en taxi coûte 300 F jusqu'à 2 km, puis 100 F par kilomètre de plus (tarif inventé). Écrire le prix $p(x)$ d'un trajet de $x$ kilomètres. [1]
+---
+1. a) $(x-2)^2-3=x^2-4x+4-3$. b) $S(2;-3)$. $f$ décroît sur $\of{-\infty}2$ et croît sur $\fo2{+\infty}$.
+2. a) $\R\setminus\{1\}$. b) Décroissante sur $\oo{-\infty}1$ et sur $\oo1{+\infty}$, car $2>0$. c) $x=1$ et $y=1$.
+3. $E(3,7)=3$ et $E(-1,2)=-2$. 4. $p(x)=300$ si $0<x\leq2$, et $p(x)=300+100(x-2)=100x+100$ si $x>2$.
+## Exercice 3 : angles orientés
+1. Convertir 75° en radians et $\f{7\pi}9$ en degrés. [1]
+2. Trouver la mesure principale de $\f{29\pi}6$ et de $-\f{17\pi}3$. [2]
+3. $ABC$ est un triangle équilatéral direct. Donner la mesure principale de $\ang{AB}{AC}$, de $\ang{BA}{AC}$ et de $\ang{CA}{BC}$. [2]
+---
+1. $\f{5\pi}{12}$ et 140°. 2. $\f{29\pi}6=4\pi+\f{5\pi}6$ : $\f{5\pi}6$. $-\f{17\pi}3=-6\pi+\f\pi3$ : $\f\pi3$.
+3. $\ang{AB}{AC}=\f\pi3$. $\ang{BA}{AC}=\f\pi3+\pi$, soit $-\f{2\pi}3$. $\ang{CA}{BC}=\ang{CA}{CB}+\pi=-\f\pi3+\pi=\f{2\pi}3$.
+@trimestre-2 | Composition du deuxième trimestre | 2 | 3 heures | Chapitres 6 à 11 : vecteurs, fonctions, trigonométrie, polynômes, produit scalaire.
+## Exercice 1 : un polynôme de degré 3
+$P(x)=2x^3-3x^2-11x+6$.
+1. Montrer que 3 est une racine de $P$. [0,5]
+2. Trouver $a$, $b$ et $c$ tels que $P(x)=(x-3)(ax^2+bx+c)$. [1,5]
+3. Écrire $P(x)$ comme un produit de trois facteurs du premier degré. [1]
+4. Résoudre $P(x)\leq0$ avec un tableau de signes. [1,5]
+5. Donner l'ensemble de définition de $F(x)=\f{P(x)}{x^2-9}$. [0,5]
+---
+1. $P(3)=54-27-33+6=0$. 2. $a=2$, $b=3$, $c=-2$. 3. $P(x)=(x-3)(2x-1)(x+2)$.
+4. 
+%signe
+x & -\infty & -2 & \f12 & 3 & +\infty
+P(x) & - & 0 & + & 0 & - & 0 & +
+
+$S=\of{-\infty}{-2}\cup\ff{\f12}3$. 5. $\R\setminus\{-3;3\}$.
+## Exercice 2 : trigonométrie
+$x$ est un réel de $\oo{\f\pi2}\pi$ tel que $\cos x=-\f35$.
+1. Calculer $\sin x$ et $\tan x$. [1,5]
+2. Simplifier $A=\cos(\pi-x)+\sin\left(\f\pi2-x\right)+\cos(-x)$, puis donner sa valeur. [1,5]
+3. Montrer que, pour tout réel $t$, $(\cos t+\sin t)^2+(\cos t-\sin t)^2=2$. [1]
+---
+1. $\sin^2x=1-\f9{25}=\f{16}{25}$ et $\sin x>0$ : $\sin x=\f45$, $\tan x=-\f43$. 2. $A=-\cos x+\cos x+\cos x=\cos x=-\f35$. 3. Les doubles produits s'annulent : il reste $2(\cos^2t+\sin^2t)=2$.
+## Exercice 3 : produit scalaire
+Dans un repère orthonormé, $A(-1;1)$, $B(3;3)$ et $C(1;-3)$.
+1. Calculer $\v{AB}\cdot\v{AC}$, $AB$ et $AC$. En déduire la nature du triangle $ABC$. [1,5]
+2. Donner le centre et le rayon du cercle circonscrit à ce triangle. [1]
+3. Quel est l'ensemble des points $M$ tels que $\v{MB}\cdot\v{MC}=0$ ? [1]
+4. Calculer $\v{BA}\cdot\v{BC}$ et retrouver la mesure de l'angle $\widehat{ABC}$. [1,5]
+---
+1. $\v{AB}(4;2)$ et $\v{AC}(2;-4)$ : $\v{AB}\cdot\v{AC}=0$, $AB=AC=2\sqrt5$. Triangle rectangle isocèle en $A$. 2. Le milieu $\Omega(2;0)$ de l'hypoténuse $[BC]$. $BC=2\sqrt{10}$, donc $r=\sqrt{10}$. 3. Le cercle de diamètre $[BC]$ : c'est le même cercle. 4. $\v{BA}(-4;-2)$ et $\v{BC}(-2;-6)$ : $8+12=20$. $\cos\widehat{ABC}=\f{20}{2\sqrt5\times2\sqrt{10}}=\f{\sqrt2}2$ : 45°.
+## Exercice 4 : le champ d'ignames
+À Kara, un champ a la forme d'un triangle $ABC$ avec $AB=80$ m, $AC=50$ m et $\widehat{BAC}=60°$.
+1. Calculer $BC$. [1,5]
+2. Calculer l'aire du champ, au mètre carré près. [1,5]
+3. Le bénéfice d'une journée de vente, en milliers de francs, est $B(x)=-x^2+10x-16$, où $x$ est le prix d'une igname en centaines de francs. a) Écrire la forme canonique de $B(x)$. [1]
+b) Factoriser $B(x)$. [1]
+c) Pour quels prix y a-t-il un bénéfice ? Quel est le meilleur prix ? [1]
+---
+1. $BC^2=6\,400+2\,500-2\times80\times50\times\f12=4\,900$ : $BC=70$ m. 2. $\f12\times80\times50\times\f{\sqrt3}2=1\,000\sqrt3\approx1\,732$ m².
+3. a) $B(x)=9-(x-5)^2$. b) $B(x)=(3-x+5)(3+x-5)=(8-x)(x-2)$. c) $B(x)>0$ pour $2<x<8$ : entre 200 F et 800 F. Le meilleur prix est 500 F, pour un bénéfice de 9 000 F.
+@devoir-3 | Devoir n° 3 | 3 | 2 heures | Équations et inéquations ; droites et cercles ; systèmes ; homothéties.
+## Exercice 1 : équations et inéquations
+Résoudre dans $\R$ :
+1. $(2x-1)(x+3)=(x+3)(x-4)$ [1]
+2. $\f{x+2}{x-1}=3$ [1]
+3. $\sqrt{x+7}=x+1$ [1,5]
+4. $\f{x-2}{x+3}\geq0$ [1,5]
+---
+1. $(x+3)(2x-1-x+4)=(x+3)^2=0$ : $S=\{-3\}$. 2. $x\neq1$ et $x+2=3x-3$ : $S=\left\{\f52\right\}$. 3. $x\geq-1$ et $x+7=x^2+2x+1$ : $x^2+x-6=(x-2)(x+3)=0$. Seul 2 convient : $S=\{2\}$. 4. $S=\oo{-\infty}{-3}\cup\fo2{+\infty}$.
+## Exercice 2 : droites et cercle
+Dans un repère orthonormé, $A(1;2)$ et $B(5;4)$.
+1. Donner une équation cartésienne de la droite $(AB)$. [1]
+2. Donner une équation de la médiatrice de $[AB]$. [1,5]
+3. Donner une équation du cercle $(\mathcal C)$ de diamètre $[AB]$. [1]
+4. Montrer que $E(4;1)$ est sur $(\mathcal C)$. Que peut-on dire du triangle $AEB$ ? [1]
+5. Donner une équation de la tangente à $(\mathcal C)$ en $A$. [1,5]
+---
+1. $\v{AB}(4;2)$ : $x-2y+3=0$. 2. Milieu $\Omega(3;3)$, vecteur normal $(2;1)$ : $2x+y-9=0$. 3. $(x-3)^2+(y-3)^2=5$. 4. $1+4=5$ : $E$ est sur le cercle, donc $AEB$ est rectangle en $E$. 5. Vecteur normal $\v{\Omega A}(-2;-1)$ : $2x+y-4=0$.
+## Exercice 3 : systèmes
+1. Résoudre $\sys{3x+2y&=16\\5x-y&=5}$. [1,5]
+2. Résoudre $\sys{x+y+z&=6\\x-y+2z&=5\\2x+y-z&=1}$. [2]
+3. Quatre cahiers et trois stylos coûtent 1 450 F. Deux cahiers et cinq stylos coûtent 1 250 F. Trouver le prix d'un cahier et celui d'un stylo. [1,5]
+---
+1. $(2;5)$. 2. $(1;2;3)$. 3. $\sys{4c+3s&=1\,450\\2c+5s&=1\,250}$. Deux fois la seconde moins la première : $7s=1\,050$. Stylo 150 F, cahier 250 F.
+## Exercice 4 : homothétie
+$h$ est l'homothétie de centre $\Omega(1;1)$ et de rapport 3. $A$ est le point $(2;3)$.
+1. Calculer les coordonnées de $A'=h(A)$. [1]
+2. Quelle est l'image du cercle de centre $A$ et de rayon 2 ? [1]
+3. Quelle est l'image de la droite d'équation $y=2x-1$ ? [1]
+4. Un triangle a une aire de 5 cm². Quelle est l'aire de son image ? [1]
+---
+1. $x'=3x-2$ et $y'=3y-2$ : $A'(4;7)$. 2. Le cercle de centre $A'$ et de rayon 6. 3. Elle passe par $\Omega$ : elle est sa propre image. 4. $5\times3^2=45$ cm².
+@trimestre-3 | Composition du troisième trimestre | 3 | 3 heures | Chapitres 12 à 18 : systèmes, statistiques, transformations.
+## Exercice 1 : les notes de la classe
+Voici les notes de 20 élèves à un devoir.
+|= Note && $\fo05$ && $\fo5{10}$ && $\fo{10}{15}$ && $\fo{15}{20}$
+|- Effectif && 2 && 6 && 8 && 4
+1. Donner la classe modale et les effectifs cumulés croissants. [1]
+2. Calculer la moyenne. [1]
+3. Calculer la médiane, par interpolation. [1]
+4. Calculer la variance et l'écart type. [1,5]
+5. Quel pourcentage d'élèves a au moins 10 ? [0,5]
+---
+1. $\fo{10}{15}$ ; 2, 8, 16, 20. 2. $\f{2,5\times2+7,5\times6+12,5\times8+17,5\times4}{20}=11$. 3. La médiane est dans $\fo{10}{15}$ : $10+5\times\f{10-8}8=11,25$. 4. $\f{2\,825}{20}-11^2=20,25$ et $\sigma=4,5$. 5. $\f{12}{20}=60$ %.
+## Exercice 2 : images d'un point
+Dans un repère orthonormé direct, $A(2;4)$. Trouver l'image de $A$ par :
+1. la translation de vecteur $\v u(3;-1)$ ; [0,75]
+2. la symétrie de centre $\Omega(1;2)$ ; [0,75]
+3. la symétrie d'axe $y=x$ ; [0,75]
+4. l'homothétie de centre $\Omega(1;2)$ et de rapport $-2$ ; [1]
+5. la rotation de centre $O$ et d'angle $\f\pi2$. [0,75]
+6. $A_5$ est le point de la question 5. Quelle est la nature du triangle $OAA_5$ ? [1]
+---
+1. $(5;3)$. 2. $(0;0)$. 3. $(4;2)$. 4. $x'=-2x+3$ et $y'=-2y+6$ : $(-1;-2)$. 5. $(x;y)$ donne $(-y;x)$ : $(-4;2)$. 6. $OA=OA_5$ et l'angle en $O$ est droit : rectangle isocèle en $O$.
+## Exercice 3 : deux points sur un carré
+$ABCD$ est un carré direct de centre $O$. $M$ est un point de $[BC]$ et $N$ est le point de $[CD]$ tel que $CN=BM$. $r$ est la rotation de centre $O$ et d'angle $\f\pi2$.
+%fig carremn
+1. Donner les images de $A$, $B$ et $C$ par $r$. [1,5]
+2. Montrer que $r(M)=N$. [1]
+3. En déduire la nature du triangle $OMN$. [1]
+4. Montrer que $AM=BN$. [0,5]
+---
+1. $B$, $C$ et $D$. 2. L'image de $[BC]$ est $[CD]$. L'image de $M$ est le point de $[CD]$ situé à la distance $BM$ de $C$ : c'est $N$. 3. $OM=ON$ et $\ang{OM}{ON}=\f\pi2$ : rectangle isocèle en $O$. 4. $r$ transforme $[AM]$ en $[BN]$ et conserve les distances.
+## Exercice 4 : les sacs de Dapaong
+Une commerçante achète $x$ sacs de haricots à 20 000 F et $y$ sacs de sorgho à 10 000 F. Elle peut dépenser 140 000 F et transporter 10 sacs au maximum. Elle gagne 3 000 F par sac de haricots et 2 000 F par sac de sorgho (prix inventés).
+1. Traduire les contraintes par un système d'inéquations. [1,5]
+2. Représenter les solutions dans un repère. [1,5]
+3. Donner les coordonnées des quatre sommets de la zone. [1]
+4. Calculer le gain à chaque sommet. Quel est le meilleur choix ? [1]
+5. Pour ce choix, combien dépense-t-elle ? [1]
+---
+1. $x\geq0$, $y\geq0$, $x+y\leq10$ et $2x+y\leq14$.
+2. 
+%fig zone
+3. $(0;0)$, $(7;0)$, $(4;6)$ et $(0;10)$. 4. 0 F, 21 000 F, 24 000 F et 20 000 F : 4 sacs de haricots et 6 sacs de sorgho. 5. $4\times20\,000+6\times10\,000=140\,000$ F.

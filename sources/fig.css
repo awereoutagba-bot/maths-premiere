@@ -1,0 +1,13 @@
+svg.fig{display:block;width:100%;height:auto;margin:auto;overflow:visible}
+svg.fig path,svg.fig circle{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+svg.fig .g{stroke:var(--line);stroke-width:1}svg.fig .ax{stroke:var(--mut);stroke-width:1.3}
+svg.fig clipPath path{stroke:none}
+svg.fig .c1{stroke:var(--c1);stroke-width:2.2}svg.fig .c2{stroke:var(--c2);stroke-width:2.2}svg.fig .c3{stroke:var(--c3);stroke-width:2.2}
+svg.fig .fat{stroke-width:4.5}svg.fig .th{stroke:var(--mut);stroke-width:1.1}
+svg.fig .d{stroke:var(--mut);stroke-width:1.3;stroke-dasharray:5 5}svg.fig .dd{stroke-dasharray:8 5}
+svg.fig path.a.c1,svg.fig circle.a.c1{fill:color-mix(in srgb,var(--c1) 14%,transparent)}svg.fig circle.a.c2{fill:color-mix(in srgb,var(--c2) 12%,transparent)}
+svg.fig .w{fill:var(--bg)}
+svg.fig circle.pt{fill:var(--ink);stroke:var(--bg);stroke-width:1.2}svg.fig circle.pt.hot{fill:var(--c2)}svg.fig circle.pt.open{fill:var(--bg);stroke:var(--c1);stroke-width:2}
+svg.fig text{fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;font-size:14px;font-weight:600}svg.fig text.n{fill:var(--mut);font-size:12px;font-weight:400}
+svg.fig text.c1{fill:var(--c1);stroke:var(--bg);stroke-width:3.5px}svg.fig text.c2{fill:var(--c2);stroke:var(--bg);stroke-width:3.5px}
+.duo{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.duo>div{flex:1 1 200px;max-width:300px}.cap{text-align:center;font-size:.88em;margin:.3em 0 0}
