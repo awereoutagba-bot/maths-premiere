@@ -121,7 +121,8 @@ function accueil(nouveau) {
       <div class="row"><a class="btn" href="#a-propos">Lire l’avant-propos</a></div></div>
       <div><h2>Soutenir le projet</h2>
       <p>Nous voulons lancer une application. Enseignants, parents, amis : envoyez des ressources, aidez-nous financièrement ou partagez le site.</p>
-      <p><a href="tel:+22898051621">+228 98 05 16 21</a><br><a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a></p>
+      <p>Mixx by Yas : <strong>+228 90 50 65 47</strong><br>Flooz : <strong>+228 98 05 16 21</strong></p>
+      <p>Nous écrire : <a href="tel:+22898051621">+228 98 05 16 21</a><br><a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a></p>
       <div class="row"><a class="btn line" href="#soutenir">Faire une action</a></div></div></div></section>`;
   const F = $('#porte');
   F.onsubmit = ev => {

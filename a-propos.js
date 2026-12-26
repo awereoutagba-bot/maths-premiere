@@ -9,7 +9,7 @@ window.APROPOS = `<div class="band head"><div class="in"><div><h1>Avant-propos</
 <h3 id="soutenir">Soutenir le projet</h3>
 <p>Ce site est gratuit, et nous voulons maintenant lancer une application. Nous avons besoin de vous. <strong>Enseignant, parent, élève ou ami : avant de partir, faites une action.</strong></p>
 <ul class="agir"><li><b>Envoyer des ressources</b><span>Cours, exercices, sujets d’examen ou idées : tout ce qui peut aider les élèves.</span><a class="btn" href="mailto:awereoutagba@gmail.com?subject=Ressources%20pour%20le%20site%20de%20maths">Envoyer par e-mail</a></li>
-<li><b>Aider financièrement</b><span>Écrivez-nous ou appelez-nous : nous vous dirons comment envoyer votre soutien.</span><a class="btn" href="tel:+22898051621">Appeler le 98 05 16 21</a></li>
+<li><b>Aider financièrement</b><span>Envoyez le montant de votre choix.<br>Mixx by Yas : <strong class="nw">+228 90 50 65 47</strong><br>Flooz : <strong class="nw">+228 98 05 16 21</strong></span><a class="btn" href="tel:+22898051621">Appeler le 98 05 16 21</a></li>
 <li><b>Faire connaître le site</b><span>Envoyez-le à un élève, à une classe ou à un enseignant.</span><button class="btn" id="partager">Partager le site</button></li></ul>
 <p>Pour nous écrire : <a href="sms:+22898051621">+228 98 05 16 21</a> ou <a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a>.</p>
 <p>« Merci à toutes les personnes qui passent sur ce site. Que la réussite et le succès soient avec vous. Que Dieu nous guide et nous donne ce que nous voulons. »</p>
