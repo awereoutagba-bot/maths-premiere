@@ -115,13 +115,13 @@ function accueil(nouveau) {
       <fieldset><legend>${moi ? 'Dans quelle classe travaillez-vous ?' : 'Votre classe'}</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}" class="${moi?.classe === c ? 'ici' : ''}"><b>${PROG[c].nom}</b><small>${moi ? resume(c) : PROG[c].ch.length + ' chapitres'}</small></button>`).join('')}</fieldset>
       ${E.liste.length ? `<div class="autres">${E.liste.map((x, i) => i === E.actif && moi ? '' : `<button type="button" class="txt" data-i="${i}">Je suis ${echap(x.nom)}</button>`).join('')}${moi ? '<button type="button" class="txt" id="neuf">Je suis un autre élève</button>' : ''}</div>` : ''}
     </form></div></section>
-    <section class="band"><div class="in avant"><div><h2>Avant-propos</h2>
+    <section class="band"><div class="in avant"><div class="mot1"><img src="img/auteur.jpg" alt="TAGBA Awèréou" width="560" height="700"><div><h2>Avant-propos</h2>
       <p>Ce site gratuit a été créé par <strong>TAGBA Awèréou</strong> pour les élèves et les enseignants du Togo, à partir des cours de <strong>M. MAGNAN Téyi</strong>, son enseignant de mathématiques au lycée Aouda.</p>
       <p>Lisez l’avant-propos avant de commencer : il explique le projet et comment y participer.</p>
-      <div class="row"><a class="btn" href="#a-propos">Lire l’avant-propos</a></div></div>
+      <div class="row"><a class="btn" href="#a-propos">Lire l’avant-propos</a></div></div></div>
       <div><h2>Soutenir le projet</h2>
       <p>Nous voulons lancer une application. Enseignants, parents, amis : envoyez des ressources, aidez-nous financièrement ou partagez le site.</p>
-      <p>Mixx by Yas : <strong>+228 90 50 65 47</strong><br>Flooz : <strong>+228 98 05 16 21</strong></p>
+      <dl class="dons"><div><dt>Mixx by Yas</dt><dd>+228 90 50 65 47</dd></div><div><dt>Flooz</dt><dd>+228 98 05 16 21</dd></div></dl>
       <p>Nous écrire : <a href="tel:+22898051621">+228 98 05 16 21</a><br><a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a></p>
       <div class="row"><a class="btn line" href="#soutenir">Faire une action</a></div></div></div></section>`;
   const F = $('#porte');

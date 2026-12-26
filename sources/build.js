@@ -19,7 +19,7 @@ const nm='node_modules/';for(const w of[700,800])fs.copyFileSync(`${nm}@fontsour
 for(const w of[400,700])fs.copyFileSync(`${nm}@fontsource/source-sans-3/files/source-sans-3-latin-${w}-normal.woff2`,`${out}/fonts/source-sans-3-latin-${w}-normal.woff2`);
 let c=fs.readFileSync(nm+'katex/dist/katex.min.css','utf8').replace(/,url\([^)]*\.(woff|ttf)\) format\("[a-z]+"\)/g,'');fs.writeFileSync(out+'/katex/katex.min.css',c);
 for(const f of fs.readdirSync(nm+'katex/dist/fonts'))if(f.endsWith('.woff2'))fs.copyFileSync(nm+'katex/dist/fonts/'+f,out+'/katex/fonts/'+f);
-for(const f of fs.readdirSync('web'))if(/\.(png|svg)$/.test(f))fs.copyFileSync('web/'+f,out+'/img/'+f);
+for(const f of fs.readdirSync('web'))if(/\.(png|svg|jpg)$/.test(f))fs.copyFileSync('web/'+f,out+'/img/'+f);
 // Style autonome pour la copie d'examen à télécharger : polices de formules incluses
 const garde=/KaTeX_(Main-(Regular|Bold)|Math-Italic|Size[1-4]-Regular|AMS-Regular|Script-Regular|Caligraphic-Regular)/;
 const autonome=c.replace(/@font-face\{[^}]*?url\(fonts\/([^)]+)\)[^}]*\}/g,(m,f)=>garde.test(f)?m.replace(`fonts/${f}`,'data:font/woff2;base64,'+fs.readFileSync(nm+'katex/dist/fonts/'+f,'base64')):'');

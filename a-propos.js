@@ -1,15 +1,17 @@
 window.APROPOS = `<div class="band head"><div class="in"><div><h1>Avant-propos</h1><p style="margin-top:10px">Qui a fait ce site, pour qui, et comment vous pouvez y participer.</p></div></div></div>
 <article class="page co apro">
+<section class="auteur"><img src="img/auteur.jpg" alt="TAGBA Awèréou, en veste bleue, assis derrière un micro de conférence" width="560" height="700"><div>
 <h3>L’auteur</h3>
-<p><strong>TAGBA Awèréou</strong> est en master d’intelligence artificielle et big data. Son projet est simple : mettre les outils du numérique au service des élèves et des enseignants du Togo, avec un cours de maths complet, clair et gratuit.</p>
-<p>« Je suis heureux d’aider les élèves et les enseignants du Togo. »</p>
+<p class="nomA">TAGBA Awèréou</p><p class="statut">En master d’intelligence artificielle et big data<br>Excellencia Education</p>
+<p>Mon projet est simple : mettre les outils du numérique au service des élèves et des enseignants du Togo, avec un cours de maths complet, clair et gratuit.</p>
+<p>Je suis heureux d’aider les élèves et les enseignants du Togo.</p></div></section>
 <h3>Remerciements</h3>
 <p>Un grand merci à <strong>M. MAGNAN Téyi</strong>, mon enseignant de mathématiques au lycée Aouda. Ses cours de Seconde, de Première et de Terminale sont la base de ce site, et il a accepté qu’ils servent à d’autres élèves.</p>
 <p>Je remercie aussi tous les enseignants qui m’ont formé et soutenu, Excellencia Education, et toutes les personnes qui visitent ce site.</p>
 <h3 id="soutenir">Soutenir le projet</h3>
 <p>Ce site est gratuit, et nous voulons maintenant lancer une application. Nous avons besoin de vous. <strong>Enseignant, parent, élève ou ami : avant de partir, faites une action.</strong></p>
 <ul class="agir"><li><b>Envoyer des ressources</b><span>Cours, exercices, sujets d’examen ou idées : tout ce qui peut aider les élèves.</span><a class="btn" href="mailto:awereoutagba@gmail.com?subject=Ressources%20pour%20le%20site%20de%20maths">Envoyer par e-mail</a></li>
-<li><b>Aider financièrement</b><span>Envoyez le montant de votre choix.<br>Mixx by Yas : <strong class="nw">+228 90 50 65 47</strong><br>Flooz : <strong class="nw">+228 98 05 16 21</strong></span><a class="btn" href="tel:+22898051621">Appeler le 98 05 16 21</a></li>
+<li><b>Aider financièrement</b><span>Envoyez le montant de votre choix, par Mixx ou par Flooz.</span><a class="btn" href="tel:+22898051621">Appeler le 98 05 16 21</a><dl class="dons"><div><dt>Mixx by Yas</dt><dd>+228 90 50 65 47</dd></div><div><dt>Flooz</dt><dd>+228 98 05 16 21</dd></div></dl></li>
 <li><b>Faire connaître le site</b><span>Envoyez-le à un élève, à une classe ou à un enseignant.</span><button class="btn" id="partager">Partager le site</button></li></ul>
 <p>Pour nous écrire : <a href="sms:+22898051621">+228 98 05 16 21</a> ou <a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a>.</p>
 <p>« Merci à toutes les personnes qui passent sur ce site. Que la réussite et le succès soient avec vous. Que Dieu nous guide et nous donne ce que nous voulons. »</p>
