@@ -451,7 +451,7 @@ async function examen(e, force) {
   }
   M.innerHTML = '<p class="wait">Préparation de l’examen…</p>';
   let d = !force && S.cours?.id === e.id ? S.cours : null;
-  if (d) await Promise.all([...new Set(d.q.map(x => x.n))].map(questions)); else d = await tirer(e);
+  if (d) await Promise.all([...new Set(d.q.map(x => x.n))].map(n => questions(n))); else d = await tirer(e);
   const pb = await probleme(d);
   if (location.hash !== lien(e.id)) return;
   S.cours = d; garder();
