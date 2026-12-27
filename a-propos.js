@@ -19,9 +19,10 @@ window.APROPOS = `<div class="band head"><div class="in"><div><h1>Avant-propos</
 <h3>Ce que propose le site</h3>
 <ul><li>Les cours de mathématiques de Seconde CD, de Première D et de Terminale D, chapitre par chapitre, avec des exercices corrigés pas à pas.</li>
 <li>Pour chaque chapitre, son utilité et un cas pratique au Togo.</li>
-<li>Une vidéo par chapitre, à regarder ou à télécharger.</li>
+<li>Une vidéo animée par chapitre, à regarder ou à télécharger : les figures se construisent sous vos yeux.</li>
 <li>Des examens notés sur 20, dans l’ordre du programme, avec le suivi des progrès.</li>
-<li>Des devoirs et des compositions pour chaque trimestre, avec leurs corrigés.</li></ul>
+<li>Des épreuves type examen, des devoirs et des compositions, chacun avec son corrigé.</li>
+<li>Un compte pour chaque élève, avec son nom et son identifiant. Le compte et les notes restent sur l’appareil de l’élève : le site ne les envoie à personne.</li></ul>
 <h3>Comment le site a été fait</h3>
 <p>Les leçons suivent les cours écrits par un enseignant de lycée pour ces trois classes, selon l’approche par compétences. Les textes, les figures, les exercices supplémentaires et les épreuves ont été préparés avec l’aide d’une intelligence artificielle, Claude. La voix des vidéos est une voix de synthèse.</p>
 <p>Les prix, distances et effectifs des cas pratiques sont des exemples inventés pour l’exercice : ce ne sont pas des statistiques officielles. Si vous trouvez une erreur, écrivez à <a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a>.</p>
@@ -29,6 +30,8 @@ window.APROPOS = `<div class="band head"><div class="in"><div><h1>Avant-propos</
 <ul><li>MAGNAN Téyi, <em>Cours APC de mathématiques, Seconde S</em>, 18 leçons.</li>
 <li>MAGNAN Téyi, <em>Cours APC de mathématiques, Première D</em>, 15 leçons.</li>
 <li>MAGNAN Téyi, <em>Cours APC de mathématiques, Terminale D</em>, 10 leçons.</li>
+<li>Super Prof Togo, <em>Prépa Bac 1 D 2025, mathématiques</em>, recueil dont viennent les énoncés des épreuves 1 à 20 et des deux épreuves bonus de Première D.</li>
+<li>M. DJAHOU Franck, lycée Semeur Divin, devoir surveillé de Première D, 2026-2027.</li>
 <li>Collection inter-africaine de mathématiques (CIAM), manuels de lycée, cités comme références dans ces cours.</li>
 <li>Collection CARGO, manuels de mathématiques de lycée, cités comme références dans ces cours.</li>
 <li>Outils : KaTeX pour les formules, Kokoro pour la voix, polices Montserrat et Source Sans 3.</li></ul>

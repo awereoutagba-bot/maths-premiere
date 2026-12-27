@@ -1,12 +1,12 @@
 # Maths au lycée, Excellencia Education
 
-Seconde CD, Première D et Terminale D. Site statique : aucun compte, aucun serveur, aucune donnée envoyée. Les notes restent dans le navigateur de l'élève.
+Seconde CD, Première D et Terminale D. Site statique : aucun serveur, aucune donnée envoyée. L'élève se connecte avec son nom et son identifiant ; son compte et ses notes restent dans son navigateur.
 
 - `index.html`, `style.css`, `app.js`, `programme.js`, `a-propos.js` : les pages, l'apparence, le fonctionnement et la liste des chapitres.
 - `cours/<classe>/` : un fichier par chapitre (cours, figures, exercices, corrections, cas pratiques au Togo).
 - `questions/<classe>/` : 14 questions par chapitre. `q` question, `o` choix (le premier est le bon), ou `n` nombre attendu avec sa tolérance `t`, `e` explication.
 - `videos/<classe>/` : `NN.mp4` vidéo du chapitre, `NN-1.mp4`, `NN-2.mp4` extraits, `NN.jpg` image, `NN.js` texte minuté.
-- `epreuves/<classe>/` : devoirs 1 à 3 et compositions des trimestres 1 à 3, sujets et corrigés en PDF.
+- `epreuves/<classe>/` : devoirs 1 à 3 et compositions des trimestres 1 à 3, sujets et corrigés en PDF. `bac-NN` et `ds-1` : épreuves Excellencia, un sujet et un corrigé par épreuve.
 
 ## Modifier
 

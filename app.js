@@ -102,19 +102,67 @@ const resume = c => {
   const s = lireMem(cle(c), VIDE()), e = etapes(c), k = e.filter(x => (s.ex[x.id]?.note ?? -1) >= SEUIL).length;
   return k ? `${k} examen${k > 1 ? 's' : ''} validé${k > 1 ? 's' : ''} sur ${e.length}` : `${PROG[c].ch.length} chapitres`;
 };
-function accueil(nouveau) {
+// Le compte : un nom et un identifiant, gardés sur cet appareil. Il n'y a pas de mot de passe.
+const WA = '22890506547'; // WhatsApp du professeur
+const net = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+const codeDe = nom => { let k; do { k = (net(nom).replace(/[^A-Z]/g, '') + 'XXX').slice(0, 3) + '-' + (1000 + Math.floor(Math.random() * 9000)); } while (E.liste.some(x => x.code === k)); return k; };
+E.liste.forEach(x => { x.code ??= codeDe(x.nom); }); if (E.liste.length) garderE();
+const whatsapp = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const inscription = x => whatsapp(`Bonjour, je m'inscris sur le site de maths Excellencia Education.\nNom : ${x.nom}\nIdentifiant : ${x.code}\nClasse : ${PROG[x.classe]?.nom || ''}${x.ecole ? '\nÉtablissement : ' + x.ecole : ''}`);
+let suite = ''; // page demandée avant la connexion
+
+// La sauvegarde : un texte à copier, pour retrouver ses notes sur un autre appareil
+function sauvegarde() {
+  const x = eleve(), o = { v: 1, nom: x.nom, code: x.code, classe: x.classe, ecole: x.ecole, p: {} };
+  for (const c in PROG) { const s = lireMem(cle(c), VIDE()); if (Object.keys(s.ex).length || s.der) o.p[c] = { ex: Object.fromEntries(Object.entries(s.ex).map(([k, r]) => [k, { note: r.note, n: r.n }])), der: s.der, ouvert: s.ouvert, vus: s.vus, hist: (s.hist || []).slice(-60) }; }
+  return 'EXC1.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+}
+function restaurer(t) {
+  const m = t.replace(/\s/g, '').match(/EXC1\.([A-Za-z0-9+/=]+)/); if (!m) return null;
+  try {
+    const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), c => c.charCodeAt(0))));
+    if (typeof o.nom !== 'string' || typeof o.code !== 'string' || !PROG[o.classe]) return null;
+    let i = E.liste.findIndex(x => x.code === o.code);
+    const x = { nom: o.nom.slice(0, 40), code: o.code.slice(0, 20), classe: o.classe, ecole: String(o.ecole || '').slice(0, 60) };
+    if (i < 0) { E.liste.push({ id: E.liste.length ? Date.now().toString(36) : '', ...x }); i = E.liste.length - 1; } else Object.assign(E.liste[i], x);
+    E.actif = i; garderE();
+    for (const c in PROG) if (o.p?.[c]) {
+      const s = lireMem(cle(c), VIDE()), r = o.p[c];
+      for (const k in r.ex || {}) { const n = +r.ex[k].note; if (n >= 0 && n <= 20 && n > (s.ex[k]?.note ?? -1)) s.ex[k] = { note: n, n: +r.ex[k].n || 1 }; }
+      s.der ||= +r.der || 0; s.ouvert = { ...r.ouvert, ...s.ouvert }; s.vus = { ...r.vus, ...s.vus };
+      if (!(s.hist || []).length) s.hist = (Array.isArray(r.hist) ? r.hist : []).filter(h => h && +h.note >= 0 && +h.note <= 20).map(h => ({ id: String(h.id), note: +h.note, d: +h.d || Date.now() }));
+      ecrire(cle(c), s);
+    }
+    return E.liste[i];
+  } catch { return null; }
+}
+
+function accueil(vue1) {
   C = ''; titre('Maths au lycée, Togo');
-  const moi = nouveau ? null : eleve();
+  const moi = eleve(), mode = moi ? 'classe' : vue1 || (E.liste.length ? 'connexion' : 'creer');
+  const formes = {
+    classe: () => `<h2>Bonjour ${echap(moi.nom)}</h2><p class="idt">Identifiant <b>${echap(moi.code)}</b></p><p class="mot" role="status"></p>
+      <fieldset><legend>Dans quelle classe travaillez-vous ?</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}" class="${moi.classe === c ? 'ici' : ''}"><b>${PROG[c].nom}</b><small>${resume(c)}</small></button>`).join('')}</fieldset>
+      <div class="autres"><a class="txt" href="#compte">Mon compte</a><button type="button" class="txt" id="sortir">Se déconnecter</button></div>`,
+    creer: () => `<h2>Créer mon compte</h2><label for="nom">Votre nom et votre prénom</label><input id="nom" type="text" maxlength="40" autocomplete="name">
+      <label for="ecole">Votre établissement (si vous voulez)</label><input id="ecole" type="text" maxlength="60" autocomplete="organization">
+      <p class="mot" role="status"></p>
+      <fieldset><legend>Votre classe</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}"><b>${PROG[c].nom}</b><small>${PROG[c].ch.length} chapitres</small></button>`).join('')}</fieldset>
+      <div class="autres"><button type="button" class="txt" data-m="connexion">J’ai déjà un identifiant</button></div>`,
+    connexion: () => `<h2>Se connecter</h2><label for="nom">Votre nom</label><input id="nom" type="text" maxlength="40" autocomplete="name">
+      <label for="code">Votre identifiant</label><input id="code" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Exemple : AFI-4821">
+      <p class="mot" role="status"></p><button class="btn" value="entrer">Se connecter</button>
+      <div class="autres"><button type="button" class="txt" data-m="creer">Créer un compte</button><button type="button" class="txt" data-m="autre">Je viens d’un autre appareil</button></div>`,
+    autre: () => `<h2>Retrouver mon compte</h2><label for="sauve">Collez ici votre code de sauvegarde</label><textarea id="sauve" rows="4" spellcheck="false"></textarea>
+      <p class="aide">Sur l’ancien appareil, ouvrez « Mon compte », puis touchez « Copier mon code de sauvegarde ».</p>
+      <p class="mot" role="status"></p><button class="btn" value="entrer">Retrouver mes notes</button>
+      <div class="autres"><button type="button" class="txt" data-m="connexion">Se connecter</button><button type="button" class="txt" data-m="creer">Créer un compte</button></div>`,
+  };
   M.innerHTML = `<section class="hero porte"><div class="in"><div class="say">
     <h1>Les maths du lycée, de la Seconde à la Terminale</h1>
-    <p>Un cours expliqué, une vidéo, des exercices corrigés et un examen pour chaque chapitre. Vous avancez à votre rythme et vous voyez vos notes monter.</p>
+    <p>Un cours expliqué, une vidéo animée, des exercices corrigés et un examen pour chaque chapitre, avec des épreuves type Bac et leurs corrigés.</p>
     <img class="grand" src="img/drapeau-togo.svg" alt="" width="220" height="136"></div>
-    <form id="porte" autocomplete="off"><h2>${moi ? `Bonjour ${echap(moi.nom)}` : 'Qui êtes-vous ?'}</h2>
-      ${moi ? '' : '<label for="nom">Votre nom ou votre prénom</label><input id="nom" type="text" maxlength="40" autocomplete="name">'}
-      <p class="mot" role="status"></p>
-      <fieldset><legend>${moi ? 'Dans quelle classe travaillez-vous ?' : 'Votre classe'}</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}" class="${moi?.classe === c ? 'ici' : ''}"><b>${PROG[c].nom}</b><small>${moi ? resume(c) : PROG[c].ch.length + ' chapitres'}</small></button>`).join('')}</fieldset>
-      ${E.liste.length ? `<div class="autres">${E.liste.map((x, i) => i === E.actif && moi ? '' : `<button type="button" class="txt" data-i="${i}">Je suis ${echap(x.nom)}</button>`).join('')}${moi ? '<button type="button" class="txt" id="neuf">Je suis un autre élève</button>' : ''}</div>` : ''}
-    </form></div></section>
+    <form id="porte" autocomplete="off">${formes[mode]()}</form></div></section>
     <section class="band"><div class="in avant"><div class="mot1"><img src="img/auteur.jpg" alt="TAGBA Awèréou" width="560" height="700"><div><h2>Avant-propos</h2>
       <p>Ce site gratuit a été créé par <strong>TAGBA Awèréou</strong> pour les élèves et les enseignants du Togo, à partir des cours de <strong>M. MAGNAN Téyi</strong>, son enseignant de mathématiques au lycée Aouda.</p>
       <p>Lisez l’avant-propos avant de commencer : il explique le projet et comment y participer.</p>
@@ -124,20 +172,55 @@ function accueil(nouveau) {
       <dl class="dons"><div><dt>Mixx by Yas</dt><dd>+228 90 50 65 47</dd></div><div><dt>Flooz</dt><dd>+228 98 05 16 21</dd></div></dl>
       <p>Nous écrire : <a href="tel:+22898051621">+228 98 05 16 21</a><br><a href="mailto:awereoutagba@gmail.com">awereoutagba@gmail.com</a></p>
       <div class="row"><a class="btn line" href="#soutenir">Faire une action</a></div></div></div></section>`;
-  const F = $('#porte');
+  const F = $('#porte'), dire = (t, i) => { $('.mot').textContent = t; if (i) $(i).focus(); };
   F.onsubmit = ev => {
     ev.preventDefault();
-    const c = ev.submitter?.value;
-    if (!moi) {
-      const nom = $('#nom').value.trim().replace(/\s+/g, ' ');
-      if (!nom) { $('.mot').textContent = 'Écrivez d’abord votre nom.'; $('#nom').focus(); return; }
-      if (!c) { $('.mot').textContent = 'Choisissez maintenant votre classe.'; return; }
-      E.liste.push({ id: E.liste.length ? Date.now().toString(36) : '', nom, classe: c }); E.actif = E.liste.length - 1; garderE();
+    const c = ev.submitter?.name === 'c' ? ev.submitter.value : '';
+    if (mode === 'classe') { if (c) location.hash = '#' + c; return; }
+    if (mode === 'autre') { const x = restaurer($('#sauve').value); if (!x) return dire('Ce code n’est pas complet. Copiez-le de nouveau en entier.', '#sauve'); location.hash = '#compte'; return; }
+    const nom = $('#nom').value.trim().replace(/\s+/g, ' ');
+    if (!nom) return dire('Écrivez d’abord votre nom.', '#nom');
+    if (mode === 'connexion') {
+      const code = net($('#code').value).replace(/\s/g, '');
+      if (!code) return dire('Écrivez votre identifiant.', '#code');
+      const i = E.liste.findIndex(x => net(x.code) === code);
+      if (i < 0) return dire('Cet identifiant n’existe pas sur cet appareil. Créez un compte, ou choisissez « Je viens d’un autre appareil ».', '#code');
+      if (net(E.liste[i].nom) !== net(nom)) return dire('Le nom et l’identifiant ne vont pas ensemble. Vérifiez les deux.', '#nom');
+      E.actif = i; garderE(); return entrer();
     }
-    if (c) location.hash = '#' + c;
+    if (!c) return dire('Choisissez maintenant votre classe.');
+    E.liste.push({ id: E.liste.length ? Date.now().toString(36) : '', nom, classe: c, ecole: $('#ecole').value.trim(), code: codeDe(nom) }); E.actif = E.liste.length - 1; garderE();
+    bienvenue();
   };
-  F.querySelectorAll('[data-i]').forEach(b => { b.onclick = () => { E.actif = +b.dataset.i; garderE(); accueil(); menu('accueil'); $('#porte h2').scrollIntoView({ block: 'nearest' }); }; });
-  if (moi) $('#neuf').onclick = () => { accueil(true); $('#nom').focus(); };
+  F.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => { accueil(b.dataset.m); $('#porte input, #porte textarea').focus(); }; });
+  if (moi) $('#sortir').onclick = sortir;
+}
+const sortir = () => { E.actif = -1; garderE(); suite = ''; if (location.hash === '#accueil') route(); else location.hash = '#accueil'; };
+const entrer = () => { const h = suite || '#' + eleve().classe; suite = ''; location.hash = h; };
+function bienvenue() {
+  const x = eleve();
+  menu('accueil');
+  $('#porte').innerHTML = `<h2>Bienvenue ${echap(x.nom)}</h2><p class="aide">Votre identifiant est :</p><p class="code">${echap(x.code)}</p>
+    <p class="aide">Écrivez-le dans votre cahier. Il vous sera demandé avec votre nom pour vous reconnecter.</p>
+    <p class="aide">Prévenez aussi le professeur : WhatsApp s’ouvre avec le message prêt, il ne reste qu’à l’envoyer.</p>
+    <div class="row"><a class="btn line" href="${inscription(x)}" target="_blank" rel="noopener">Envoyer mon inscription</a><button type="button" class="btn" id="aller">Commencer</button></div>`;
+  $('#aller').onclick = entrer; $('#porte').scrollIntoView({ block: 'nearest' }); $('#aller').focus({ preventScroll: true });
+}
+
+// ---------- Mon compte ----------
+function compte() {
+  const x = eleve(); titre('Mon compte | Maths');
+  const L = Object.keys(PROG).map(c => { const s = lireMem(cle(c), VIDE()), e = etapes(c), f = e.filter(k => s.ex[k.id]); return { c, tot: e.length, f: f.length, ok: f.filter(k => s.ex[k.id].note >= SEUIL).length, moy: f.length ? f.reduce((a, k) => a + s.ex[k.id].note, 0) / f.length : 0, vus: Object.keys(s.vus || {}).length }; }).filter(r => r.f || r.vus || r.c === x.classe);
+  const bilan = whatsapp(`Bonjour, voici mes résultats sur le site de maths Excellencia Education.\nNom : ${x.nom}\nIdentifiant : ${x.code}\n` + L.map(r => `${PROG[r.c].nom} : ${r.ok} examens validés sur ${r.tot}${r.f ? `, moyenne ${fr(r.moy)}/20` : ''}, ${r.vus} vidéos vues`).join('\n'));
+  M.innerHTML = `<div class="band head"><div class="in"><div><p>Mon compte</p><h1>${echap(x.nom)}</h1><p style="margin-top:10px">Identifiant : <b>${echap(x.code)}</b>${x.ecole ? `. ${echap(x.ecole)}` : ''}</p></div><button class="btn line" id="sortir">Se déconnecter</button></div></div>
+    <div class="page"><h2>Mes résultats</h2><table class="bil2"><thead><tr><th>Classe</th><th>Examens validés</th><th>Moyenne</th><th>Vidéos vues</th></tr></thead><tbody>${L.map(r => `<tr><td><a href="#${r.c}/examens">${PROG[r.c].nom}</a></td><td>${r.ok} sur ${r.tot}</td><td>${r.f ? fr(r.moy) + '/20' : 'Pas encore'}</td><td>${r.vus}</td></tr>`).join('')}</tbody></table>
+    <h2>Prévenir le professeur</h2><p>WhatsApp s’ouvre avec le message prêt. Rien n’est envoyé sans vous.</p><div class="row"><a class="btn" href="${bilan}" target="_blank" rel="noopener">Envoyer mes résultats</a><a class="btn line" href="${inscription(x)}" target="_blank" rel="noopener">Envoyer mon inscription</a></div>
+    <h2>Changer d’appareil</h2><p>Votre compte et vos notes sont gardés sur cet appareil. Pour les retrouver sur un autre téléphone, copiez votre code de sauvegarde, envoyez-le-vous, puis collez-le dans « Je viens d’un autre appareil ».</p><div class="row"><button class="btn" id="copier">Copier mon code de sauvegarde</button></div><div id="zone"></div></div>`;
+  $('#sortir').onclick = sortir;
+  $('#copier').onclick = async ev => {
+    const b = ev.currentTarget, t = sauvegarde();
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Code copié'; } catch { $('#zone').innerHTML = '<label for="sv">Appuyez longtemps sur le texte pour le copier</label><textarea id="sv" rows="5" readonly></textarea>'; $('#sv').value = t; $('#sv').select(); }
+  };
 }
 
 // ---------- Accueil d'une classe ----------
@@ -157,9 +240,9 @@ function classe() {
     <svg id="courbe" role="img" aria-label="Courbe de progression : ${fini} étapes validées sur ${EX.length}"></svg></div></section>
     <section class="band"><div class="in"><ul class="parts">
       <li><a href="${lien('cours')}">Lire le cours</a><p>${CH.length} chapitres, avec exercices corrigés et cas pratiques au Togo.</p></li>
-      ${nv ? `<li><a href="${lien('videos')}">Regarder les vidéos</a><p>${nv} cours expliqués à voix haute, avec des extraits à garder.</p></li>` : ''}
+      ${nv ? `<li><a href="${lien('videos')}">Regarder les vidéos</a><p>${nv} cours animés et expliqués à voix haute, avec des extraits à garder.</p></li>` : ''}
       <li><a href="${lien('examens')}">Passer les examens</a><p>${EX.length} étapes dans l’ordre, notées sur 20, et votre évolution.</p></li>
-      ${ne ? `<li><a href="${lien('epreuves')}">Télécharger les épreuves</a><p>Devoirs et compositions des trois trimestres, avec corrigés.</p></li>` : ''}</ul>
+      ${ne ? `<li><a href="${lien('epreuves')}">Télécharger les épreuves</a><p>${ne} sujets avec leurs corrigés : épreuves type examen, devoirs et compositions.</p></li>` : ''}</ul>
       <h2 id="les-chapitres">Les ${CH.length} chapitres</h2><ol class="list">${EX.map(ligne).join('')}</ol></div></section>`;
   vue.observe($('#courbe'));
 }
@@ -252,11 +335,13 @@ async function video(n) {
 }
 
 // ---------- Épreuves ----------
+const epr = e => `<section class="epr"><div><h3>${e.nom}</h3><p>${e.duree}, sur 20 points. ${e.sur}</p></div><div class="row">${bouton(`epreuves/${C}/${e.id}-sujet.pdf`, `excellencia-maths-${C}-${e.id}-sujet.pdf`, 'Sujet (PDF)', 'btn')}${bouton(`epreuves/${C}/${e.id}-corrige.pdf`, `excellencia-maths-${C}-${e.id}-corrige.pdf`, 'Corrigé (PDF)')}</div></section>`;
 function epreuves() {
   titre(`Épreuves | ${P.nom}`);
-  const L = EPREUVES[C] || [];
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Devoirs et compositions</h1><p style="margin-top:10px">Des épreuves complètes, dans l’ordre du programme. Faites le sujet en temps limité, sur feuille, avant d’ouvrir le corrigé.</p></div></div></div>
-    <div class="page">${[1, 2, 3].map(t => `<h2 class="tri">${t === 1 ? 'Premier' : t === 2 ? 'Deuxième' : 'Troisième'} trimestre</h2>${L.filter(e => e.t === t).map(e => `<section class="epr"><div><h3>${e.nom}</h3><p>${e.duree}, sur 20 points. ${e.sur}</p></div><div class="row">${bouton(`epreuves/${C}/${e.id}-sujet.pdf`, `maths-${C}-${e.id}-sujet.pdf`, 'Sujet (PDF)', 'btn')}${bouton(`epreuves/${C}/${e.id}-corrige.pdf`, `maths-${C}-${e.id}-corrige.pdf`, 'Corrigé (PDF)')}</div></section>`).join('')}`).join('')}</div>`;
+  const L = EPREUVES[C] || [], B = L.filter(e => !e.t);
+  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Épreuves, devoirs et compositions</h1><p style="margin-top:10px">Faites le sujet en temps limité, sur feuille, avant d’ouvrir le corrigé. Chaque épreuve a son propre corrigé.</p></div></div></div>
+    <div class="page">${B.length ? `<h2 class="tri">Épreuves Excellencia, ${C === 'seconde' ? 'type composition' : C === 'premiere' ? 'type Bac 1' : 'type Bac 2'}</h2><p>${B.length} épreuves avec une situation-problème, des questions de cours et un problème, selon l’approche par compétences.</p>${B.map(epr).join('')}` : ''}
+    ${[1, 2, 3].map(t => `<h2 class="tri">${t === 1 ? 'Premier' : t === 2 ? 'Deuxième' : 'Troisième'} trimestre</h2>${L.filter(e => e.t === t).map(epr).join('')}`).join('')}</div>`;
 }
 
 // ---------- Parcours des examens et évolution ----------
@@ -453,7 +538,8 @@ function menu(h) {
   const c = C || eleve()?.classe;
   $('#classe').textContent = C ? P.nom : 'Lycée, Togo';
   const L = C ? [['cours', 'Cours'], CH.some((_, i) => aVideo(i + 1)) && ['videos', 'Vidéos'], ['examens', 'Examens'], EPREUVES[C] && ['epreuves', 'Épreuves']].filter(Boolean).map(([k, t]) => [lien(k), t]) : [...(c ? [['#' + c, PROG[c].nom]] : []), ['#a-propos', 'Avant-propos']];
-  const ici = { chapitre: 'cours', cours: 'cours', '': 'cours', video: 'videos', videos: 'videos', epreuves: 'epreuves', examens: 'examens', examen: 'examens', bilan: 'examens', 'a-propos': 'a-propos' }[h === 'soutenir' ? 'a-propos' : h.split('-')[0] === 'a' ? h : h.split('-')[0]];
+  L.push(eleve() ? ['#compte', 'Compte'] : ['#accueil', 'Connexion']);
+  const ici = { chapitre: 'cours', cours: 'cours', '': 'cours', video: 'videos', videos: 'videos', epreuves: 'epreuves', examens: 'examens', examen: 'examens', bilan: 'examens', 'a-propos': 'a-propos', compte: 'compte' }[h === 'soutenir' ? 'a-propos' : h.split('-')[0] === 'a' ? h : h.split('-')[0]];
   $('#nav').innerHTML = L.map(([u, t]) => `<a href="${u}" ${u.endsWith('/' + ici) || u === '#' + ici ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 }
 let premier = true;
@@ -464,10 +550,12 @@ async function route() {
   if (/^(chapitres|examens|chapitre-\d+|examen-\w+|bilan-\d)$/.test(brut)) return location.replace('#premiere/' + (brut === 'chapitres' ? 'cours' : brut));
   const [c, h = ''] = brut.split('/');
   vue.disconnect();
+  // Les cours s'ouvrent après la connexion ; la page demandée est gardée
+  if ((PROG[c] || c === 'compte') && !eleve()) { suite = location.hash; return location.replace('#accueil'); }
   if (PROG[c]) ouvrir(c); else C = '';
   menu(C ? h : c || 'accueil');
   try {
-    if (!C) c === 'a-propos' || c === 'soutenir' ? await apropos() : accueil();
+    if (!C) c === 'a-propos' || c === 'soutenir' ? await apropos() : c === 'compte' ? compte() : accueil();
     else {
       const m = h.match(/^(chapitre|video)-(\d+)$/), e = EX.find(x => x.id === h);
       if (m && CH[m[2] - 1] && (m[1] === 'chapitre' || aVideo(m[2]))) await (m[1] === 'chapitre' ? chapitre : video)(+m[2]);
