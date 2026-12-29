@@ -1,0 +1,67 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 2 heures | Thalès, systèmes d’équations, racines, intervalles, calcul littéral, trigonométrie, repérage.
+## Exercice 1 : situation-problème
+Dans la cour de Komi, à Tsévié, un grand arbre risque de tomber sur sa maison au prochain orage. Au même moment de la journée, un bâton vertical de 1,5 m a une ombre de 2 m et l'arbre, encore vertical, a une ombre de 12 m. Komi veut tendre une corde du sommet de l'arbre à un piquet planté à 12 m de son pied, sur un sol horizontal. Il faut ajouter 1 m de corde à chaque bout pour les nœuds. La corde coûte 600 F le mètre et il a 10 000 F.
+Sa coopérative achète aussi 12 sacs de céréales pour 192 000 F : du maïs à 18 000 F le sac de 100 kg et du sorgho à 15 000 F le sac de 90 kg. La camionnette ne porte pas plus d'une tonne.
+**Consigne 1.** Les 10 000 F suffisent-ils pour la corde ? [4]
+**Consigne 2.** La camionnette peut-elle transporter tous les sacs en un seul voyage ? [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** Les rayons du soleil sont parallèles. Théorème de Thalès : $\dfrac{h}{1{,}5}=\dfrac{12}{2}$, donc $h=9$ m.
+L'arbre est vertical : Pythagore donne $c^2=9^2+12^2=225$, donc $c=15$ m. Avec les nœuds : 17 m, soit $17\times 600=10\,200$ F.
+La somme **ne suffit pas**, il manque 200 F.
+**Consigne 2.** Soit $x$ le nombre de sacs de maïs et $y$ celui de sorgho : $x+y=12$ et $18\,000x+15\,000y=192\,000$.
+$y=12-x$ donne $3\,000x+180\,000=192\,000$, donc $x=4$ et $y=8$.
+Masse : $4\times 100+8\times 90=1\,120$ kg $>1\,000$ kg : **un seul voyage ne suffit pas**.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : hauteur 9 m, corde de 17 m, il manque 200 F. Consigne 2 : 4 sacs de maïs, 8 de sorgho, 1 120 kg && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. $\sqrt{50}$ est égal à && $25\sqrt2$ && $5\sqrt2$ && $2\sqrt5$
+|- 2. $\cos 60°$ est égal à && $\frac12$ && $\frac{\sqrt3}{2}$ && $1$
+|- 3. $[-2;3[\,\cap\,]1;5]$ est égal à && $[-2;5]$ && $[1;3]$ && $]1;3[$
+|- 4. Par une homothétie de rapport 2, les aires sont multipliées par && 2 && 4 && 8
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. $(x-3)(x+3)=x^2-9$.
+2. $\sqrt{9+16}=3+4$.
+3. 2 est solution de $2x-4=0$.
+4. Une translation change les longueurs.
+**C. Recopiez et complétez avec les mots : parallèle, quotients, égaux, Thalès.** [1]
+Dans un triangle ABC, M est sur [AB] et N sur [AC]. Si (MN) est …(1)… à (BC), alors les …(2)… AM/AB, AN/AC et MN/BC sont …(3)…. C'est le théorème de …(4)….
+**D. Reliez chaque élément de gauche à un élément de droite**, dans un triangle ABC rectangle en A. [1]
+|= Gauche && Droite
+|- 1. $\sin\widehat B$ && a. $\frac{AB}{BC}$
+|- 2. $\cos\widehat B$ && b. $\frac{AC}{AB}$
+|- 3. $\tan\widehat B$ && c. $AB^2+AC^2$
+|- 4. $BC^2$ && d. $\frac{AC}{BC}$
+---
+**A.** 1-b ; 2-a ; 3-c ; 4-b.
+**B.** 1. **Vrai**. 2. **Faux** : $\sqrt{25}=5$ et non 7. 3. **Vrai**. 4. **Faux**.
+**C.** (1) parallèle ; (2) quotients ; (3) égaux ; (4) Thalès. (0,25 point par mot)
+**D.** 1-d ; 2-a ; 3-b ; 4-c. (0,25 point par réponse)
+## Exercice 3 : problème
+**Partie A : calcul littéral.** On donne $f(x)=(2x-3)^2-(x+1)^2$ et $g(x)=\dfrac{f(x)}{(x-4)(x+2)}$.
+1. Développer et réduire $f(x)$. [0,5]
+2. Factoriser $f(x)$. [0,5]
+3. Pour quelles valeurs de $x$ $g(x)$ existe-t-il ? [0,5]
+4. Simplifier $g(x)$, puis résoudre $g(x)=1$. [1]
+5. Écrire $g(\sqrt2)$ sans racine au dénominateur. [0,5]
+**Partie B.**
+6. Résoudre le système d'inéquations $-2x+3\geq 1$ et $x+4>2$. [1]
+7. Dans un repère orthonormé, A(1 ; 1), B(5 ; 3) et C(3 ; 7). Quelle est la nature du triangle ABC ? [1]
+8. Quelle est l'aire de l'image de ABC par une homothétie de rapport 3 ? [1]
+---
+1. $f(x)=3x^2-14x+8$.
+2. $f(x)=(x-4)(3x-2)$.
+3. $x\neq 4$ et $x\neq -2$.
+4. $g(x)=\dfrac{3x-2}{x+2}$. $g(x)=1$ donne $3x-2=x+2$, donc $x=2$.
+5. $g(\sqrt2)=\dfrac{(3\sqrt2-2)(2-\sqrt2)}{2}=4\sqrt2-5$.
+6. $x\leq 1$ et $x>-2$ : $S=\,]-2;1]$.
+7. $AB^2=20$, $BC^2=20$, $AC^2=40$ : ABC est **rectangle et isocèle en B**.
+8. Aire de ABC $=\dfrac{20}{2}=10$. Image : $3^2\times 10=90$.

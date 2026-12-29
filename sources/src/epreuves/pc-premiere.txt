@@ -1,0 +1,76 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 3 heures | Travail, énergies cinétique, potentielle et mécanique ; alcanes et alcènes.
+## Exercice 1 : situation-problème
+Une coopérative agricole de Kpalimé modernise son magasin. Pour descendre les sacs de cacao, elle installe une glissière droite [AB] de longueur 5 m, inclinée de 30° sur l'horizontale, suivie d'un quai horizontal [BC] de longueur 3 m. Un sac de masse 60 kg est lâché en A sans vitesse. Les frottements sont équivalents à une force opposée au mouvement, de valeur 180 N sur la glissière et 240 N sur le quai.
+L'installateur exige deux choses : la vitesse du sac en B ne doit pas dépasser 5 m/s, et le sac doit s'arrêter avant le bout C du quai.
+Dans la cuisine de la coopérative, l'étiquette de la bouteille de gaz est effacée. On sait seulement que ce gaz est un alcane à chaîne linéaire, de densité 2,0 par rapport à l'air. On en brûle 580 g par jour, en combustion complète. Le ventilateur de la cuisine apporte 10 m³ d'air par jour.
+**Données :** $g=10$ N/kg ; $M(C)=12$ g/mol ; $M(H)=1$ g/mol ; volume molaire $V_m=24$ L/mol ; l'air contient en volume 1/5 de dioxygène.
+**Consigne 1.** Dites si l'installation respecte les deux exigences de l'installateur. [4]
+**Consigne 2.** Identifiez le gaz de la bouteille, puis dites si le ventilateur apporte assez d'air. [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** On étudie le sac, dans le référentiel terrestre. Il est soumis à son poids, à la réaction normale du support et aux frottements.
+**De A à B.** La hauteur de chute est $h=AB\sin30°=5\times0,5=2,5$ m. Travail du poids : $W(\v P)=mgh=60\times10\times2,5=1\,500$ J. Travail des frottements : $W(\v f)=-f\times AB=-180\times5=-900$ J. La réaction normale est perpendiculaire au déplacement : son travail est nul.
+Théorème de l'énergie cinétique : $\f12mv_B^2-0=1\,500-900=600$ J. Donc $v_B=\sqrt{\f{2\times600}{60}}=\sqrt{20}\approx4,5$ m/s. Comme $4,5<5$, la première exigence est respectée.
+**Sur le quai.** Le sac s'arrête après une distance $d$ : $0-600=-240\times d$, donc $d=\f{600}{240}=2,5$ m. Comme $2,5<3$, le sac s'arrête 0,5 m avant C : la deuxième exigence est respectée.
+**Conclusion :** l'installation respecte les deux exigences.
+**Consigne 2. Identifier le gaz.** $M=29\,d=29\times2,0=58$ g/mol. La formule d'un alcane est $\U{C}_n\U{H}_{2n+2}$, donc $14n+2=58$ et $n=4$. Le gaz est $\U{C_4H_{10}}$ ; sa chaîne est linéaire : c'est le **butane**, $\U{CH_3{-}CH_2{-}CH_2{-}CH_3}$.
+**Calculer l'air nécessaire.** Équation-bilan : $\U{2\,C_4H_{10}+13\,O_2\to8\,CO_2+10\,H_2O}$.
+Quantité de butane : $n=\f{580}{58}=10$ mol. Quantité de dioxygène : $n(\U{O_2})=\f{13}2\times10=65$ mol. Volume de dioxygène : $65\times24=1\,560$ L. Volume d'air : $5\times1\,560=7\,800$ L, soit 7,8 m³.
+**Conclusion :** $7,8<10$ : le ventilateur apporte assez d'air pour une combustion complète.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données utiles relevées, consigne comprise, réponse juste : exigences respectées (consigne 1) ; butane et 7,8 m³ (consigne 2) && 1,5 pt ; 1 pt si la réponse n'est pas juste ; 0,5 pt si seules les données sont relevées
+|- Correction && Bons outils bien utilisés : théorème de l'énergie cinétique ; masse molaire, équation-bilan équilibrée, bilan molaire && 1 pt ; 0,5 pt si l'outil est bon mais mal appliqué
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats trouvés && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Problème entièrement traité (0,25) ; copie propre, unités écrites, phrases claires (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c && d
+|- 1. Une force constante de 50 N fait un angle de 60° avec un déplacement de 4 m. Son travail vaut && 200 J && 100 J && 0 J && 173 J
+|- 2. L'alcane qui a 6 atomes de carbone a pour formule && $\U{C_6H_{12}}$ && $\U{C_6H_6}$ && $\U{C_6H_{14}}$ && $\U{C_6H_{10}}$
+|- 3. Un solide de moment d'inertie 2 kg·m² tourne à 10 rad/s. Son énergie cinétique vaut && 20 J && 100 W && 200 J && 100 J
+|- 4. Le composé $\U{CH_3{-}CH{=}CH{-}CH_3}$ s'appelle && but-2-ène && but-1-ène && butane && but-2-yne
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. Le travail du poids d'un corps dépend du chemin suivi.
+2. Le travail du poids d'un corps qui descend est moteur.
+3. L'action du dichlore sur le méthane, à la lumière, est une réaction de substitution.
+4. Si la vitesse d'une moto double, son énergie cinétique double.
+**C. Recopiez et complétez avec les mots : cinétique, potentielle, mécanique, joule.** [1]
+Sans frottement, l'énergie …(1)… d'un solide qui tombe se conserve : son énergie …(2)… diminue pendant que son énergie …(3)… augmente. L'unité d'énergie est le …(4)….
+**D. Reliez chaque élément de gauche à un élément de droite.** Exemple : 5-e. [1]
+|= Gauche && Droite
+|- 1. Alcane && a. Double liaison carbone-carbone
+|- 2. Alcène && b. Triple liaison carbone-carbone
+|- 3. Alcyne && c. Watt
+|- 4. Puissance && d. Liaisons simples seulement
+---
+**A.** 1-b : $W=50\times4\times\cos60°=100$ J. 2-c : $\U{C}_n\U{H}_{2n+2}$ avec $n=6$. 3-d : $E_c=\f12J\omega^2=\f12\times2\times10^2=100$ J ; le watt n'est pas une unité d'énergie. 4-a : 4 carbones et une double liaison qui commence au carbone 2.
+**B.** 1. **Faux** : il ne dépend que des altitudes de départ et d'arrivée. 2. **Vrai** : il est positif. 3. **Vrai** : un atome de chlore remplace un atome d'hydrogène. 4. **Faux** : elle est multipliée par 4, car $E_c=\f12mv^2$.
+**C.** (1) mécanique ; (2) potentielle ; (3) cinétique ; (4) joule. (0,25 point par mot)
+**D.** 1-d ; 2-a ; 3-b ; 4-c. (0,25 point par réponse)
+## Exercice 3 : problème
+**Partie A : mécanique (3 points).** Un solide de masse 200 g est lancé du point A, vers le haut, avec la vitesse 4 m/s, le long de la ligne de plus grande pente d'un plan incliné de 30°. L'énergie potentielle de pesanteur est nulle au niveau de A. On prend $g=10$ N/kg. On néglige d'abord les frottements.
+1. Calculer l'énergie cinétique du solide en A. [0,5]
+2. En déduire son énergie mécanique en A. [0,5]
+3. Pourquoi l'énergie mécanique se conserve-t-elle pendant la montée ? [0,5]
+4. Calculer l'altitude maximale atteinte, puis la distance parcourue sur le plan. [1]
+5. En réalité, le solide ne s'élève que de 0,70 m. Calculer la valeur de la force de frottement, supposée constante. [0,5]
+**Partie B : chimie (3 points).** La densité d'un alcène A par rapport à l'air est 1,93. On donne $M(C)=12$ g/mol et $M(H)=1$ g/mol.
+6. Donner la formule générale des alcènes et montrer que leur masse molaire est $M=14n$. [0,5]
+7. Montrer que la formule brute de A est $\U{C_4H_8}$. [0,5]
+8. Écrire les formules semi-développées et les noms des trois alcènes qui ont cette formule brute (sans tenir compte des isomères Z et E). [1]
+9. L'addition du dihydrogène sur A, en présence de nickel, donne le 2-méthylpropane. Identifier A et écrire l'équation-bilan. [0,5]
+10. On a utilisé 5,6 g de A. Calculer la masse de 2-méthylpropane obtenue, si la réaction est totale. [0,5]
+---
+1. $E_c(A)=\f12mv^2=\f12\times0,2\times4^2=1,6$ J. On a converti 200 g en 0,2 kg.
+2. $E_m(A)=E_c(A)+E_p(A)=1,6+0=1,6$ J.
+3. Il n'y a pas de frottement et la réaction du plan, perpendiculaire au déplacement, ne travaille pas : seul le poids travaille, et c'est une force conservative.
+4. En haut, la vitesse est nulle : $mgh=1,6$, donc $h=\f{1,6}{0,2\times10}=0,8$ m (0,75 point). Distance : $d=\f h{\sin30°}=\f{0,8}{0,5}=1,6$ m (0,25 point).
+5. À 0,70 m : $E_m=0,2\times10\times0,70=1,4$ J. La variation $1,4-1,6=-0,2$ J est le travail des frottements. Distance parcourue : $\f{0,70}{0,5}=1,4$ m. Donc $f=\f{0,2}{1,4}\approx0,14$ N.
+6. $\U{C}_n\U{H}_{2n}$ avec $n\geq2$ : $M=12n+2n=14n$.
+7. $M=29\times1,93\approx56$ g/mol, donc $n=\f{56}{14}=4$ : $\U{C_4H_8}$.
+8. But-1-ène : $\U{CH_2{=}CH{-}CH_2{-}CH_3}$. But-2-ène : $\U{CH_3{-}CH{=}CH{-}CH_3}$. 2-méthylpropène : $\U{CH_2{=}C(CH_3){-}CH_3}$.
+9. L'addition ne change pas la chaîne carbonée. Le produit est ramifié, donc A est ramifié : c'est le 2-méthylpropène. $\U{CH_2{=}C(CH_3){-}CH_3+H_2\to CH_3{-}CH(CH_3){-}CH_3}$.
+10. $n(A)=\f{5,6}{56}=0,1$ mol. Une mole de A donne une mole de produit : $m=0,1\times58=5,8$ g.

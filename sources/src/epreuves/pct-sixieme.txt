@@ -1,0 +1,61 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 1 heure 30 | Les états de la matière et les changements d'état de l'eau.
+## Exercice 1 : situation-problème
+Akouvi aide sa mère à préparer une fête à Atakpamé. Sur la table, il y a du jus de bissap, du sucre en poudre, une bassine en fer, des ignames, de l'eau, du sel fin et une bouteille de gaz butane. Sa mère lui demande de regrouper les produits qui ont les mêmes propriétés.
+Akouvi pose aussi un glaçon dans une assiette et oublie dehors, au soleil, une autre assiette avec un peu d'eau. À midi, il n'y a plus de glaçon : il y a de l'eau dans la première assiette. Le soir, la deuxième assiette est sèche. Akouvi pense que quelqu'un a jeté l'eau.
+**Consigne 1.** Classez les sept produits en quatre groupes. Donnez, pour chaque groupe, une propriété qui justifie votre choix. [4]
+**Consigne 2.** Expliquez à Akouvi ce qui s'est passé dans chaque assiette, avec le nom du changement d'état. Dites si Akouvi a raison. [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1 pt && 1,25 pt && 1,25 pt && 0,5 pt
+|- Consigne 2 && 1 pt && 1,25 pt && 1,25 pt && 0,5 pt
+---
+**Consigne 1.**
+|= Solides compacts && Solides divisés && Liquides && Gaz
+|- bassine en fer, ignames && sucre en poudre, sel fin && jus de bissap, eau && gaz butane
+|- ils ont une forme propre && ils n'ont pas de forme propre, mais leurs grains sont saisissables && ils coulent et prennent la forme du récipient && il n'a ni forme propre ni volume propre
+**Consigne 2.** Dans la première assiette, l'eau est passée de l'état solide à l'état liquide : c'est la **fusion**. Dans la deuxième, l'eau est passée de l'état liquide à l'état gazeux, sans bulles, grâce à la chaleur du soleil : c'est l'**évaporation**, une forme de vaporisation.
+**Conclusion :** Akouvi n'a pas raison. Personne n'a jeté l'eau : elle est partie dans l'air sous forme de vapeur d'eau.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Les données sont relevées (sept produits ; deux assiettes) et la consigne est comprise && 1 pt ; 0,5 pt si une partie manque
+|- Correction && Le classement est juste ; les changements d'état sont bien nommés && 1,25 pt ; 0,75 pt pour une ou deux erreurs
+|- Cohérence && Chaque groupe est justifié ; l'explication mène à la conclusion && 1,25 pt ; 0,75 pt si une justification manque
+|- Perfectionnement && Tout est traité (0,25) ; la copie est propre et les phrases sont correctes (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. Le riz est un && liquide && solide compact && solide divisé
+|- 2. La surface libre de l'eau au repos est && penchée && plane et horizontale && verticale
+|- 3. L'eau se solidifie à && 0 °C && 50 °C && 100 °C
+|- 4. La formation de la buée est une && fusion && solidification && liquéfaction
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. Les gaz sont compressibles.
+2. La masse de l'eau augmente quand elle devient de la glace.
+3. L'ébullition se fait avec formation de bulles.
+4. Un liquide a une forme propre.
+**C. Recopiez et complétez avec les mots : nuages, soleil, pluie, vapeur.** [1]
+Le …(1)… chauffe l'eau de la mer. Elle devient de la …(2)… d'eau, qui monte et se refroidit pour former les …(3)…. Puis l'eau retombe sous forme de …(4)….
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+du récipient / prennent / qui les contient / Les liquides / la forme
+---
+**A.** 1-c ; 2-b ; 3-a ; 4-c.
+**B.** 1. **Vrai**. 2. **Faux** : la masse ne varie pas, c'est le volume qui augmente. 3. **Vrai**. 4. **Faux** : il prend la forme du récipient.
+**C.** (1) soleil ; (2) vapeur ; (3) nuages ; (4) pluie. (0,25 point par mot)
+**D.** Les liquides prennent la forme du récipient qui les contient.
+## Exercice 3 : problème
+Koku enferme de l'air dans une seringue et bouche le bout avec un doigt.
+1. L'air est-il un solide, un liquide ou un gaz ? [0,5]
+2. Koku pousse le piston, qui avance. Quelle propriété de l'air observe-t-on ? [1]
+3. Koku lâche le piston, qui revient. Quelle propriété de l'air observe-t-on ? [1]
+Koku place ensuite 150 g d'eau au congélateur, dans une boîte en plastique, puis en retire un bloc de glace.
+4. Nommer ce changement d'état. [0,5]
+5. Quelle est la masse du bloc de glace ? Justifier. [1]
+6. Pourquoi ne faut-il pas remplir entièrement la boîte ? [1]
+7. Koku chauffe de l'eau dans une marmite. À quelle température va-t-elle bouillir, et comment le reconnaître ? [1]
+---
+1. L'air est un gaz.
+2. L'air occupe moins de place : il est compressible.
+3. L'air reprend sa place de départ : il est élastique.
+4. L'eau passe de l'état liquide à l'état solide : c'est la solidification.
+5. 150 g : la masse ne varie pas pendant la solidification.
+6. Le volume de l'eau augmente quand elle se solidifie : la glace pourrait ouvrir ou casser la boîte.
+7. L'eau bout à 100 °C (0,5 point). On le reconnaît aux grosses bulles qui se forment dans l'eau (0,5 point).

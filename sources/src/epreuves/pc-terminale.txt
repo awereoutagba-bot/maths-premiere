@@ -1,0 +1,63 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 4 heures | Mouvement d’un projectile, dosage, circuit RLC, radioactivité, estérification.
+## Exercice 1 : situation-problème
+Lors d'un entraînement au stade de Kégué, un joueur frappe un ballon posé au sol avec une vitesse initiale de 20 m/s faisant 45° avec l'horizontale. À 35 m devant lui se trouve un mur de mannequins de 2 m. L'entraîneur veut que le ballon passe au-dessus du mur, retombe entre 39 m et 42 m et ne monte pas à plus de 8 m. On néglige les frottements de l'air.
+Au laboratoire, un élève dose 20 mL d'une solution d'acide chlorhydrique étiquetée 0,10 mol/L par de la soude à 0,10 mol/L. L'équivalence est obtenue pour 15 mL de soude.
+**Données :** $g=10$ m/s² ; $M(\mathrm{HCl})=36{,}5$ g/mol.
+**Consigne 1.** Le tir satisfait-il les trois exigences de l'entraîneur ? [4]
+**Consigne 2.** L'étiquette est-elle exacte ? Donnez le pH de la solution, puis la masse de chlorure d'hydrogène à dissoudre dans 1 L pour atteindre 0,10 mol/L (volume inchangé). [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** Trajectoire : $y=x-\dfrac{x^2}{40}$. En $x=35$ m, $y\approx 4{,}4$ m $>2$ m : le mur est franchi. Portée : $x=40$ m, dans la zone demandée. Hauteur maximale, en $x=20$ m : $y=10$ m $>8$ m.
+**La troisième exigence n'est pas satisfaite.**
+**Consigne 2.** $C_A=\dfrac{0{,}10\times 15}{20}=0{,}075$ mol/L : l'étiquette **n'est pas exacte**. $\mathrm{pH}=-\log 0{,}075\approx 1{,}1$.
+Il manque $0{,}10-0{,}075=0{,}025$ mol par litre, soit $0{,}025\times 36{,}5\approx 0{,}91$ g.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : portée 40 m, mur franchi, hauteur 10 m trop grande. Consigne 2 : C = 0,075 mol/L, pH = 1,1, ajouter 0,91 g par litre && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. Dans un mouvement circulaire uniforme, l'accélération vaut && 0 && $v^2/r$, vers le centre && $v^2/r$, tangente au cercle
+|- 2. La pulsation de résonance d'un circuit RLC série est && $1/\sqrt{LC}$ && $\sqrt{LC}$ && $R/L$
+|- 3. Une particule α est && un électron && un noyau d'hélium 4 && un photon
+|- 4. À 25 °C, le pH de la soude à $10^{-2}$ mol/L est && 2 && 10 && 12
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. Un alcool primaire oxydé par un oxydant en excès donne un acide carboxylique.
+2. La fission et la fusion nucléaires libèrent de l'énergie.
+3. La masse se conserve exactement dans une réaction nucléaire.
+4. La période propre d'un pendule élastique est $T=2\pi\sqrt{m/k}$.
+**C. Recopiez et complétez avec les mots : ester, eau, lente, limitée.** [1]
+La réaction entre un acide carboxylique et un alcool donne un …(1)… et de l'…(2)…. Cette réaction est …(3)… et …(4)….
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+est égale / La somme des forces extérieures / de la masse par l'accélération / au produit
+---
+**A.** 1-b ; 2-a ; 3-b ; 4-c.
+**B.** 1. **Vrai**. 2. **Vrai**. 3. **Faux** : la perte de masse est libérée sous forme d'énergie. 4. **Vrai**.
+**C.** (1) ester ; (2) eau ; (3) lente ; (4) limitée. (0,25 point par mot)
+**D.** La somme des forces extérieures est égale au produit de la masse par l'accélération.
+## Exercice 3 : problème
+**Partie A : électricité.** Un circuit RLC série ($R=100$ Ω, $L=0{,}5$ H, $C=2$ µF) est alimenté sous une tension efficace de 10 V.
+1. Calculer la pulsation propre et la fréquence propre. [1]
+2. Calculer l'intensité efficace à la résonance. [0,5]
+3. Calculer le facteur de qualité, puis la tension aux bornes du condensateur à la résonance. [1]
+**Partie B : radioactivité.** Le polonium $^{210}_{84}\mathrm{Po}$ est radioactif α, de période 138 jours.
+4. Écrire l'équation de la désintégration (on obtient du plomb, Pb). [0,5]
+5. On part de 8 g de polonium. Quelle masse reste après 414 jours ? [1]
+6. Calculer la constante radioactive en jour⁻¹. [0,5]
+**Partie C : chimie organique.** On mélange 1 mol d'acide éthanoïque et 1 mol d'éthanol.
+7. Écrire l'équation et nommer l'ester. [0,5]
+8. Le rendement est 67 %. Calculer la masse d'ester obtenue (M = 88 g/mol). [1]
+---
+1. $\omega_0=\dfrac1{\sqrt{LC}}=1000$ rad/s ; $f_0\approx 159$ Hz.
+2. $I=\dfrac{10}{100}=0{,}1$ A.
+3. $Q=\dfrac{L\omega_0}{R}=5$ ; $U_C=Q\,U=50$ V.
+4. $^{210}_{84}\mathrm{Po}\to{}^{206}_{82}\mathrm{Pb}+{}^{4}_{2}\mathrm{He}$.
+5. Trois périodes : $8\div 2^3=1$ g.
+6. $\lambda=\dfrac{\ln2}{138}\approx 5{,}0\cdot10^{-3}$ jour⁻¹.
+7. $\mathrm{CH_3COOH+C_2H_5OH\rightleftharpoons CH_3COOC_2H_5+H_2O}$ : éthanoate d'éthyle.
+8. $0{,}67\times 88\approx 59$ g.

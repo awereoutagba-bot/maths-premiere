@@ -4,16 +4,21 @@ global.window={};require('./web/programme.js');const PROG=window.PROG;
 for(const d of['fonts','katex/fonts','img'])fs.mkdirSync(out+'/'+d,{recursive:true});
 const js=o=>JSON.stringify(o,null,0).replace(/<\/script/g,'<\\/script'),deux=n=>String(n).padStart(2,'0');
 let tot=0;const pret={};
-for(const c in PROG){pret[c]=[];const figs=require(`./figs-${c}.js`);
+for(const c in PROG){pret[c]=[];if(PROG[c].pret&&!PROG[c].pret.length)continue;const figs=require(`./figs-${c}.js`);
 for(const d of['cours','questions'])fs.mkdirSync(`${out}/${d}/${c}`,{recursive:true});
-PROG[c].ch.forEach((_,i)=>{const n=i+1,f=`src/${c}/${deux(n)}.md`;if(!fs.existsSync(f)){console.log('manque',f);return}
+const paquets={};
+PROG[c].ch.forEach((_,i)=>{const n=i+1;if(PROG[c].pret&&!PROG[c].pret.includes(n))return;const f=`src/${c}/${deux(n)}.md`;if(!fs.existsSync(f)){console.log('manque',f);return}
 const e0=L.errors.length,[a,q]=fs.readFileSync(f,'utf8').split(/^@quiz\s*$/m),b=L.blocks(a,figs),z=L.quiz((q||'').split(/^@video\s*$/m)[0]);
 if(z.length<10)L.errors.push('questions '+z.length);
-if(!/class="exo (sit|rech|togo)"/.test(b.html))L.errors.push('pas de problème à rédiger');if(!b.html.includes('bx role'))L.errors.push('sans importance');if(!b.html.includes('exo togo'))L.errors.push('sans cas togo');
+if(!/class="exo (sit|rech|togo|eval)"/.test(b.html))L.errors.push('pas de problème à rédiger');if(!b.html.includes('bx role'))L.errors.push('sans importance');if(!b.html.includes('exo togo'))L.errors.push('sans cas togo');
 for(let j=e0;j<L.errors.length;j++)L.errors[j]=c+' '+n+' : '+L.errors[j];
 tot+=z.length;pret[c].push(n);
 fs.writeFileSync(`${out}/cours/${c}/chapitre-${deux(n)}.js`,`window.COURS['${c}-${n}'] = ${js({html:b.html})};\n`);
-fs.writeFileSync(`${out}/questions/${c}/chapitre-${deux(n)}.js`,`window.QUESTIONS['${c}-${n}'] = [\n${z.map(js).join(',\n')}\n];\n`)})}
+(paquets[Math.ceil(n/5)]??=[]).push(`window.QUESTIONS['${c}-${n}'] = [\n${z.map(js).join(',\n')}\n];\n`)});
+// questions regroupées par 5 leçons (l'aperçu est limité à 512 fichiers)
+for(const k in paquets)fs.writeFileSync(`${out}/questions/${c}/paquet-${k}.js`,paquets[k].join(''))}
+// textes des vidéos : un fichier par classe, fait avec les NN.js écrits par video.js (NN.js n'est pas publié)
+if(fs.existsSync(out+'/videos'))for(const c of fs.readdirSync(out+'/videos')){const d=`${out}/videos/${c}`;if(!fs.statSync(d).isDirectory())continue;const T=fs.readdirSync(d).filter(f=>/^\d+\.js$/.test(f)).sort();if(T.length)fs.writeFileSync(d+'/textes.js',T.map(f=>fs.readFileSync(`${d}/${f}`,'utf8')).join(''))}
 for(const f of['index.html','style.css','app.js','programme.js','a-propos.js','README.md','.nojekyll'])if(fs.existsSync('web/'+f))fs.copyFileSync('web/'+f,out+'/'+f);
 const nm='node_modules/';for(const w of[700,800])fs.copyFileSync(`${nm}@fontsource/montserrat/files/montserrat-latin-${w}-normal.woff2`,`${out}/fonts/montserrat-latin-${w}-normal.woff2`);
 for(const w of[400,700])fs.copyFileSync(`${nm}@fontsource/source-sans-3/files/source-sans-3-latin-${w}-normal.woff2`,`${out}/fonts/source-sans-3-latin-${w}-normal.woff2`);

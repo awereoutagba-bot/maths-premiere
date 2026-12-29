@@ -1,6 +1,6 @@
 {
 // ---------- Classes, élève et mémoire (dans ce navigateur seulement) ----------
-const PROG = window.PROG, VIDEOS = window.VIDEOS || {}, EPREUVES = window.EPREUVES || {};
+const PROG = window.PROG, NIVEAUX = window.NIVEAUX, MATIERES = window.MATIERES, VIDEOS = window.VIDEOS || {}, EPREUVES = window.EPREUVES || {};
 const SEUIL = 14; // note sur 20 pour valider
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 const lireMem = (c, d) => { try { return { ...d, ...JSON.parse(localStorage.getItem(c) || '{}') }; } catch { return d; } };
@@ -14,17 +14,28 @@ let C = '', P = null, CH = [], EX = [], S = null; // classe ouverte, ses chapitr
 const VIDE = () => ({ ex: {}, der: 0, cours: null, ouvert: {}, hist: [], vus: {} });
 const cle = (c = C) => 'excellencia-maths-' + c + (eleve()?.id ? '-' + eleve().id : '');
 const garder = () => ecrire(cle(), S);
-function etapes(c) {
-  const p = PROG[c], L = [], total = p.ch.length; let deb = 1, b = 0;
+// En physique-chimie, on dit « leçon », et la physique et la chimie ont chacune leur numérotation
+const court = (n, p = P) => !p.phys ? String(n) : n <= p.phys ? 'P' + n : p.tech && n > p.tech ? 'T' + (n - p.tech) : 'C' + (n - p.phys);
+const nomLecon = (n, p = P) => !p.phys ? `chapitre ${n}` : n <= p.phys ? `leçon ${n} de physique` : p.tech && n > p.tech ? `leçon ${n - p.tech} de technologie` : `leçon ${n - p.phys} de chimie`;
+const Suite = n => { const t = nomLecon(n); return t[0].toUpperCase() + t.slice(1); };
+const du = n => (P.phys ? 'de la ' : 'du ') + nomLecon(n);
+const enLigne = (n, p = P) => n >= 1 && n <= p.ch.length && (!p.pret || p.pret.includes(n));
+const mot = (p = P) => p.phys ? 'leçon' : 'chapitre';
+// Toutes les étapes d'une classe ; celles des leçons en préparation portent « attente »
+function parcours(c) {
+  const p = PROG[c], L = [], total = p.ch.length, noms = Array.isArray(p.bilans) ? null : p.bilans; let deb = 1, b = 0;
+  const met = e => { if (!e.ch.every(n => enLigne(n, p))) e.attente = 1; L.push(e); };
   p.ch.forEach((x, i) => {
     const n = i + 1;
-    L.push({ id: 'examen-' + n, nom: x[0], court: String(n), ch: [n], nb: 10 });
-    if (p.bilans.includes(n)) { b++; L.push({ id: 'bilan-' + b, nom: `Bilan des chapitres ${deb} à ${n}`, court: 'B' + b, ch: range(deb, n), nb: 20, grand: 1 }); deb = n + 1; }
-    if (n === total) L.push({ id: 'examen-final', nom: 'Examen final, tout le programme', court: 'F', ch: range(1, total), nb: 30, grand: 1 });
+    met({ id: 'examen-' + n, nom: x[0], court: court(n, p), ch: [n], nb: 10 });
+    if (noms ? noms[n] : p.bilans.includes(n)) { b++; met({ id: 'bilan-' + b, nom: noms ? noms[n] : `Bilan des chapitres ${deb} à ${n}`, court: 'B' + b, ch: range(deb, n), nb: 20, grand: 1 }); deb = n + 1; }
+    if (n === total) met({ id: 'examen-final', nom: 'Examen final, tout le programme', court: 'F', ch: range(1, total), nb: 30, grand: 1 });
   });
   return L;
 }
+const etapes = c => parcours(c).filter(e => !e.attente);
 function ouvrir(c) { C = c; P = PROG[c]; CH = P.ch; EX = etapes(c); S = lireMem(cle(), VIDE()); if (eleve() && eleve().classe !== c) { eleve().classe = c; garderE(); } }
+const fichier = () => MATIERES[P.mat].niveau === 'college' ? C : P.phys ? 'physique-chimie-' + C.slice(3) : 'maths-' + C;
 const lien = h => `#${C}/${h}`;
 const valide = e => (S.ex[e.id]?.note ?? -1) >= SEUIL;
 const rang = e => EX.indexOf(e);
@@ -47,7 +58,7 @@ const charger = f => charges[f] ??= new Promise((ok, non) => {
 });
 const deux = n => String(n).padStart(2, '0');
 const cours = (n, c = C) => charger(`cours/${c}/chapitre-${deux(n)}.js`).then(() => window.COURS[c + '-' + n]);
-const questions = (n, c = C) => charger(`questions/${c}/chapitre-${deux(n)}.js`).then(() => window.QUESTIONS[c + '-' + n]);
+const questions = (n, c = C) => charger(`questions/${c}/paquet-${Math.ceil(n / 5)}.js`).then(() => window.QUESTIONS[c + '-' + n]);
 const Q = x => window.QUESTIONS[C + '-' + x.n][x.i];
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -97,18 +108,23 @@ addEventListener('click', ev => {
 });
 const bouton = (fichier, nom, texte, cl = 'btn line') => `<a class="${cl}" href="${fichier}" data-fichier="${fichier}" data-nom="${nom}" download="${nom}">${texte}</a>`;
 
-// ---------- Accueil : le nom, puis la classe ----------
+// ---------- Entrée : le nom, le niveau, la matière, puis la classe ----------
 const resume = c => {
-  const s = lireMem(cle(c), VIDE()), e = etapes(c), k = e.filter(x => (s.ex[x.id]?.note ?? -1) >= SEUIL).length;
-  return k ? `${k} examen${k > 1 ? 's' : ''} validé${k > 1 ? 's' : ''} sur ${e.length}` : `${PROG[c].ch.length} chapitres`;
+  const s = lireMem(cle(c), VIDE()), e = etapes(c), p = PROG[c], k = e.filter(x => (s.ex[x.id]?.note ?? -1) >= SEUIL).length;
+  if (p.pret && !p.pret.length) return `${p.ch.length} leçons, en préparation`;
+  if (k) return `${k} examen${k > 1 ? 's' : ''} validé${k > 1 ? 's' : ''} sur ${e.length}`;
+  return p.pret && p.pret.length < p.ch.length ? `${p.pret.length} leçon${p.pret.length > 1 ? 's' : ''} en ligne sur ${p.ch.length}` : `${p.ch.length} ${mot(p)}s`;
 };
+const nomMat = c => MATIERES[PROG[c].mat].nom;
+const fil = (...L) => `<nav class="fil" aria-label="Où vous êtes"><ol class="in">${[['#accueil', 'Accueil'], ...L].map(([u, t]) => `<li>${u ? `<a href="${u}">${t}</a>` : `<span aria-current="page">${t}</span>`}</li>`).join('')}</ol></nav>`;
+const filClasse = (...L) => { const m = MATIERES[P.mat]; return fil(['#' + m.niveau, NIVEAUX[m.niveau].nom], ['#' + P.mat, m.nom], [L.length ? '#' + C : '', P.nom], ...L); };
 // Le compte : un nom et un identifiant, gardés sur cet appareil. Il n'y a pas de mot de passe.
 const WA = '22890506547'; // WhatsApp du professeur
 const net = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 const codeDe = nom => { let k; do { k = (net(nom).replace(/[^A-Z]/g, '') + 'XXX').slice(0, 3) + '-' + (1000 + Math.floor(Math.random() * 9000)); } while (E.liste.some(x => x.code === k)); return k; };
 E.liste.forEach(x => { x.code ??= codeDe(x.nom); }); if (E.liste.length) garderE();
 const whatsapp = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-const inscription = x => whatsapp(`Bonjour, je m'inscris sur le site de maths Excellencia Education.\nNom : ${x.nom}\nIdentifiant : ${x.code}\nClasse : ${PROG[x.classe]?.nom || ''}${x.ecole ? '\nÉtablissement : ' + x.ecole : ''}`);
+const inscription = x => whatsapp(`Bonjour, je m'inscris sur le site Excellencia Education.\nNom : ${x.nom}\nIdentifiant : ${x.code}\nClasse : ${PROG[x.classe]?.nom || ''}${x.ecole ? '\nÉtablissement : ' + x.ecole : ''}`);
 let suite = ''; // page demandée avant la connexion
 
 // La sauvegarde : un texte à copier, pour retrouver ses notes sur un autre appareil
@@ -138,16 +154,16 @@ function restaurer(t) {
 }
 
 function accueil(vue1) {
-  C = ''; titre('Maths au lycée, Togo');
+  C = ''; titre('Excellencia Education, collège et lycée');
   const moi = eleve(), mode = moi ? 'classe' : vue1 || (E.liste.length ? 'connexion' : 'creer');
   const formes = {
     classe: () => `<h2>Bonjour ${echap(moi.nom)}</h2><p class="idt">Identifiant <b>${echap(moi.code)}</b></p><p class="mot" role="status"></p>
-      <fieldset><legend>Dans quelle classe travaillez-vous ?</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}" class="${moi.classe === c ? 'ici' : ''}"><b>${PROG[c].nom}</b><small>${resume(c)}</small></button>`).join('')}</fieldset>
+      <fieldset><legend>Où voulez-vous aller ?</legend>${PROG[moi.classe] ? `<button name="c" value="${moi.classe}" class="ici"><b>Continuer</b><small>${nomMat(moi.classe)}, ${PROG[moi.classe].nom}</small></button>` : ''}${Object.keys(NIVEAUX).map(k => `<button name="c" value="${k}"><b>${NIVEAUX[k].nom}</b><small>${NIVEAUX[k].sous}</small></button>`).join('')}</fieldset>
       <div class="autres"><a class="txt" href="#compte">Mon compte</a><button type="button" class="txt" id="sortir">Se déconnecter</button></div>`,
     creer: () => `<h2>Créer mon compte</h2><label for="nom">Votre nom et votre prénom</label><input id="nom" type="text" maxlength="40" autocomplete="name">
       <label for="ecole">Votre établissement (si vous voulez)</label><input id="ecole" type="text" maxlength="60" autocomplete="organization">
       <p class="mot" role="status"></p>
-      <fieldset><legend>Votre classe</legend>${Object.keys(PROG).map(c => `<button name="c" value="${c}"><b>${PROG[c].nom}</b><small>${PROG[c].ch.length} chapitres</small></button>`).join('')}</fieldset>
+      ${Object.values(NIVEAUX).map(v => `<fieldset class="serre"><legend>${v.nom} : votre classe</legend>${MATIERES[v.matieres[0]].classes.map(c => `<button name="c" value="${c}"><b>${PROG[c].nom}</b></button>`).join('')}</fieldset>`).join('')}
       <div class="autres"><button type="button" class="txt" data-m="connexion">J’ai déjà un identifiant</button></div>`,
     connexion: () => `<h2>Se connecter</h2><label for="nom">Votre nom</label><input id="nom" type="text" maxlength="40" autocomplete="name">
       <label for="code">Votre identifiant</label><input id="code" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Exemple : AFI-4821">
@@ -159,8 +175,8 @@ function accueil(vue1) {
       <div class="autres"><button type="button" class="txt" data-m="connexion">Se connecter</button><button type="button" class="txt" data-m="creer">Créer un compte</button></div>`,
   };
   M.innerHTML = `<section class="hero porte"><div class="in"><div class="say">
-    <h1>Les maths du lycée, de la Seconde à la Terminale</h1>
-    <p>Un cours expliqué, une vidéo animée, des exercices corrigés et un examen pour chaque chapitre, avec des épreuves type Bac et leurs corrigés.</p>
+    <h1>Maths, physique et chimie, expliquées pas à pas</h1>
+    <p>De la 6ème à la Terminale : un cours expliqué, des exercices corrigés et un examen à chaque étape, avec des vidéos et des épreuves corrigées.</p>
     <img class="grand" src="img/drapeau-togo.svg" alt="" width="220" height="136"></div>
     <form id="porte" autocomplete="off">${formes[mode]()}</form></div></section>
     <section class="band"><div class="in avant"><div class="mot1"><img src="img/auteur.jpg" alt="TAGBA Awèréou" width="560" height="700"><div><h2>Avant-propos</h2>
@@ -196,7 +212,7 @@ function accueil(vue1) {
   if (moi) $('#sortir').onclick = sortir;
 }
 const sortir = () => { E.actif = -1; garderE(); suite = ''; if (location.hash === '#accueil') route(); else location.hash = '#accueil'; };
-const entrer = () => { const h = suite || '#' + eleve().classe; suite = ''; location.hash = h; };
+const entrer = () => { const c = eleve()?.classe, h = suite || '#' + (PROG[c] ? MATIERES[PROG[c].mat].niveau : 'lycee'); suite = ''; location.hash = h; };
 function bienvenue() {
   const x = eleve();
   menu('accueil');
@@ -209,11 +225,11 @@ function bienvenue() {
 
 // ---------- Mon compte ----------
 function compte() {
-  const x = eleve(); titre('Mon compte | Maths');
+  const x = eleve(); titre('Mon compte | Excellencia Education');
   const L = Object.keys(PROG).map(c => { const s = lireMem(cle(c), VIDE()), e = etapes(c), f = e.filter(k => s.ex[k.id]); return { c, tot: e.length, f: f.length, ok: f.filter(k => s.ex[k.id].note >= SEUIL).length, moy: f.length ? f.reduce((a, k) => a + s.ex[k.id].note, 0) / f.length : 0, vus: Object.keys(s.vus || {}).length }; }).filter(r => r.f || r.vus || r.c === x.classe);
-  const bilan = whatsapp(`Bonjour, voici mes résultats sur le site de maths Excellencia Education.\nNom : ${x.nom}\nIdentifiant : ${x.code}\n` + L.map(r => `${PROG[r.c].nom} : ${r.ok} examens validés sur ${r.tot}${r.f ? `, moyenne ${fr(r.moy)}/20` : ''}, ${r.vus} vidéos vues`).join('\n'));
+  const bilan = whatsapp(`Bonjour, voici mes résultats sur le site Excellencia Education.\nNom : ${x.nom}\nIdentifiant : ${x.code}\n` + L.map(r => `${nomMat(r.c)}, ${PROG[r.c].nom} : ${r.ok} examens validés sur ${r.tot}${r.f ? `, moyenne ${fr(r.moy)}/20` : ''}, ${r.vus} vidéos vues`).join('\n'));
   M.innerHTML = `<div class="band head"><div class="in"><div><p>Mon compte</p><h1>${echap(x.nom)}</h1><p style="margin-top:10px">Identifiant : <b>${echap(x.code)}</b>${x.ecole ? `. ${echap(x.ecole)}` : ''}</p></div><button class="btn line" id="sortir">Se déconnecter</button></div></div>
-    <div class="page"><h2>Mes résultats</h2><table class="bil2"><thead><tr><th>Classe</th><th>Examens validés</th><th>Moyenne</th><th>Vidéos vues</th></tr></thead><tbody>${L.map(r => `<tr><td><a href="#${r.c}/examens">${PROG[r.c].nom}</a></td><td>${r.ok} sur ${r.tot}</td><td>${r.f ? fr(r.moy) + '/20' : 'Pas encore'}</td><td>${r.vus}</td></tr>`).join('')}</tbody></table>
+    <div class="page"><h2>Mes résultats</h2><table class="bil2"><thead><tr><th>Matière et classe</th><th>Examens validés</th><th>Moyenne</th><th>Vidéos vues</th></tr></thead><tbody>${L.map(r => `<tr><td><a href="#${r.c}/examens">${nomMat(r.c)}, ${PROG[r.c].nom}</a></td><td>${r.ok} sur ${r.tot}</td><td>${r.f ? fr(r.moy) + '/20' : 'Pas encore'}</td><td>${r.vus}</td></tr>`).join('')}</tbody></table>
     <h2>Prévenir le professeur</h2><p>WhatsApp s’ouvre avec le message prêt. Rien n’est envoyé sans vous.</p><div class="row"><a class="btn" href="${bilan}" target="_blank" rel="noopener">Envoyer mes résultats</a><a class="btn line" href="${inscription(x)}" target="_blank" rel="noopener">Envoyer mon inscription</a></div>
     <h2>Changer d’appareil</h2><p>Votre compte et vos notes sont gardés sur cet appareil. Pour les retrouver sur un autre téléphone, copiez votre code de sauvegarde, envoyez-le-vous, puis collez-le dans « Je viens d’un autre appareil ».</p><div class="row"><button class="btn" id="copier">Copier mon code de sauvegarde</button></div><div id="zone"></div></div>`;
   $('#sortir').onclick = sortir;
@@ -223,50 +239,69 @@ function compte() {
   };
 }
 
+// Le niveau ouvre sur ses matières, la matière sur ses classes
+const DESSIN = {
+  maths: '<svg viewBox="0 0 320 150" aria-hidden="true"><path class="q" d="M0 25H320M0 50H320M0 75H320M0 100H320M0 125H320M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150"/><path class="a" d="M0 125H320M80 150V0"/><path class="l" d="M85 6Q165 248 245 6"/><circle cx="165" cy="127" r="6"/></svg>',
+  'maths-college': '<svg viewBox="0 0 320 150" aria-hidden="true"><path class="q" d="M0 25H320M0 50H320M0 75H320M0 100H320M0 125H320M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150"/><path class="l" d="M80 125L240 125L200 25z"/><path class="d" d="M200 25V125M188 125V113H200"/><circle cx="80" cy="125" r="6"/><circle cx="240" cy="125" r="6"/><circle cx="200" cy="25" r="6"/></svg>', get pct() { return this['physique-chimie']; },
+  'physique-chimie': '<svg viewBox="0 0 320 150" aria-hidden="true"><path class="q" d="M0 25H320M0 50H320M0 75H320M0 100H320M0 125H320M40 0V150M80 0V150M120 0V150M160 0V150M200 0V150M240 0V150M280 0V150"/><path class="d" d="M20 130Q150 -60 300 118"/><path class="l" d="M103 48L160 14M160 14l-14 2M160 14l-7 12M226 53L268 96M268 96l-4-13M268 96l-13-4"/><circle cx="20" cy="130" r="6"/><circle cx="59" cy="84" r="6"/><circle cx="103" cy="48" r="6"/><circle cx="164" cy="33" r="6"/><circle cx="226" cy="53" r="6"/><circle cx="300" cy="118" r="6"/></svg>',
+};
+function niveau(k) {
+  const v = NIVEAUX[k]; titre(`${v.nom} | Excellencia Education`);
+  M.innerHTML = `${fil(['', v.nom])}<div class="band head choix"><div class="in"><div><h1>${v.nom}\u00a0: choisissez votre matière</h1></div></div></div>
+    <div class="band"><ul class="mats in">${v.matieres.map(m => `<li><a href="#${m}">${DESSIN[m] || ''}<b>${MATIERES[m].nom}</b><span>${MATIERES[m].classes.map(c => PROG[c].nom).join(', ')}</span></a></li>`).join('')}</ul></div>`;
+}
+function matiere(k) {
+  const m = MATIERES[k]; titre(`${m.nom} | ${NIVEAUX[m.niveau].nom}`);
+  M.innerHTML = `${fil(['#' + m.niveau, NIVEAUX[m.niveau].nom], ['', m.nom])}<div class="band head choix"><div class="in"><div><h1>${m.nom}\u00a0: choisissez votre classe</h1></div></div></div>
+    <div class="band"><ul class="clas in">${m.classes.map(c => `<li><a href="#${c}"><b>${PROG[c].nom}</b><span>${resume(c)}</span></a></li>`).join('')}</ul></div>`;
+}
+
 // ---------- Accueil d'une classe ----------
 const etat = e => { const r = S.ex[e.id]; if (!r) return ''; return valide(e) ? `<span class="ok">Validé, ${fr(r.note)}/20</span>` : `<span class="ko">${fr(r.note)}/20, à refaire</span>`; };
 const aVideo = n => VIDEOS[C + '-' + n];
 const ligne = e => e.grand
   ? `<li class="bil"><span class="num" aria-hidden="true">${e.court}</span><div><b>${e.nom}</b><small>${e.nb} questions ${etat(e)}</small></div><div class="go"><a href="${lien(e.id)}">Examen</a></div></li>`
-  : `<li><span class="num">${e.court}</span><div><b><a href="${lien('chapitre-' + e.court)}">${e.nom}</a></b><small>${CH[e.court - 1][1]} ${etat(e)}</small></div><div class="go"><a href="${lien('chapitre-' + e.court)}">Cours</a>${aVideo(e.court) ? `<a href="${lien('video-' + e.court)}">Vidéo</a>` : ''}<a href="${lien(e.id)}">Examen</a></div></li>`;
+  : `<li><span class="num">${e.court}</span><div><b><a href="${lien('chapitre-' + e.ch[0])}">${e.nom}</a></b><small>${CH[e.ch[0] - 1][1]} ${etat(e)}</small></div><div class="go"><a href="${lien('chapitre-' + e.ch[0])}">Cours</a>${aVideo(e.ch[0]) ? `<a href="${lien('video-' + e.ch[0])}">Vidéo</a>` : ''}<a href="${lien(e.id)}">Examen</a></div></li>`;
+const attente = e => `<li class="att${e.grand ? ' bil' : ''}"><span class="num"${e.grand ? ' aria-hidden="true"' : ''}>${e.court}</span><div><b>${e.nom}</b><small>${e.grand ? 'Examen' : CH[e.ch[0] - 1][1]}</small></div><span class="bientot">En préparation</span></li>`;
+const liste = L => `<ol class="list">${L.map(e => e.attente ? attente(e) : ligne(e)).join('')}</ol>`;
 
 function classe() {
-  titre(`${P.nom} | Maths`);
-  const fini = EX.filter(valide).length, p = prochain(), nv = CH.filter((_, i) => aVideo(i + 1)).length, ne = (EPREUVES[C] || []).length;
-  M.innerHTML = `<section class="hero"><div class="in"><div class="say">
+  titre(`${P.nom} | ${nomMat(C)}`);
+  const fini = EX.filter(valide).length, p = prochain(), nv = CH.filter((_, i) => aVideo(i + 1)).length, ne = (EPREUVES[C] || []).length, tout = parcours(C), un = S.der || CH.findIndex((_, i) => enLigne(i + 1)) + 1, prets = CH.filter((_, i) => enLigne(i + 1)).length, coupe = P.phys ? tout.findIndex(e => e.ch[0] > P.phys) : 0;
+  M.innerHTML = `${filClasse()}<section class="hero"><div class="in"><div class="say">
     <h1>${P.nom}</h1>
-    <p>${eleve() ? `Bonjour ${echap(eleve().nom)}. ` : ''}${fini ? `Vous avez validé ${fini} examen${fini > 1 ? 's' : ''} sur ${EX.length}. Chaque point doré est une étape gagnée.` : 'Lisez le premier chapitre, regardez sa vidéo, puis passez l’examen. Chaque examen validé fait avancer votre courbe.'}</p>
-    <div class="row"><a class="btn gold" href="${lien('chapitre-' + (S.der || 1))}">${S.der ? 'Reprendre' : 'Commencer'} le chapitre ${S.der || 1}</a>${p ? `<a class="btn line" href="${lien(p.id)}">Prochain examen</a>` : ''}</div></div>
+    <p>${eleve() ? `Bonjour ${echap(eleve().nom)}. ` : ''}${fini ? `Vous avez validé ${fini} examen${fini > 1 ? 's' : ''} sur ${EX.length}. Chaque point doré est une étape gagnée.` : !un ? 'Les leçons de cette classe sont en préparation. Voici déjà le programme.' : `${P.phys ? 'Lisez la première leçon' : 'Lisez le premier chapitre'}${aVideo(un) ? ', regardez sa vidéo' : ''}, puis passez l’examen. Chaque examen validé fait avancer votre courbe.`}</p>
+    <div class="row">${un ? `<a class="btn gold" href="${lien('chapitre-' + un)}">${S.der ? 'Reprendre' : 'Commencer'} ${P.phys ? 'la' : 'le'} ${nomLecon(un)}</a>` : ''}${p ? `<a class="btn line" href="${lien(p.id)}">Prochain examen</a>` : ''}</div></div>
     <svg id="courbe" role="img" aria-label="Courbe de progression : ${fini} étapes validées sur ${EX.length}"></svg></div></section>
-    <section class="band"><div class="in"><ul class="parts">
-      <li><a href="${lien('cours')}">Lire le cours</a><p>${CH.length} chapitres, avec exercices corrigés et cas pratiques au Togo.</p></li>
-      ${nv ? `<li><a href="${lien('videos')}">Regarder les vidéos</a><p>${nv} cours animés et expliqués à voix haute, avec des extraits à garder.</p></li>` : ''}
-      <li><a href="${lien('examens')}">Passer les examens</a><p>${EX.length} étapes dans l’ordre, notées sur 20, et votre évolution.</p></li>
-      ${ne ? `<li><a href="${lien('epreuves')}">Télécharger les épreuves</a><p>${ne} sujets avec leurs corrigés : épreuves type examen, devoirs et compositions.</p></li>` : ''}</ul>
-      <h2 id="les-chapitres">Les ${CH.length} chapitres</h2><ol class="list">${EX.map(ligne).join('')}</ol></div></section>`;
+    <section class="band"><div class="in">${un || ne ? `<ul class="parts">
+      ${un ? `<li><a href="${lien('cours')}">Lire le cours</a><p>${prets < CH.length ? `${prets} leçon${prets > 1 ? 's' : ''} en ligne sur ${CH.length}` : `${CH.length} ${mot()}s`}, avec exercices corrigés et cas pratiques au Togo.</p></li>` : ''}
+      ${nv ? `<li><a href="${lien('videos')}">Regarder les vidéos</a><p>${nv > 1 ? `${nv} cours animés et expliqués` : 'Un cours animé et expliqué'} à voix haute, avec des extraits à garder.</p></li>` : ''}
+      ${EX.length ? `<li><a href="${lien('examens')}">Passer les examens</a><p>${EX.length > 1 ? `${EX.length} étapes dans l’ordre, notées` : 'Une première étape, notée'} sur 20, et votre évolution.</p></li>` : ''}
+      ${ne ? `<li><a href="${lien('epreuves')}">Télécharger les épreuves</a><p>${ne > 1 ? `${ne} sujets avec leurs corrigés : épreuves type examen, devoirs et compositions.` : 'Un premier sujet, avec son corrigé et sa grille de notation.'}</p></li>` : ''}</ul>` : ''}
+      ${coupe > 0 ? `<h2 id="les-chapitres">Physique, ${P.phys} leçons</h2>${liste(tout.slice(0, coupe))}<h2 class="deux">Chimie, ${(P.tech || CH.length) - P.phys} leçons</h2>${liste(P.tech ? tout.slice(coupe).filter(e => e.ch[0] <= P.tech && e.id !== 'examen-final') : tout.slice(coupe))}${P.tech ? `<h2 class="deux">Technologie, ${CH.length - P.tech} leçons</h2>${liste(tout.filter(e => e.ch[0] > P.tech || e.id === 'examen-final'))}` : ''}` : `<h2 id="les-chapitres">Les ${CH.length} chapitres</h2>${liste(tout)}`}</div></section>`;
   vue.observe($('#courbe'));
 }
 
 // La courbe : chaque étape est un point, plein quand l'examen est validé
 function courbe() {
   const s = $('#courbe'); if (!s) return;
-  const w = s.clientWidth, h = s.clientHeight, n = EX.length, large = w > 520;
+  const w = s.clientWidth, h = s.clientHeight, T = parcours(C), n = T.length, large = w > 520;
   const f = t => .06 + .8 * t ** 1.7 + .035 * Math.sin(t * 11);
   const X = t => 16 + t * (w - 40), Y = t => h - 14 - f(t) * (h - 40);
   const pas = large ? 36 : 28; let g = '';
   for (let x = pas; x < w; x += pas) g += `M${x} 0V${h}`;
   for (let y = h - 14; y > 0; y -= pas) g += `M0 ${y}H${w}`;
   const P = range(0, 80).map(i => X(i / 80).toFixed(1) + ' ' + Y(i / 80).toFixed(1));
-  const k = EX.findIndex(e => !valide(e)), fait = k < 0 ? n - 1 : Math.max(0, k - 1);
+  const k = T.findIndex(e => !valide(e)), fait = k < 0 ? n - 1 : Math.max(0, k - 1);
   const Q = range(0, 80).filter(i => i / 80 <= fait / (n - 1)).map(i => P[i]); if (k) Q.push(X(fait / (n - 1)) + ' ' + Y(fait / (n - 1)));
   let o = `<path d="${g}" stroke="#ffffff1c" fill="none"/><path d="M16 0V${h}M0 ${h - 14}H${w}" stroke="#ffffff80" fill="none" stroke-width="1.5"/>
     <path d="M${P.join('L')}L${X(1)} ${h - 14}L${X(0)} ${h - 14}z" fill="#a8dbe9" opacity=".16"/><path d="M${P.join('L')}" stroke="#a8dbe9" stroke-width="3" fill="none"/>`;
   if (k !== 0) o += `<path d="M${Q.join('L')}" stroke="#f2b233" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-  EX.forEach((e, i) => {
-    const t = i / (n - 1), x = X(t), y = Y(t), r = e.grand ? (large ? 15 : 9) : (large ? 12 : 6), ok = valide(e), ici = i === k;
+  T.forEach((e, i) => {
+    const t = i / (n - 1), x = X(t), y = Y(t), r = e.grand ? (large ? 15 : 9) : (large ? 12 : 6), ok = valide(e), ici = i === k && !e.attente;
     const st = `fill="${ok ? '#f2b233' : ici ? '#c8141e' : '#17126b'}" stroke="${ok ? '#f2b233' : ici ? '#fff' : '#a8dbe9'}" stroke-width="2.5"`;
     o += e.grand ? `<rect x="${x - r * .8}" y="${y - r * .8}" width="${r * 1.6}" height="${r * 1.6}" rx="3" transform="rotate(45 ${x} ${y})" ${st}/>` : `<circle cx="${x}" cy="${y}" r="${r}" ${st}/>`;
-    if (large) o += `<text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="${ok ? '#17126b' : '#fff'}">${e.court}</text>`;
+    if (large) o += `<text x="${x}" y="${y + 4.5}" text-anchor="middle" fill="${ok ? '#17126b' : '#fff'}"${P.phys ? ' style="font-size:11px"' : ''}>${e.court}</text>`;
   });
   s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.innerHTML = o;
 }
@@ -276,16 +311,16 @@ const vue = new ResizeObserver(() => { courbe(); evolution(); });
 async function chapitre(n) {
   const [nom, theme] = CH[n - 1], e = EX.find(x => x.id === 'examen-' + n);
   titre(`${nom} | ${P.nom}`);
-  M.innerHTML = '<p class="wait">Chargement du chapitre…</p>';
+  M.innerHTML = '<p class="wait">Chargement du cours…</p>';
   const c = await cours(n);
   if (location.hash !== lien('chapitre-' + n)) return;
   S.der = n; garder();
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>Chapitre ${n}, ${theme.toLowerCase()}</p><h1>${nom}</h1></div>
+  M.innerHTML = `${filClasse(['', Suite(n)])}<div class="band head"><div class="in"><div><p>${Suite(n)}, ${theme.toLowerCase()}</p><h1>${nom}</h1></div>
     <div class="row"><button class="btn line" id="mode" aria-pressed="false">Exercices seulement</button>${aVideo(n) ? `<a class="btn line" href="${lien('video-' + n)}">Voir la vidéo</a>` : ''}<a class="btn gold" href="${lien(e.id)}">Passer l’examen</a></div></div></div>
-    <div class="cols"><details class="toc" open><summary>Dans ce chapitre</summary></details><div>
+    <div class="cols"><details class="toc" open><summary>Dans ${P.phys ? 'cette leçon' : 'ce chapitre'}</summary></details><div>
     <article class="co">${c.html}</article>
-    <div class="end"><h2>Chapitre terminé ?</h2><p>L’examen du chapitre comporte 10 questions. Il faut 14/20 pour le valider. ${etat(e)}</p>
-    <div class="row"><a class="btn" href="${lien(e.id)}">Passer l’examen du chapitre ${n}</a>${n < CH.length ? `<a class="btn line" href="${lien('chapitre-' + (n + 1))}">Chapitre ${n + 1}</a>` : ''}${n > 1 ? `<a class="btn line" href="${lien('chapitre-' + (n - 1))}">Chapitre ${n - 1}</a>` : ''}</div></div></div></div>`;
+    <div class="end"><h2>${P.phys ? 'Leçon terminée' : 'Chapitre terminé'} ?</h2><p>L’examen ${P.phys ? 'de la leçon' : 'du chapitre'} comporte 10 questions. Il faut 14/20 pour le valider. ${etat(e)}</p>
+    <div class="row"><a class="btn" href="${lien(e.id)}">Passer l’examen ${du(n)}</a>${enLigne(n + 1) ? `<a class="btn line" href="${lien('chapitre-' + (n + 1))}">${Suite(n + 1)}</a>` : ''}${enLigne(n - 1) ? `<a class="btn line" href="${lien('chapitre-' + (n - 1))}">${Suite(n - 1)}</a>` : ''}</div></div></div></div>`;
   ajuster();
   const toc = $('.toc'), zone = $('.cols');
   if (innerWidth <= 940) toc.open = false;
@@ -312,19 +347,19 @@ const texte = h => h.textContent.trim();
 // ---------- Vidéos ----------
 function videos() {
   titre(`Vidéos | ${P.nom}`);
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Le cours en vidéo</h1><p style="margin-top:10px">Regardez la vidéo avant ou après la lecture du chapitre. Chaque vidéo et ses extraits se téléchargent, pour les revoir sans connexion.</p></div></div></div>
-    <div class="band"><ul class="vids in">${CH.map((c, i) => { const v = aVideo(i + 1); return v ? `<li><a href="${lien('video-' + (i + 1))}"><img src="videos/${C}/${deux(i + 1)}.jpg" alt="" loading="lazy" width="640" height="360"><b>${i + 1}. ${c[0]}</b></a><small>${minutes(v.d)}${S.vus?.[i + 1] ? ', <span class="ok">vue</span>' : ''}</small></li>` : ''; }).join('')}</ul></div>`;
+  M.innerHTML = `${filClasse(['', 'Vidéos'])}<div class="band head"><div class="in"><div><h1>Le cours en vidéo</h1><p style="margin-top:10px">Regardez la vidéo avant ou après la lecture ${P.phys ? 'de la leçon' : 'du chapitre'}. Chaque vidéo et ses extraits se téléchargent, pour les revoir sans connexion.</p></div></div></div>
+    <div class="band"><ul class="vids in">${CH.map((c, i) => { const v = aVideo(i + 1); return v ? `<li><a href="${lien('video-' + (i + 1))}"><img src="videos/${C}/${deux(i + 1)}.jpg" alt="" loading="lazy" width="640" height="360"><b>${court(i + 1)}. ${c[0]}</b></a><small>${minutes(v.d)}${S.vus?.[i + 1] ? ', <span class="ok">vue</span>' : ''}</small></li>` : ''; }).join('')}</ul></div>`;
 }
 async function video(n) {
   const v = aVideo(n), nom = CH[n - 1][0], k = `${C}-${n}`, base = `videos/${C}/${deux(n)}`;
   titre(`${nom}, vidéo | ${P.nom}`);
   M.innerHTML = '<p class="wait">Chargement de la vidéo…</p>';
-  await charger(base + '.js');
+  await charger(`videos/${C}/textes.js`);
   if (location.hash !== lien('video-' + n)) return;
-  const t = window.VIDEO[k], court = `maths-${C}-${deux(n)}`;
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>Vidéo du chapitre ${n}, ${minutes(v.d)}</p><h1>${nom}</h1></div><div class="row"><a class="btn line" href="${lien('chapitre-' + n)}">Lire le cours</a><a class="btn gold" href="${lien('examen-' + n)}">Passer l’examen</a></div></div></div>
+  const t = window.VIDEO[k], base2 = `${fichier()}-${deux(n)}`;
+  M.innerHTML = `${filClasse(['#' + C + '/videos', 'Vidéos'], ['', Suite(n)])}<div class="band head"><div class="in"><div><p>Vidéo ${du(n)}, ${minutes(v.d)}</p><h1>${nom}</h1></div><div class="row"><a class="btn line" href="${lien('chapitre-' + n)}">Lire le cours</a><a class="btn gold" href="${lien('examen-' + n)}">Passer l’examen</a></div></div></div>
     <div class="page ecran"><video id="film" controls playsinline preload="metadata" poster="${base}.jpg" src="${base}.mp4"></video>
-    <h2>Garder la vidéo</h2><div class="row">${bouton(base + '.mp4', court + '.mp4', `Vidéo complète, ${taille(v.o)}`, 'btn')}${v.x.map((x, i) => bouton(`${base}-${i + 1}.mp4`, `${court}-extrait-${i + 1}.mp4`, `Extrait : ${x[0]}, ${taille(x[1])}`)).join('')}</div>
+    <h2>Garder la vidéo</h2><div class="row">${bouton(base + '.mp4', base2 + '.mp4', `Vidéo complète, ${taille(v.o)}`, 'btn')}${v.x.map((x, i) => bouton(`${base}-${i + 1}.mp4`, `${base2}-extrait-${i + 1}.mp4`, `Extrait : ${x[0]}, ${taille(x[1])}`)).join('')}</div>
     <h2>Le texte de la vidéo</h2><p>Touchez une phrase pour aller à ce moment de la vidéo.</p>
     <ol class="texte">${t.map(x => x.h ? `<li class="h">${x.h}</li>` : `<li><button data-t="${x.t}">${x.d}</button></li>`).join('')}</ol>
     <div class="row end">${n < CH.length && aVideo(n + 1) ? `<a class="btn line" href="${lien('video-' + (n + 1))}">Vidéo suivante</a>` : ''}<a class="btn line" href="${lien('videos')}">Toutes les vidéos</a></div></div>`;
@@ -335,13 +370,13 @@ async function video(n) {
 }
 
 // ---------- Épreuves ----------
-const epr = e => `<section class="epr"><div><h3>${e.nom}</h3><p>${e.duree}, sur 20 points. ${e.sur}</p></div><div class="row">${bouton(`epreuves/${C}/${e.id}-sujet.pdf`, `excellencia-maths-${C}-${e.id}-sujet.pdf`, 'Sujet (PDF)', 'btn')}${bouton(`epreuves/${C}/${e.id}-corrige.pdf`, `excellencia-maths-${C}-${e.id}-corrige.pdf`, 'Corrigé (PDF)')}</div></section>`;
+const epr = e => `<section class="epr"><div><h3>${e.nom}</h3><p>${e.duree}, sur 20 points. ${e.sur}</p></div><div class="row">${bouton(`epreuves/${C}/${e.id}-sujet.pdf`, `excellencia-${fichier()}-${e.id}-sujet.pdf`, 'Sujet (PDF)', 'btn')}${bouton(`epreuves/${C}/${e.id}-corrige.pdf`, `excellencia-${fichier()}-${e.id}-corrige.pdf`, 'Corrigé (PDF)')}</div></section>`;
 function epreuves() {
   titre(`Épreuves | ${P.nom}`);
   const L = EPREUVES[C] || [], B = L.filter(e => !e.t);
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Épreuves, devoirs et compositions</h1><p style="margin-top:10px">Faites le sujet en temps limité, sur feuille, avant d’ouvrir le corrigé. Chaque épreuve a son propre corrigé.</p></div></div></div>
-    <div class="page">${B.length ? `<h2 class="tri">Épreuves Excellencia, ${C === 'seconde' ? 'type composition' : C === 'premiere' ? 'type Bac 1' : 'type Bac 2'}</h2><p>${B.length} épreuves avec une situation-problème, des questions de cours et un problème, selon l’approche par compétences.</p>${B.map(epr).join('')}` : ''}
-    ${[1, 2, 3].map(t => `<h2 class="tri">${t === 1 ? 'Premier' : t === 2 ? 'Deuxième' : 'Troisième'} trimestre</h2>${L.filter(e => e.t === t).map(epr).join('')}`).join('')}</div>`;
+  M.innerHTML = `${filClasse(['', 'Épreuves'])}<div class="band head"><div class="in"><div><h1>Épreuves, devoirs et compositions</h1><p style="margin-top:10px">Faites le sujet en temps limité, sur feuille, avant d’ouvrir le corrigé. Chaque épreuve a son propre corrigé.</p></div></div></div>
+    <div class="page">${B.length ? `<h2 class="tri">Épreuves Excellencia, ${/premiere/.test(C) ? 'type Bac 1' : /terminale/.test(C) ? 'type Bac 2' : /troisieme/.test(C) ? 'type BEPC' : 'type composition'}</h2><p>${B.length > 1 ? B.length + ' épreuves' : 'Une épreuve'} avec une situation-problème, des questions objectives et un problème, selon l’approche par compétences.</p>${B.map(epr).join('')}` : ''}
+    ${[1, 2, 3].filter(t => L.some(e => e.t === t)).map(t => `<h2 class="tri">${t === 1 ? 'Premier' : t === 2 ? 'Deuxième' : 'Troisième'} trimestre</h2>${L.filter(e => e.t === t).map(epr).join('')}`).join('')}</div>`;
 }
 
 // ---------- Parcours des examens et évolution ----------
@@ -363,11 +398,11 @@ function evolution() {
 function examens() {
   titre(`Examens | ${P.nom}`);
   const p = prochain(), faits = EX.filter(e => S.ex[e.id]), moy = faits.length ? faits.reduce((a, e) => a + S.ex[e.id].note, 0) / faits.length : 0, ok = EX.filter(valide).length;
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>${P.nom}</p><h1>Vos examens</h1><p style="margin-top:10px">Avec 14/20 ou plus, l’examen est validé et le suivant s’ouvre. Vous pouvez recommencer autant de fois qu’il faut : les questions changent.</p></div>
-    ${p ? `<a class="btn gold" href="${lien(p.id)}">${p.grand ? p.nom : 'Examen du chapitre ' + p.court}</a>` : '<strong>Tout le programme est validé. Bravo !</strong>'}</div></div>
+  M.innerHTML = `${filClasse(['', 'Examens'])}<div class="band head"><div class="in"><div><h1>Vos examens</h1><p style="margin-top:10px">Avec 14/20 ou plus, l’examen est validé et le suivant s’ouvre. Vous pouvez recommencer autant de fois qu’il faut : les questions changent.</p></div>
+    ${p ? `<a class="btn gold" href="${lien(p.id)}">${p.grand ? p.nom : 'Examen ' + du(p.ch[0])}</a>` : `<strong>${EX.length ? P.pret && P.pret.length < CH.length ? 'Tous les examens en ligne sont validés. Bravo !' : 'Tout le programme est validé. Bravo !' : 'Les examens sont en préparation.'}</strong>`}</div></div>
     <div class="page"><h2>Votre évolution</h2>
     ${faits.length ? `<p><b>${ok}</b> examen${ok > 1 ? 's' : ''} validé${ok > 1 ? 's' : ''} sur ${EX.length}, moyenne de vos meilleures notes : <b>${fr(moy)}/20</b>.</p><svg id="evol" role="img" aria-label="Meilleure note de chaque examen passé : ${faits.map(e => e.court + ' : ' + fr(S.ex[e.id].note)).join(', ')}"></svg><p class="cle"><i class="b"></i>meilleure note <i class="p"></i>premier essai, s’il était plus bas <i class="s"></i>14/20 pour valider</p>
-    <div class="row"><button class="btn" id="bulletin">Télécharger mon relevé de notes</button></div>` : '<p>Passez un premier examen : vos notes s’afficheront ici, et vous verrez votre progression chapitre après chapitre.</p>'}
+    <div class="row"><button class="btn" id="bulletin">Télécharger mon relevé de notes</button></div>` : '<p>Passez un premier examen : vos notes s’afficheront ici, et vous verrez votre progression étape après étape.</p>'}
     <h2 style="margin-top:44px">Le parcours</h2><ol class="path">${EX.map(e => {
       const c = valide(e) ? 'done' : e === p ? 'now' : permis(e) ? '' : 'lock', t = essais(e);
       return `<li class="${c} ${e.grand ? 'big' : ''}"><span class="dot"><span>${e.court}</span></span><div><b>${e.nom}</b><small>${e.nb} questions. ${etat(e) || (c === 'lock' ? 'À ouvrir en validant l’examen précédent' : 'Pas encore passé')}${t.length > 1 ? `. Vos essais : ${t.slice(-5).map(h => fr(h.note)).join(', ')}` : ''}</small></div><div class="go"><a href="${lien(e.id)}">${valide(e) ? 'Refaire' : c === 'lock' ? 'Voir' : 'Passer'}</a></div></li>`;
@@ -392,7 +427,7 @@ async function bulletin(b) {
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#17126b'; x.fillRect(0, 0, W, 210);
   if (logo) { x.fillStyle = '#fff'; x.fillRect(50, 0, 140, 160); x.drawImage(logo, 60, 14, 120, 120 * logo.height / logo.width); }
   if (drap) x.drawImage(drap, W - 180, 50, 130, 80);
-  T('Relevé de notes', 230, 90, '800 50' + mt, '#fff'); T(`Mathématiques, ${P.nom}`, 230, 140, '400 30' + ss, '#d9d7ff');
+  T('Relevé de notes', 230, 90, '800 50' + mt, '#fff'); T(`${nomMat(C)}, ${P.nom}`, 230, 140, '400 30' + ss, '#d9d7ff');
   T(eleve()?.nom || 'Élève', 50, 285, '800 42' + mt, '#15122f'); T(jour(Date.now()), W - 50, 285, '400 28' + ss, '#57546f', 'right');
   const moy = L.reduce((a, e) => a + S.ex[e.id].note, 0) / L.length;
   T(`${EX.filter(valide).length} examens validés sur ${EX.length}. Moyenne des meilleures notes : ${fr(moy)}/20`, 50, 335, '400 28' + ss, '#15122f');
@@ -403,7 +438,7 @@ async function bulletin(b) {
     T(fr(S.ex[e.id].note) + '/20', W - 50, y, '700 28' + mt, ok ? '#10693c' : '#c8141e', 'right');
   });
   T('Notes obtenues en entraînement sur le site. Ce relevé n’est pas un document officiel.', 50, H - 26, '400 22' + ss, '#57546f');
-  c.toBlob(d => enregistrer(`releve-maths-${C}.png`, d, b), 'image/png');
+  c.toBlob(d => enregistrer(`releve-${fichier()}.png`, d, b), 'image/png');
 }
 
 // ---------- Un examen ----------
@@ -435,17 +470,17 @@ const repondu = x => x.r !== null && x.r !== '';
 async function probleme(d) {
   const t = document.createElement('template');
   t.innerHTML = (await cours(d.pb)).html;
-  const L = [...t.content.querySelectorAll('.exo.sit,.exo.rech,.exo.togo')];
+  const L = [...t.content.querySelectorAll('.exo.sit,.exo.rech,.exo.togo,.exo.eval')];
   return L[Math.floor(d.al * L.length)];
 }
 
 async function examen(e, force) {
-  titre(`${e.grand ? e.nom : 'Examen ' + e.court} | ${P.nom}`);
-  const nom = e.grand ? e.nom : `Examen du chapitre ${e.court}`;
+  titre(`${e.grand ? e.nom : 'Examen ' + du(e.ch[0])} | ${P.nom}`);
+  const nom = e.grand ? e.nom : `Examen ${du(e.ch[0])}`;
   if (!permis(e)) {
     const av = EX[rang(e) - 1];
-    M.innerHTML = `<div class="page"><h1>${nom}</h1><p>Cet examen s’ouvre quand le précédent est validé : ${av.grand ? av.nom : `chapitre ${av.court}, ${av.nom}`}.</p>
-      <div class="row"><a class="btn" href="${lien(av.id)}">Passer l’examen précédent</a><button class="txt" id="forcer">J’ai déjà étudié ces chapitres en classe : ouvrir quand même</button></div></div>`;
+    M.innerHTML = `<div class="page"><h1>${nom}</h1><p>Cet examen s’ouvre quand le précédent est validé : ${av.grand ? av.nom : `${nomLecon(av.ch[0])}, ${av.nom}`}.</p>
+      <div class="row"><a class="btn" href="${lien(av.id)}">Passer l’examen précédent</a><button class="txt" id="forcer">J’ai déjà étudié ces ${mot()}s en classe : ouvrir quand même</button></div></div>`;
     $('#forcer').onclick = () => { S.ouvert[e.id] = 1; garder(); route(); };
     return;
   }
@@ -455,7 +490,7 @@ async function examen(e, force) {
   const pb = await probleme(d);
   if (location.hash !== lien(e.id)) return;
   S.cours = d; garder();
-  M.innerHTML = `<div class="band head"><div class="in"><div><p>${e.grand ? 'Semaine d’intégration' : e.nom}</p><h1>${nom}</h1></div></div></div>
+  M.innerHTML = `${filClasse(['#' + C + '/examens', 'Examens'], ['', e.grand ? e.nom : Suite(e.ch[0])])}<div class="band head"><div class="in"><div><p>${e.grand ? 'Semaine d’intégration' : e.nom}</p><h1>${nom}</h1></div></div></div>
     <form class="page" novalidate><p>${e.nb} questions notées sur 20, sans limite de temps. Prenez une feuille de brouillon. La correction complète s’affiche à la fin.</p>
     ${d.q.map((x, k) => {
       const q = Q(x);
@@ -489,10 +524,10 @@ function resultat(e, d, pb) {
   S.cours = null; garder();
   const ok = note >= SEUIL, suiv = EX[rang(e) + 1];
   const revoir = [...new Set(d.q.filter(x => !juste(x)).map(x => x.n))];
-  M.innerHTML = `<div class="page"><h1>${ok ? (suiv ? 'Examen validé' : 'Programme terminé, bravo !') : 'Pas encore validé'}</h1>
+  M.innerHTML = `<div class="page"><h1>${ok ? (suiv || P.pret ? 'Examen validé' : 'Programme terminé, bravo !') : 'Pas encore validé'}</h1>
     <p class="note ${ok ? 'ok' : 'ko'}">${fr(note)}/20</p>
     <p>${bon} bonne${bon > 1 ? 's' : ''} réponse${bon > 1 ? 's' : ''} sur ${d.q.length}. ${ok ? (suiv && !avant ? `L’examen suivant est ouvert : ${suiv.nom}.` : '') : `Il faut ${SEUIL}/20 pour valider.${avant ? ' Votre ancienne validation est conservée.' : ' Relisez la correction, revoyez le cours, puis recommencez : les questions changeront.'}`}</p>
-    <div class="row">${ok && suiv ? `<a class="btn" href="${lien(suiv.id)}">${suiv.grand ? suiv.nom : 'Examen du chapitre ' + suiv.court}</a>` : ''}<button class="btn ${ok ? 'line' : ''}" id="refaire">Refaire l’examen</button><button class="btn line" id="copie">Télécharger ma copie corrigée</button><a class="btn line" href="${lien('examens')}">Tous les examens</a></div>
+    <div class="row">${ok && suiv ? `<a class="btn" href="${lien(suiv.id)}">${suiv.grand ? suiv.nom : 'Examen ' + du(suiv.ch[0])}</a>` : ''}<button class="btn ${ok ? 'line' : ''}" id="refaire">Refaire l’examen</button><button class="btn line" id="copie">Télécharger ma copie corrigée</button><a class="btn line" href="${lien('examens')}">Tous les examens</a></div>
     ${revoir.length ? `<p>À revoir : ${revoir.map(n => `<a href="${lien('chapitre-' + n)}">${CH[n - 1][0]}</a>`).join(', ')}.</p>` : ''}
     <div id="acopier"><h2 style="margin-top:44px">Correction</h2>
     ${d.q.map((x, k) => {
@@ -512,22 +547,22 @@ function resultat(e, d, pb) {
 async function copie(e, note, b) {
   await charger('katex/copie.js');
   const z = $('#acopier').cloneNode(true); z.querySelectorAll('details').forEach(d => { d.open = true; });
-  const nom = e.grand ? e.nom : `Examen du chapitre ${e.court} : ${e.nom}`;
+  const nom = e.grand ? e.nom : `Examen ${du(e.ch[0])} : ${e.nom}`;
   const h = `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${nom}</title><style>${window.STYLE_COPIE}
   body{font:17px/1.6 system-ui,sans-serif;max-width:760px;margin:auto;padding:20px;color:#15122f;background:#fff}h1{font-size:26px;margin:0}.n{font-size:44px;font-weight:800;color:${note >= SEUIL ? '#10693c' : '#c8141e'};margin:.2em 0}
   .res{border-top:1px solid #dcdbe8;padding:10px 0}.ok{color:#10693c;font-weight:700}.ko{color:#c8141e;font-weight:700}summary{display:none}.scroll,.dm{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #dcdbe8;padding:5px 9px}
   svg.fig{width:100%;height:auto}svg.fig path,svg.fig circle{fill:none;stroke:#15122f;stroke-width:1.6}svg.fig .g{stroke:#dcdbe8;stroke-width:1}svg.fig .c1{stroke:#2b2aa8}svg.fig .c2{stroke:#c8141e}svg.fig .c3{stroke:#a46c00}svg.fig .d{stroke-dasharray:5 5}svg.fig circle.pt{fill:#15122f}svg.fig text{font-size:14px}</style>
-  <p>Mathématiques, ${P.nom}. ${echap(eleve()?.nom || '')}, le ${jour(Date.now())}</p><h1>${nom}</h1><p class="n">${fr(note)}/20</p>${z.innerHTML}</html>`;
-  enregistrer(`copie-maths-${C}-${e.id}.html`, new Blob([h], { type: 'text/html' }), b);
+  <p>${nomMat(C)}, ${P.nom}. ${echap(eleve()?.nom || '')}, le ${jour(Date.now())}</p><h1>${nom}</h1><p class="n">${fr(note)}/20</p>${z.innerHTML}</html>`;
+  enregistrer(`copie-${fichier()}-${e.id}.html`, new Blob([h], { type: 'text/html' }), b);
 }
 
 // ---------- Avant-propos ----------
 async function apropos() { 
-  titre('Avant-propos | Maths'); await charger('a-propos.js'); M.innerHTML = window.APROPOS;
+  titre('Avant-propos | Excellencia Education'); await charger('a-propos.js'); M.innerHTML = window.APROPOS;
   $('#partager').onclick = async ev => {
     const b = ev.currentTarget, url = location.href.split('#')[0], dire = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Partager le site'; }, 4000); };
     try {
-      if (navigator.share) await navigator.share({ title: 'Maths au lycée, Togo', text: 'Cours, vidéos et examens de maths gratuits, de la Seconde à la Terminale.', url });
+      if (navigator.share) await navigator.share({ title: 'Excellencia Education', text: 'Cours, vidéos et examens gratuits de maths et de physique-chimie, de la 6ème à la Terminale.', url });
       else { await navigator.clipboard.writeText(url); dire('Lien copié'); }
     } catch (x) { if (x.name !== 'AbortError') dire('Copiez l’adresse de la page'); }
   };
@@ -535,11 +570,10 @@ async function apropos() {
 
 // ---------- Navigation ----------
 function menu(h) {
-  const c = C || eleve()?.classe;
-  $('#classe').textContent = C ? P.nom : 'Lycée, Togo';
-  const L = C ? [['cours', 'Cours'], CH.some((_, i) => aVideo(i + 1)) && ['videos', 'Vidéos'], ['examens', 'Examens'], EPREUVES[C] && ['epreuves', 'Épreuves']].filter(Boolean).map(([k, t]) => [lien(k), t]) : [...(c ? [['#' + c, PROG[c].nom]] : []), ['#a-propos', 'Avant-propos']];
+  $('#classe').textContent = C ? `${nomMat(C)}, ${P.nom}` : 'Collège et lycée, Togo';
+  const L = C ? [['cours', 'Cours'], CH.some((_, i) => aVideo(i + 1)) && ['videos', 'Vidéos'], EX.length && ['examens', 'Examens'], EPREUVES[C] && ['epreuves', 'Épreuves']].filter(Boolean).map(([k, t]) => [lien(k), t]) : [...Object.keys(NIVEAUX).map(k => ['#' + k, NIVEAUX[k].nom]), ['#a-propos', 'Avant-propos']];
   L.push(eleve() ? ['#compte', 'Compte'] : ['#accueil', 'Connexion']);
-  const ici = { chapitre: 'cours', cours: 'cours', '': 'cours', video: 'videos', videos: 'videos', epreuves: 'epreuves', examens: 'examens', examen: 'examens', bilan: 'examens', 'a-propos': 'a-propos', compte: 'compte' }[h === 'soutenir' ? 'a-propos' : h.split('-')[0] === 'a' ? h : h.split('-')[0]];
+  const ici = MATIERES[h]?.niveau || (NIVEAUX[h] && h) || { chapitre: 'cours', cours: 'cours', '': 'cours', video: 'videos', videos: 'videos', epreuves: 'epreuves', examens: 'examens', examen: 'examens', bilan: 'examens', 'a-propos': 'a-propos',  compte: 'compte' }[MATIERES[h] || NIVEAUX[h] ? '' : h === 'soutenir' ? 'a-propos' : h.split('-')[0] === 'a' ? h : h.split('-')[0]];
   $('#nav').innerHTML = L.map(([u, t]) => `<a href="${u}" ${u.endsWith('/' + ici) || u === '#' + ici ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 }
 let premier = true;
@@ -555,10 +589,10 @@ async function route() {
   if (PROG[c]) ouvrir(c); else C = '';
   menu(C ? h : c || 'accueil');
   try {
-    if (!C) c === 'a-propos' || c === 'soutenir' ? await apropos() : c === 'compte' ? compte() : accueil();
+    if (!C) c === 'a-propos' || c === 'soutenir' ? await apropos() : c === 'compte' ? compte() : NIVEAUX[c] ? niveau(c) : MATIERES[c] ? matiere(c) : accueil();
     else {
       const m = h.match(/^(chapitre|video)-(\d+)$/), e = EX.find(x => x.id === h);
-      if (m && CH[m[2] - 1] && (m[1] === 'chapitre' || aVideo(m[2]))) await (m[1] === 'chapitre' ? chapitre : video)(+m[2]);
+      if (m && enLigne(+m[2]) && (m[1] === 'chapitre' || aVideo(m[2]))) await (m[1] === 'chapitre' ? chapitre : video)(+m[2]);
       else if (e) await examen(e);
       else if (h === 'examens') examens();
       else if (h === 'videos') videos();

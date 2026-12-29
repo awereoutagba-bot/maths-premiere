@@ -1,0 +1,56 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 2 heures | Aimants et transformateur, poids et poussée d’Archimède, lumière, atomes et ions.
+## Exercice 1 : situation-problème
+Un artisan de Sokodé étudie une pièce de métal. Au dynamomètre, elle pèse 7,8 N dans l'air, 6,8 N entièrement plongée dans l'eau et 7,0 N entièrement plongée dans un liquide inconnu.
+Il veut aussi alimenter un appareil qui fonctionne sous 11 V à partir du secteur (220 V, 50 Hz). La bobine primaire de son transformateur a 1100 spires. Son apprenti a monté au secondaire une bobine de 110 spires et dit que tout ira bien.
+**Données :** $g=10$ N/kg ; masses volumiques : eau 1000 kg/m³ ; fer 7800 kg/m³ ; pétrole 800 kg/m³.
+**Consigne 1.** La pièce peut-elle être en fer, et le liquide inconnu peut-il être du pétrole ? [4]
+**Consigne 2.** L'apprenti a-t-il raison ? Sinon, que faut-il faire ? [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** Dans l'eau : poussée $7{,}8-6{,}8=1$ N, volume $V=\dfrac{1}{1000\times 10}=10^{-4}$ m³. Masse : $0{,}78$ kg, masse volumique $7800$ kg/m³ : elle **peut être en fer**.
+Dans le liquide : poussée $7{,}8-7{,}0=0{,}8$ N, masse volumique $\dfrac{0{,}8}{10^{-4}\times 10}=800$ kg/m³ : il **peut s'agir de pétrole**.
+**Consigne 2.** $U_2=U_1\times\dfrac{N_2}{N_1}=220\times\dfrac{110}{1100}=22$ V. L'apprenti **n'a pas raison** : 22 V risquent d'abîmer l'appareil.
+Il faut $N_2=1100\times\dfrac{11}{220}=55$ spires. La fréquence reste 50 Hz.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : volume 100 cm³, fer (7800 kg/m³), liquide 800 kg/m³. Consigne 2 : 110 spires donnent 22 V, il en faut 55 && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. La période d'une tension de fréquence 50 Hz est && 0,02 s && 0,2 s && 50 s
+|- 2. Le poids d'un corps se mesure en && kilogrammes && newtons && litres
+|- 3. L'ion $\mathrm{Cu^{2+}}$ est un atome de cuivre qui a && gagné 2 électrons && perdu 2 électrons && perdu 2 protons
+|- 4. Dans un milieu transparent et homogène, la lumière se propage && en ligne droite && en cercle && au hasard
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. Un transformateur fonctionne avec le courant continu d'une pile.
+2. La masse d'un corps change quand on change de lieu.
+3. L'angle de réflexion est égal à l'angle d'incidence.
+4. Dans une éclipse de Soleil, la Lune est entre le Soleil et la Terre.
+**C. Recopiez et complétez avec les mots : noyau, électrons, négative, neutre.** [1]
+Un atome est formé d'un …(1)… chargé positivement, autour duquel se déplacent des …(2)… de charge …(3)…. L'atome est électriquement …(4)….
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+produit / une tension alternative / Un aimant qui tourne / devant une bobine
+---
+**A.** 1-a ; 2-b ; 3-b ; 4-a.
+**B.** 1. **Faux** : il lui faut une tension alternative. 2. **Faux** : c'est le poids qui change. 3. **Vrai**. 4. **Vrai**.
+**C.** (1) noyau ; (2) électrons ; (3) négative ; (4) neutre. (0,25 point par mot)
+**D.** Un aimant qui tourne devant une bobine produit une tension alternative.
+## Exercice 3 : problème
+1. Un sac a une masse de 50 kg. Calculer son poids sur la Terre, puis sur la Lune ($g=1{,}6$ N/kg). Sa masse change-t-elle ? [1]
+2. Sur un oscillographe, une période occupe 4 divisions, à 5 ms par division. Calculer la fréquence. [1]
+3. La tension maximale occupe 3,4 divisions, à 5 V par division. Calculer la tension maximale et la tension efficace. [1]
+4. L'aluminium a pour numéro atomique 13. Combien d'électrons a l'ion $\mathrm{Al^{3+}}$, et quelle est la charge de son noyau ? [1]
+5. On plonge un clou en fer dans une solution d'ions $\mathrm{Cu^{2+}}$. Écrire l'équation de la réaction. [1]
+6. Un disque de rayon 10 cm est placé à 2 m d'une source ponctuelle. Un écran parallèle au disque est à 4 m de la source. Calculer le rayon de l'ombre. [1]
+---
+1. Terre : $500$ N. Lune : $80$ N. La masse reste 50 kg.
+2. $T=4\times 5=20$ ms, donc $f=50$ Hz.
+3. $U_{max}=3{,}4\times 5=17$ V et $U=\dfrac{17}{\sqrt2}\approx 12$ V.
+4. $13-3=10$ électrons ; charge du noyau $+13e$.
+5. $\mathrm{Fe+Cu^{2+}\to Fe^{2+}+Cu}$.
+6. Thalès : $\dfrac{r}{10}=\dfrac42$, donc $r=20$ cm.

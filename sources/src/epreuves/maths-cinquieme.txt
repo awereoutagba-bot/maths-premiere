@@ -1,0 +1,56 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 2 heures | Diviseurs, puissances, fractions, proportionnalité, pavé droit, moyenne.
+## Exercice 1 : situation-problème
+L'association des parents d'une école de Kara veut carreler une salle de 7,2 m sur 5,4 m avec des carreaux carrés tous identiques, sans en couper aucun. Elle veut les plus grands possibles, mais les carreaux vendus ne dépassent pas 60 cm de côté. Ils sont vendus par cartons entiers de 8 à 6 500 F. L'association a 90 000 F.
+La directrice dispose aussi d'une cuve en forme de pavé droit de 1,5 m sur 1,2 m sur 0,8 m, déjà remplie au quart. Elle veut finir de la remplir avec un camion-citerne qui vend l'eau 5 F le litre, et elle a 5 000 F. Les 180 élèves utilisent chacun 3 L par jour. Elle dit : « Une cuve pleine nous suffira pour 3 jours. »
+**Consigne 1.** Les 90 000 F suffisent-ils pour les carreaux ? [4]
+**Consigne 2.** La directrice peut-elle remplir la cuve, et a-t-elle raison pour les 3 jours ? [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** Le côté, en cm, doit diviser 720 et 540 : il divise leur PGCD, 180. Le plus grand diviseur de 180 qui ne dépasse pas 60 est **60**.
+Nombre de carreaux : $(720\div 60)\times(540\div 60)=12\times 9=108$. Comme $108\div 8=13{,}5$, il faut **14 cartons** : $14\times 6\,500=91\,000$ F.
+La somme **ne suffit pas**, il manque 1 000 F.
+**Consigne 2.** Volume : $1{,}5\times 1{,}2\times 0{,}8=1{,}44$ m³, soit 1 440 L. À ajouter : $1\,440\times\dfrac34=1\,080$ L, soit $1\,080\times 5=5\,400$ F. Elle **ne peut pas** remplir la cuve, il manque 400 F.
+Besoin par jour : $180\times 3=540$ L. En 3 jours : 1 620 L $>$ 1 440 L. Elle **n'a pas raison**.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : carreaux de 60 cm, 14 cartons, il manque 1 000 F. Consigne 2 : 1 080 L à ajouter pour 5 400 F ; 1 620 L nécessaires en 3 jours && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. $2^3\times 2^2$ est égal à && $2^6$ && $2^5$ && $4^5$
+|- 2. $\frac56-\frac16$ est égal à && $\frac23$ && $\frac13$ && $1$
+|- 3. $(-4)-(-9)$ est égal à && $-13$ && $-5$ && $+5$
+|- 4. Par une symétrie centrale, un segment de 4 cm devient un segment de && 8 cm && 4 cm && 2 cm
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. 91 est un nombre premier.
+2. La symétrie centrale conserve les angles.
+3. $3^0=1$.
+4. $0{,}5=\frac15$.
+**C. Recopiez et complétez avec les mots : cent, coefficient, multipliant, proportionnelles.** [1]
+Deux grandeurs sont …(1)… quand on passe de l'une à l'autre en …(2)… toujours par le même nombre, appelé …(3)… de proportionnalité. « 20 % » veut dire 20 pour …(4)….
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+une droite parallèle / La symétrie centrale / en / transforme une droite
+---
+**A.** 1-b ; 2-a ($\frac46=\frac23$) ; 3-c ; 4-b.
+**B.** 1. **Faux** : $91=7\times 13$. 2. **Vrai**. 3. **Vrai**. 4. **Faux** : $0{,}5=\frac12$.
+**C.** (1) proportionnelles ; (2) multipliant ; (3) coefficient ; (4) cent. (0,25 point par mot)
+**D.** La symétrie centrale transforme une droite en une droite parallèle.
+## Exercice 3 : problème
+1. Calculer $A=\left(\frac34-\frac16\right)\times\frac{12}{7}$. [1]
+2. Simplifier $B=\dfrac{2^4\times 3^2}{2^2\times 3}$. [1]
+3. Trouver le nombre $x$ tel que $x-(-5)=-8$. [1]
+4. Un article de 12 500 F baisse de 20 %, puis le nouveau prix augmente de 10 %. Quel est le prix final ? [1]
+5. ABC est un triangle et O le milieu de [BC]. D est le symétrique de A par rapport à O. Quelle est la nature de ABDC ? Justifier. [1]
+6. Trois élèves ont 8, cinq élèves ont 12 et deux élèves ont 15. Calculer la moyenne. [1]
+---
+1. $\dfrac34-\dfrac16=\dfrac{7}{12}$, donc $A=\dfrac{7}{12}\times\dfrac{12}{7}=1$.
+2. $B=2^2\times 3=12$.
+3. $x+5=-8$, donc $x=-13$.
+4. Après la baisse : 10 000 F. Après la hausse : 11 000 F.
+5. O est le milieu des deux diagonales [BC] et [AD] : ABDC est un **parallélogramme**.
+6. $(3\times 8+5\times 12+2\times 15)\div 10=114\div 10=11{,}4$.

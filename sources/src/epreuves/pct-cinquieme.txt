@@ -1,0 +1,58 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 1 heure 30 | Circuits électriques, intensité et tension, molécules, combustions, eau et matériaux.
+## Exercice 1 : situation-problème
+Chez Akouvi, à Atakpamé, deux lampes prévues pour 12 V sont branchées l'une à la suite de l'autre sur une batterie de 12 V. Elles éclairent très faiblement, et quand l'une grille, l'autre s'éteint. Branchées correctement, la première demande 0,3 A et la seconde 0,2 A. Son père a un fusible de 0,4 A et un fusible de 1 A.
+Le soir, sa tante fait brûler du charbon de bois dans sa chambre fermée. Elle dit : « J'ai vérifié, le gaz trouble l'eau de chaux. C'est seulement du dioxyde de carbone, je ne risque pas de m'empoisonner. »
+**Consigne 1.** Expliquez le problème, proposez le bon montage et choisissez le fusible. [4]
+**Consigne 2.** La tante a-t-elle raison ? Justifiez. [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** En série, les 12 V se partagent entre les lampes, qui éclairent mal, et le courant n'a qu'un chemin. Il faut les brancher **en dérivation** : chacune reçoit 12 V et fonctionne seule.
+Intensité principale : $0{,}3+0{,}2=0{,}5$ A. Le fusible de 0,4 A fondrait : il faut celui de **1 A**.
+**Consigne 2.** Elle **n'a pas raison**. L'eau de chaux trouble prouve qu'il y a du dioxyde de carbone, mais pas qu'il est seul. Dans une pièce fermée, le dioxygène manque et la combustion devient **incomplète** : elle donne du **monoxyde de carbone**, qui ne trouble pas l'eau de chaux, n'a pas d'odeur et peut tuer. Il faut aérer et ne jamais dormir près d'un feu de charbon.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : dérivation, 0,5 A, fusible de 1 A. Consigne 2 : l'eau de chaux ne détecte pas le monoxyde de carbone && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. L'ampèremètre se branche && en série && en dérivation && aux bornes de la pile seule
+|- 2. La molécule d'eau a pour formule && $\mathrm{HO}$ && $\mathrm{H_2O}$ && $\mathrm{O_2}$
+|- 3. La combustion complète du carbone donne && du dihydrogène && du dioxyde de carbone && de l'eau
+|- 4. La combustion du fer dans le dioxygène donne && de la rouille liquide && de l'oxyde de fer && du carbone
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. Le voltmètre se branche en dérivation.
+2. Dans un circuit en série, l'intensité change d'un point à l'autre.
+3. La combustion du dihydrogène donne de l'eau.
+4. Un métal se dilate quand on le chauffe.
+**C. Recopiez et complétez avec les mots : molécule, atomes, hydrogène, oxygène.** [1]
+Une …(1)… est un assemblage d'…(2)… liés entre eux. Celle de l'eau contient deux atomes d'…(3)… et un atome d'…(4)….
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+se dilate / quand / Un rail en fer / il est chauffé
+---
+**A.** 1-a ; 2-b ; 3-b ; 4-b.
+**B.** 1. **Vrai**. 2. **Faux** : elle est la même partout. 3. **Vrai**. 4. **Vrai**.
+**C.** (1) molécule ; (2) atomes ; (3) hydrogène ; (4) oxygène. (0,25 point par mot)
+**D.** Un rail en fer se dilate quand il est chauffé.
+## Exercice 3 : problème
+**Partie A : électricité.**
+1. Une batterie de 9 V alimente en série une lampe, un conducteur ohmique et un moteur. La tension est de 4 V sur la lampe et de 3,5 V sur le conducteur. Quelle est la tension aux bornes du moteur ? [1]
+2. Dans un montage à deux branches, le courant principal vaut 0,8 A et la première branche 350 mA. Calculer l'intensité dans la seconde. [1]
+**Partie B : chimie et matériaux.**
+3. Équilibrer $\mathrm{Fe+O_2\to Fe_3O_4}$. [1]
+4. Écrire l'équation-bilan de la combustion du dihydrogène. [1]
+5. On brûle 6 molécules de dihydrogène. Combien faut-il de molécules de dioxygène, et combien se forme-t-il de molécules d'eau ? [1]
+6. Quel gaz se dégage quand l'acide chlorhydrique attaque le calcaire, et comment le reconnaît-on ? [0,5]
+7. Pourquoi laisse-t-on un petit espace entre deux rails ? [0,5]
+---
+1. $9-4-3{,}5=1{,}5$ V.
+2. $0{,}8-0{,}35=0{,}45$ A.
+3. $\mathrm{3\,Fe+2\,O_2\to Fe_3O_4}$.
+4. $\mathrm{2\,H_2+O_2\to 2\,H_2O}$.
+5. 3 molécules de dioxygène et 6 molécules d'eau.
+6. Le dioxyde de carbone : il trouble l'eau de chaux.
+7. Le métal se dilate quand il fait chaud : sans espace, les rails se déformeraient.

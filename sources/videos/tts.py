@@ -2,14 +2,17 @@
 import json,os,re,sys,soundfile as sf,time
 from kokoro_onnx import Kokoro
 D=os.path.dirname(os.path.abspath(__file__));V=os.environ.get('VOIX','voix')
-ph=json.load(open(D+'/phrases.json'));os.makedirs(D+'/wav',exist_ok=True)
+ph=json.load(open(D+'/phrases.json'));
+if '--classe' in sys.argv: # seulement les vidéos d'une classe
+    c=sys.argv[sys.argv.index('--classe')+1];G={k for v in json.load(open(D+'/plan.json')) if v['c']==c for k in [v['ik']]+[e['k'] for s in v['S'] for e in s['e']]};ph={k:x for k,x in ph.items() if k in G}
+os.makedirs(D+'/wav',exist_ok=True)
 # « plus » se dit « plusse » dans une addition, mais pas dans « plus grand » ou « ne… plus »
-COMP=r"(?:fines|grande?s?|gros|haute?s?|lourde?|petite?s?|proches?|près|rapides?|souvent|sûre|utile|économique|court|ou|il|elle|en|de|du)\b"
+COMP=r"(?:fines|grande?s?|gros|haute?s?|lourde?|petite?s?|proches?|près|rapides?|souvent|sûre|utile|économique|court|ou|il|elle|en|de|du|vite|importante?s?|simple|longue?s?|en plus)\b"
 def texte(s):
     s=re.sub(r"\b([Pp])lus\b(?! "+COMP+")",r"\1lusse",s)
     s=re.sub(r"\b(non|marche) plusse",r"\1 plus",s)
     return re.sub(r"\bn'a plusse","n'a plus",s)
-MOTS=[(r'\(en\)lˈɒɡəɹˌɪθmz?\(fr\)','loɡaʁˈitm'),(r'\(en\)pˈaɪθɐɡˌɔː\(fr\)','pitaɡˈɔʁ'),(r'\(en\)ˌaɹɪθmeɪtˈiːk\(fr\)','aʁitmetˈik'),('azɛ̃pt','asɛ̃pt'),('aditj','adisj'),('talˈɛ','talˈɛs'),('ʃˈasl','ʃˈal'),('kʁamˈe','kʁamˈɛʁ'),('ølˈe','ølˈɛʁ')]
+MOTS=[(r'\(en\)njˈuːtənz?\(fr\)','njutˈɔn'),(r'\(en\)θˈeətə\(fr\)','tetˈa'),('z wˈat',' wˈat'),(r'\(en\)lˈɒɡəɹˌɪθmz?\(fr\)','loɡaʁˈitm'),(r'\(en\)pˈaɪθɐɡˌɔː\(fr\)','pitaɡˈɔʁ'),(r'\(en\)ˌaɹɪθmeɪtˈiːk\(fr\)','aʁitmetˈik'),('azɛ̃pt','asɛ̃pt'),('aditj','adisj'),('talˈɛ','talˈɛs'),('ʃˈasl','ʃˈal'),('milizɡ','milisəɡ'),('kʁamˈe','kʁamˈɛʁ'),('ølˈe','ølˈɛʁ')]
 def sons(k,s):
     p=k.tokenizer.phonemize(texte(s),'fr-fr')
     for a,b in MOTS:p=re.sub(a,b,p)
@@ -26,6 +29,6 @@ if __name__=='__main__':
         sys.exit()
     t=time.time()
     for n,c in enumerate(A):
-        f=f'{D}/wav/{c}.wav';s,r=k.create(P[c],voice='ff_siwis',speed=0.95,lang='fr-fr',is_phonemes=True);sf.write(f+'.tmp.wav',s,r);os.rename(f+'.tmp.wav',f);vu[c]=P[c]
+        f=f'{D}/wav/{c}.wav';s,r=k.create(P[c],voice='ff_siwis',speed=float(os.environ.get('VITESSE',.95)),lang='fr-fr',is_phonemes=True);sf.write(f+'.tmp.wav',s,r);os.rename(f+'.tmp.wav',f);vu[c]=P[c]
         if n%20==0:json.dump(vu,open(M,'w'));print(n,len(A),round(time.time()-t),flush=True)
     json.dump(vu,open(M,'w'));print('FINI')

@@ -1,0 +1,61 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 3 heures | Courant continu, dipôles, mouvement, forces, mole, équation-bilan, chlorure de sodium, pH.
+## Exercice 1 : situation-problème
+Au centre de santé de Notsé, un technicien dispose d'un générateur de force électromotrice 12 V et de résistance interne 2 Ω, qui ne doit pas débiter plus de 0,8 A, et de deux conducteurs ohmiques identiques de 22 Ω, qui ne doivent pas recevoir chacun plus de 6 W. Il branche d'abord un seul conducteur, puis veut brancher les deux en dérivation.
+L'infirmière veut préparer 500 mL d'eau salée à 9 g de chlorure de sodium par litre. Elle dispose d'une solution mère à 1,0 mol/L.
+**Données :** $M(\mathrm{Na})=23$ g/mol ; $M(\mathrm{Cl})=35{,}5$ g/mol.
+**Consigne 1.** Étudiez les deux montages et dites lesquels le technicien peut utiliser. [4]
+**Consigne 2.** Quel volume de solution mère doit-elle prélever ? Décrivez la préparation. [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** Un seul conducteur : $I=\dfrac{12}{22+2}=0{,}5$ A et $P=22\times 0{,}5^2=5{,}5$ W. Les deux limites sont respectées.
+Deux en dérivation : $R_{eq}=11$ Ω, $I=\dfrac{12}{13}\approx 0{,}92$ A. Chaque conducteur reçoit $22\times 0{,}46^2\approx 4{,}7$ W, mais le générateur dépasse 0,8 A.
+**Seul le premier montage est utilisable.**
+**Consigne 2.** $M(\mathrm{NaCl})=58{,}5$ g/mol, donc $C=\dfrac{9}{58{,}5}\approx 0{,}154$ mol/L. Dilution : $C_0V_0=CV$, donc $V_0=\dfrac{0{,}154\times 500}{1{,}0}\approx 77$ mL.
+On prélève 77 mL avec une éprouvette ou une burette, on les verse dans une fiole jaugée de 500 mL, on complète avec de l'eau distillée jusqu'au trait et on agite.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : 0,5 A et 5,5 W ; 0,92 A, montage en dérivation interdit. Consigne 2 : C = 0,154 mol/L, 77 mL à prélever && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. La quantité de matière s'exprime en && grammes && moles && litres
+|- 2. Un conducteur de 100 Ω parcouru par 0,05 A a une tension de && 2000 V && 5 V && 0,5 V
+|- 3. Une solution de pH 12 est && acide && neutre && basique
+|- 4. Un atome de chlore de numéro atomique 17 et de nombre de masse 35 a && 18 neutrons && 35 neutrons && 17 neutrons
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. On mesure l'intensité avec un voltmètre.
+2. Le poids d'un corps est une force verticale dirigée vers le bas.
+3. Deux isotopes ont le même numéro atomique.
+4. Dans un mouvement rectiligne uniforme, la vitesse est constante.
+**C. Recopiez et complétez avec les mots : cation, anion, perdu, gagné.** [1]
+L'ion sodium est un …(1)… : l'atome a …(2)… un électron. L'ion chlorure est un …(3)… : l'atome a …(4)… un électron.
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+les éléments chimiques / Une réaction / conserve / chimique
+---
+**A.** 1-b ; 2-b ; 3-c ; 4-a ($35-17=18$).
+**B.** 1. **Faux** : avec un ampèremètre. 2. **Vrai**. 3. **Vrai**. 4. **Vrai**.
+**C.** (1) cation ; (2) perdu ; (3) anion ; (4) gagné. (0,25 point par mot)
+**D.** Une réaction chimique conserve les éléments chimiques.
+## Exercice 3 : problème
+**Partie A : physique** ($g=10$ N/kg). Un solide de masse 2 kg est immobile sur un plan incliné de 30°, sans frottement, retenu par un ressort de raideur 200 N/m parallèle au plan.
+1. Calculer son poids. [0,5]
+2. Calculer la tension du ressort, puis son allongement. [1,5]
+3. Calculer la réaction du plan. [1]
+**Partie B : chimie.** On brûle complètement 5,8 g de butane $\mathrm{C_4H_{10}}$. Données : $M(\mathrm C)=12$, $M(\mathrm H)=1$ g/mol ; volume molaire 24 L/mol ; le dioxygène est 1/5 du volume de l'air.
+4. Écrire l'équation-bilan. [0,5]
+5. Calculer la quantité de butane. [0,5]
+6. Calculer le volume d'air nécessaire. [1]
+7. Calculer le volume de dioxyde de carbone formé. [1]
+---
+1. $P=20$ N.
+2. Sur l'axe du plan : $T=P\sin30°=10$ N et $x=\dfrac{10}{200}=0{,}05$ m, soit 5 cm.
+3. $R=P\cos30°\approx 17{,}3$ N.
+4. $\mathrm{2\,C_4H_{10}+13\,O_2\to 8\,CO_2+10\,H_2O}$.
+5. $n=\dfrac{5{,}8}{58}=0{,}1$ mol.
+6. $n(\mathrm{O_2})=0{,}65$ mol, soit 15,6 L de dioxygène et $5\times 15{,}6=78$ L d'air.
+7. $n(\mathrm{CO_2})=0{,}4$ mol, soit 9,6 L.

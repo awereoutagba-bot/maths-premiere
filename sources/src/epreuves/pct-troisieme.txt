@@ -1,0 +1,60 @@
+@epreuve-1 | Épreuve n° 1 | 0 | 2 heures | Forces et énergie, puissance électrique, lentilles, hydrocarbures, solutions, électrolyse.
+## Exercice 1 : situation-problème
+La famille de Mawuli, à Lomé, a sur la même prise multiple, protégée par un fusible de 10 A, une bouilloire (1100 W), un fer à repasser (1000 W) et un ventilateur (110 W), tous prévus pour 220 V.
+Chaque jour, la bouilloire sert 30 minutes et le fer 1 heure. La mère a prévu 6 000 F pour l'électricité de ces deux appareils pendant 30 jours.
+**Donnée :** on suppose que 1 kWh coûte 150 F.
+**Consigne 1.** Peut-on faire fonctionner les trois appareils en même temps ? Justifiez. [4]
+**Consigne 2.** La somme prévue suffit-elle ? [4]
+|= Consignes && Pertinence && Correction && Cohérence && Perfectionnement
+|- Consigne 1 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+|- Consigne 2 && 1,5 pt && 1 pt && 1 pt && 0,5 pt
+---
+**Consigne 1.** Les appareils sont en dérivation, les puissances s'ajoutent : $P=1100+1000+110=2210$ W. $I=\dfrac{P}{U}=\dfrac{2210}{220}\approx 10{,}05$ A.
+Cette intensité dépasse 10 A : on **ne peut pas** les faire fonctionner ensemble, le fusible fondrait.
+**Consigne 2.** Bouilloire : $1{,}1\times 0{,}5\times 30=16{,}5$ kWh. Fer : $1\times 1\times 30=30$ kWh. Total : 46,5 kWh, soit $46{,}5\times 150=6\,975$ F.
+La somme **ne suffit pas**, il manque 975 F.
+**Grille de correction (chaque consigne, 4 points)**
+|= Critère && Ce que l'on cherche dans la copie && Points
+|- Pertinence && Données relevées et consigne comprise. Consigne 1 : 2210 W, environ 10,05 A, plus que le fusible. Consigne 2 : 46,5 kWh, 6 975 F, il manque 975 F && 1,5 pt ; 1 pt si la réponse n'est pas juste
+|- Correction && Bonnes opérations et bonnes formules, calculs justes && 1 pt ; 0,5 pt pour une erreur de calcul
+|- Cohérence && Étapes dans un ordre logique, conclusion conforme aux résultats && 1 pt ; 0,5 pt si les étapes sont mal reliées
+|- Perfectionnement && Tout est traité (0,25) ; copie propre, unités écrites (0,25) && 0,5 pt
+## Exercice 2 : questions objectives
+**A. Choisissez la bonne réponse** (0,5 point par réponse). [2]
+|= Question && a && b && c
+|- 1. Une lentille convergente est && plus mince au centre && plus épaisse au centre && plane des deux côtés
+|- 2. La combustion complète du méthane donne && du carbone et de l'eau && du dioxyde de carbone et de l'eau && du dihydrogène
+|- 3. Une solution de pH 2 est && acide && neutre && basique
+|- 4. L'énergie cinétique s'exprime en && watts && newtons && joules
+**B. Répondez par vrai ou faux** (0,5 point par réponse). [2]
+1. Deux forces qui s'équilibrent ont la même droite d'action, des sens contraires et la même intensité.
+2. La lumière blanche contient une seule couleur.
+3. Une solution ionique conduit le courant.
+4. Le méthane est un alcane.
+**C. Recopiez et complétez avec les mots : ions, argent, précipité, blanc.** [1]
+Pour reconnaître les …(1)… chlorure, on verse du nitrate d'…(2)… : il se forme un …(3)… …(4)… qui noircit à la lumière.
+**D. Remettez les mots dans l'ordre pour former une phrase correcte.** [1]
+est proportionnelle / La tension / à l'intensité / aux bornes d'un conducteur ohmique
+---
+**A.** 1-b ; 2-b ; 3-a ; 4-c.
+**B.** 1. **Vrai**. 2. **Faux** : elle contient toutes les couleurs de l'arc-en-ciel. 3. **Vrai**. 4. **Vrai**.
+**C.** (1) ions ; (2) argent ; (3) précipité ; (4) blanc. (0,25 point par mot)
+**D.** La tension aux bornes d'un conducteur ohmique est proportionnelle à l'intensité.
+## Exercice 3 : problème
+**Partie A : physique** ($g=10$ N/kg).
+1. Un solide de 5 kg est suspendu à un fil, immobile. Quelle est la tension du fil ? [0,5]
+2. Il tombe sans frottement d'une hauteur de 3,2 m. Calculer son énergie potentielle au départ, puis sa vitesse à l'arrivée au sol. [1,5]
+3. Un conducteur ohmique sous 12 V est traversé par 0,25 A. Calculer sa résistance et la puissance reçue. [1]
+4. Calculer la vergence d'une lentille de distance focale 10 cm. [0,5]
+**Partie B : chimie.**
+5. L'électrolyse de l'eau donne 40 cm³ de dihydrogène. Quel volume de dioxygène obtient-on ? [0,5]
+6. Écrire l'équation-bilan de la combustion complète du propane $\mathrm{C_3H_8}$. [1]
+7. Écrire l'équation de précipitation de l'hydroxyde de cuivre II. [1]
+---
+1. $T=P=50$ N.
+2. $E_p=5\times 10\times 3{,}2=160$ J. Elle devient de l'énergie cinétique : $\tfrac12\times 5\times v^2=160$, donc $v=8$ m/s.
+3. $R=\dfrac{12}{0{,}25}=48$ Ω ; $P=12\times 0{,}25=3$ W.
+4. $C=\dfrac{1}{0{,}1}=10$ δ.
+5. 20 cm³.
+6. $\mathrm{C_3H_8+5\,O_2\to 3\,CO_2+4\,H_2O}$.
+7. $\mathrm{Cu^{2+}+2\,OH^-\to Cu(OH)_2}$.

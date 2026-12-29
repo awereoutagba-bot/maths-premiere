@@ -9,6 +9,7 @@ svg.fig path.a.c1,svg.fig circle.a.c1{fill:color-mix(in srgb,var(--c1) 14%,trans
 svg.fig .w{fill:var(--bg)}
 svg.fig circle.pt{fill:var(--ink);stroke:var(--bg);stroke-width:1.2}svg.fig circle.pt.hot{fill:var(--c2)}svg.fig circle.pt.open{fill:var(--bg);stroke:var(--c1);stroke-width:2}
 svg.fig text{fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;font-size:14px;font-weight:600}svg.fig text.n{fill:var(--mut);font-size:12px;font-weight:400}
+svg.fig path.noir{fill:var(--ink)}
 svg.fig text.c1{fill:var(--c1);stroke:var(--bg);stroke-width:3.5px}svg.fig text.c3{fill:var(--c3);stroke:var(--bg);stroke-width:3.5px}svg.fig text.c2{fill:var(--c2);stroke:var(--bg);stroke-width:3.5px}
 .duo{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.duo>div{flex:1 1 200px;max-width:300px}.cap{text-align:center;font-size:.88em;margin:.3em 0 0}
 @font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}
@@ -169,3 +170,18 @@ footer img{background:#fff;border-radius:16px;padding:6px}footer h2{color:var(--
 .bil2{width:100%;border-collapse:collapse;margin:8px 0 34px}.bil2 th,.bil2 td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}.bil2 th{color:var(--mut);font-size:15px}#zone{margin-top:16px}#zone label{display:block;margin-bottom:6px;font-weight:700}.page .row+h2{margin-top:44px}
 @media(max-width:400px){.top nav a{padding:10px 5px!important;font-size:15px!important}}
 #porte .btn.line{color:var(--link)}
+
+/* fil d'Ariane, choix de la matière et de la classe */
+.fil{background:var(--navy);border-top:1px solid #ffffff2e;padding:0 max(4vw,16px)}.fil ol{list-style:none;margin:auto;padding:0;display:flex;flex-wrap:wrap;color:#d9d7ff;font-size:16px}.fil li{display:flex;align-items:center;min-height:44px}.fil li+li::before{content:"";width:7px;height:7px;border:solid #f2b233;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 12px 0 9px}.fil a{color:#fff;padding:9px 0;text-underline-offset:4px}
+.fil+.head,.fil+.hero{padding-top:clamp(18px,3vw,34px)}
+.mats,.clas{list-style:none;padding:0;display:grid;gap:26px}.mats{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.mats a{display:block;color:#fff;background:var(--navy);border-radius:18px;overflow:hidden;text-decoration:none;padding-bottom:24px;border:1px solid #ffffff2e}.mats svg{display:block;width:100%;height:auto;background:#0f0b4d;margin-bottom:22px}.mats svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}.mats .q{stroke:#ffffff17}.mats .a{stroke:#ffffff80;stroke-width:1.5}.mats .l{stroke:#f2b233;stroke-width:4}.mats .d{stroke:#a8dbe9;stroke-width:2;stroke-dasharray:4 7}.mats circle{fill:#fff}
+.mats b,.clas b{font:800 clamp(24px,3vw,32px)/1.15 Montserrat,sans-serif;display:block}.mats b,.mats span{margin-inline:26px}.mats span{display:block;color:#d9d7ff;margin-top:6px;font-size:18px}.mats a:hover b,.clas a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:3px}
+.clas{gap:0;border-top:2px solid var(--ink)}.clas a{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;padding:26px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.clas span{color:var(--mut);font-size:18px}
+.deux{margin-top:56px}.att b,.att .num{color:var(--mut)}.bientot{color:var(--mut);font-size:15px}@media(max-width:640px){.bientot{grid-column:2}}
+/* physique : mise en situation, formule expliquée */
+.dec{background:var(--sky);border-radius:0 12px 12px 0;border-left:6px solid var(--c1)}.pas{border:2px solid var(--gold)}.pas>h4 span{color:var(--c3)}.eval{border:2px solid var(--red)}
+.large svg.fig{min-width:560px}
+@media(max-width:640px){.list li{grid-template-columns:50px minmax(0,1fr)}.list .num{font-size:22px}}
+#porte .serre{grid-template-columns:1fr 1fr}#porte .serre legend{grid-column:1/-1}#porte .serre button{min-height:48px;padding:9px 14px}#porte .serre button b{font-size:17px}
+#porte .serre+.serre{margin-top:14px}

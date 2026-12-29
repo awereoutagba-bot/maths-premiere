@@ -11,3 +11,5 @@ svg.fig circle.pt{fill:var(--ink);stroke:var(--bg);stroke-width:1.2}svg.fig circ
 svg.fig text{fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;font-size:14px;font-weight:600}svg.fig text.n{fill:var(--mut);font-size:12px;font-weight:400}
 svg.fig text.c1{fill:var(--c1);stroke:var(--bg);stroke-width:3.5px}svg.fig text.c2{fill:var(--c2);stroke:var(--bg);stroke-width:3.5px}
 .duo{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.duo>div{flex:1 1 200px;max-width:300px}.cap{text-align:center;font-size:.88em;margin:.3em 0 0}
+svg.fig .noir{fill:var(--ink)}
+svg.fig text.c3{fill:var(--c3);stroke:var(--bg);stroke-width:3.5px}
