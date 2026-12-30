@@ -115,6 +115,8 @@ const resume = c => {
   if (k) return `${k} examen${k > 1 ? 's' : ''} validé${k > 1 ? 's' : ''} sur ${e.length}`;
   return p.pret && p.pret.length < p.ch.length ? `${p.pret.length} leçon${p.pret.length > 1 ? 's' : ''} en ligne sur ${p.ch.length}` : `${p.ch.length} ${mot(p)}s`;
 };
+// La couleur de la matière : bleu pour les maths, vert pour la physique-chimie (voir style.css)
+const couleur = m => !m ? '' : /^maths/.test(m) ? 'maths' : 'pc';
 const nomMat = c => MATIERES[PROG[c].mat].nom;
 const fil = (...L) => `<nav class="fil" aria-label="Où vous êtes"><ol class="in">${[['#accueil', 'Accueil'], ...L].map(([u, t]) => `<li>${u ? `<a href="${u}">${t}</a>` : `<span aria-current="page">${t}</span>`}</li>`).join('')}</ol></nav>`;
 const filClasse = (...L) => { const m = MATIERES[P.mat]; return fil(['#' + m.niveau, NIVEAUX[m.niveau].nom], ['#' + P.mat, m.nom], [L.length ? '#' + C : '', P.nom], ...L); };
@@ -248,7 +250,7 @@ const DESSIN = {
 function niveau(k) {
   const v = NIVEAUX[k]; titre(`${v.nom} | Excellencia Education`);
   M.innerHTML = `${fil(['', v.nom])}<div class="band head choix"><div class="in"><div><h1>${v.nom}\u00a0: choisissez votre matière</h1></div></div></div>
-    <div class="band"><ul class="mats in">${v.matieres.map(m => `<li><a href="#${m}">${DESSIN[m] || ''}<b>${MATIERES[m].nom}</b><span>${MATIERES[m].classes.map(c => PROG[c].nom).join(', ')}</span></a></li>`).join('')}</ul></div>`;
+    <div class="band"><ul class="mats in">${v.matieres.map(m => `<li data-mat="${couleur(m)}"><a href="#${m}">${DESSIN[m] || ''}<b>${MATIERES[m].nom}</b><span>${MATIERES[m].classes.map(c => PROG[c].nom).join(', ')}</span></a></li>`).join('')}</ul></div>`;
 }
 function matiere(k) {
   const m = MATIERES[k]; titre(`${m.nom} | ${NIVEAUX[m.niveau].nom}`);
@@ -423,9 +425,9 @@ async function bulletin(b) {
   const L = EX.filter(e => S.ex[e.id]), W = 1080, H = 470 + L.length * 58, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d'), T = (t, a, y, f, col, al = 'left') => { x.font = f; x.fillStyle = col; x.textAlign = al; x.fillText(t, a, y); };
   const im = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
-  const [logo, drap] = await Promise.all([im('img/logo.png'), im('img/drapeau-togo.svg')]), mt = 'px Montserrat, sans-serif', ss = 'px "Source Sans 3", sans-serif';
+  const [logo, drap] = await Promise.all([im('img/logo.svg'), im('img/drapeau-togo.svg')]), mt = 'px Montserrat, sans-serif', ss = 'px "Source Sans 3", sans-serif';
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#17126b'; x.fillRect(0, 0, W, 210);
-  if (logo) { x.fillStyle = '#fff'; x.fillRect(50, 0, 140, 160); x.drawImage(logo, 60, 14, 120, 120 * logo.height / logo.width); }
+  if (logo) x.drawImage(logo, 50, 35, 140, 140);
   if (drap) x.drawImage(drap, W - 180, 50, 130, 80);
   T('Relevé de notes', 230, 90, '800 50' + mt, '#fff'); T(`${nomMat(C)}, ${P.nom}`, 230, 140, '400 30' + ss, '#d9d7ff');
   T(eleve()?.nom || 'Élève', 50, 285, '800 42' + mt, '#15122f'); T(jour(Date.now()), W - 50, 285, '400 28' + ss, '#57546f', 'right');
@@ -588,6 +590,7 @@ async function route() {
   if ((PROG[c] || c === 'compte') && !eleve()) { suite = location.hash; return location.replace('#accueil'); }
   if (PROG[c]) ouvrir(c); else C = '';
   menu(C ? h : c || 'accueil');
+  document.body.dataset.mat = couleur(C ? P.mat : MATIERES[c] ? c : '');
   try {
     if (!C) c === 'a-propos' || c === 'soutenir' ? await apropos() : c === 'compte' ? compte() : NIVEAUX[c] ? niveau(c) : MATIERES[c] ? matiere(c) : accueil();
     else {

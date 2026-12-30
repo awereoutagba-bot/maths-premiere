@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><circle cx="200" cy="200" r="184" fill="#fff" stroke="#17126b" stroke-width="14"/>
+<path d="M112 262C112 214 150 198 200 198s88 16 88 64z" fill="#17126b"/>
+<path d="M148 128v26a52 54 0 0 0 104 0v-26z" fill="#17126b" stroke="#fff" stroke-width="8"/>
+<path d="M200 44L320 92 200 140 80 92z" fill="#17126b" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 92L300 100V150" fill="none" stroke="#f2b233" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M293 148h14l5 30h-24z" fill="#f2b233"/>
+<path d="M200 246C170 226 128 221 86 228V310C128 304 170 312 200 336 230 312 272 304 314 310V228C272 221 230 226 200 246z" fill="#17126b" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M200 250V330" stroke="#fff" stroke-width="5"/>
+<path d="M170 312L142 340" stroke="#f2b233" stroke-width="13" stroke-linecap="round"/><circle cx="200" cy="284" r="38" fill="#fff" stroke="#f2b233" stroke-width="8"/><polygon points="200.0,259.0,206.7,276.8,225.7,277.7,210.8,289.5,215.9,307.8,200.0,297.3,184.1,307.8,189.2,289.5,174.3,277.7,193.3,276.8" fill="#f2b233"/></svg>
