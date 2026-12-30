@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),{execFileSync:X}=require('child_process'),L=require('./lib.js'),VP=process.env.VP||path.resolve('videos'),out=path.resolve(process.argv[2]),only=process.argv.slice(3),IMG=process.env.IMG;
 const nm=path.resolve('node_modules')+'/',SR=24000,FPS=15,deux=n=>String(n).padStart(2,'0');
 const kc=fs.readFileSync(nm+'katex/dist/katex.min.css','utf8').replace(/url\(fonts\//g,`url(file://${nm}katex/dist/fonts/`),ff=(a,b,w)=>`@font-face{font-family:"${a}";font-weight:${w};src:url(file://${nm}@fontsource/${b}/files/${b}-latin-${w}-normal.woff2)}`;
-const uri=f=>`data:image/${f.endsWith('svg')?'svg+xml':'png'};base64,`+fs.readFileSync('web/'+f,'base64'),logo=uri('logo.png'),drap=uri('drapeau-togo.svg');
+const uri=f=>`data:image/${f.endsWith('svg')?'svg+xml':'png'};base64,`+fs.readFileSync('web/'+f,'base64'),logo=uri('logo-clair.svg'),drap=uri('drapeau-togo.svg');
 const CSS=kc+ff('Montserrat','montserrat',700)+ff('Montserrat','montserrat',800)+ff('Source Sans 3','source-sans-3',400)+ff('Source Sans 3','source-sans-3',700)+fs.readFileSync('fig.css','utf8')+`
 :root{--bg:#fff;--ink:#1b1b33;--line:#dcdcea;--mut:#77778f;--c1:#241f9e;--c2:#c8141e;--c3:#b57a00;--fill:#241f9e22}*{box-sizing:border-box}
 body{margin:0;width:1280px;height:720px;overflow:hidden;background:#fff;color:#1b1b33;font:400 34px/1.35 "Source Sans 3"}
