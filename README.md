@@ -14,7 +14,8 @@ Les textes et les outils sont dans `sources/`. Il faut Node.js, puis `npm instal
 
 - Cours et questions : changer `src/<classe>/NN.md`, puis `node build.js <dossier du site>`.
 - Épreuves : changer `src/epreuves/<classe>.txt`, puis `node epreuves.js <dossier du site> <classe>` (Playwright et Chromium). Le total de 20 points est vérifié.
-- Vidéos : le texte est à la fin de chaque chapitre, après `@video`. `videos/parse.js` prépare les phrases, `videos/tts.py` les lit (voix de synthèse Kokoro, `ff_siwis`), puis `node video.js <dossier du site>` monte les vidéos (ffmpeg). La variable `VP` donne le dossier des voix.
+- Attention : depuis le 31 décembre 2026, les 239 vidéos en ligne sont « la main qui écrit », faites avec un autre outil. Ne pas lancer `video.js`, qui les remplacerait.
+- Anciennes vidéos : le texte est à la fin de chaque chapitre, après `@video`. `videos/parse.js` prépare les phrases, `videos/tts.py` les lit (voix de synthèse Kokoro, `ff_siwis`), puis `node video.js <dossier du site>` monte les vidéos (ffmpeg). La variable `VP` donne le dossier des voix.
 
 Règles des examens, en haut de `app.js` : 10 questions par chapitre, deux bilans par classe, un examen final, 14/20 pour valider.
 
